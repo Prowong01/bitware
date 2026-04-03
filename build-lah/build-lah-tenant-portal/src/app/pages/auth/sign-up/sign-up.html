@@ -1,0 +1,42 @@
+<div>
+    <app-auth-header
+        [isBackButtonVisible]="currentStep() > 1"
+        (onBackButtonClick)="navigateBack()"
+    ></app-auth-header>
+</div>
+@switch (currentStep()) {
+    @case (1) {
+        <app-sign-up-one
+            [initialData]="stepOneData"
+            (nextStep)="stepOneCompleted($event)"
+        ></app-sign-up-one>
+    } 
+    @case (2) {
+        <app-sign-up-two
+            [email]="stepOneData.email"
+            (nextStep)="stepTwoCompleted($event)"
+        ></app-sign-up-two>
+    }
+    @case (3) {
+        <app-sign-up-three
+            [initialData]="stepThreeData"
+            [isPhoneVerified]="true"
+            (nextStep)="stepThreeCompleted($event)"
+        ></app-sign-up-three>
+    }
+    @case (4) {
+        <app-sign-up-four
+            (nextStep)="stepFourCompleted($event)"
+        ></app-sign-up-four>
+    }
+    @case (5) {
+        <app-sign-up-five
+            [stepFourData]="stepFourData"
+            [isLoading]="isPaymentLoading"
+            (nextStep)="stepFiveCompleted($event)"
+        ></app-sign-up-five>
+    }
+    @default {
+
+    }
+}

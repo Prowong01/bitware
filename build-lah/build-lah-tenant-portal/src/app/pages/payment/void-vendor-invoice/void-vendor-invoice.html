@@ -1,0 +1,23 @@
+<app-popup-header [title]="'Void Vendor Invoice?'"></app-popup-header>
+<div class="popup-content">
+	<p class="mb-6">
+		Are you sure you want to void this vendor invoice? This action can't be undone.
+	</p>
+	<form [formGroup]="form">
+		<app-form-input
+			[label]="'Reason'"
+			[placeholder]="'Enter Reason for Voiding Invoice'"
+			[type]="FormInputType.Long"
+			[customFormControl]="getFormControlFromFormGroup(form, 'reason')"
+			[customFormControlName]="'reason'"
+			[showFormError]="showError"
+		></app-form-input>
+	</form>
+</div>
+<app-popup-footer
+	[type]="'delete'"
+	[loading]="isLoading"
+	[deleteLabel]="deleteLabel"
+	[cancelLabel]="cancelLabel"
+	(deleteEmitter)="onDelete()"
+></app-popup-footer>

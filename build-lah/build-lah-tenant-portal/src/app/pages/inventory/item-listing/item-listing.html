@@ -1,0 +1,50 @@
+@if (showFilter) {
+<div
+	class="w-full filter-group mb-6"
+	animate.enter="expand-animation"
+	animate.leave="collapse-animation"
+>
+	<div class="grow">
+		<app-form-input
+			[label]="'Search Item Name'"
+			[placeholder]="'Search Item Name'"
+			[type]="FormInputType.Text"
+			[withLabel]="false"
+			[isRoundedFull]="true"
+			[customFormControl]="searchTerm"
+		></app-form-input>
+	</div>
+	<!-- <div>
+            <app-dropdown-menu
+                #categoryDropdown
+                [label]="'Select Category'"
+                [options]="categoriesDropdownOptions"
+                [paddingSize]="'full'"
+                [fullWidth]="true"
+                [isRoundedFull]="true"
+                (select)="onCategorySelected($event)"
+            ></app-dropdown-menu>
+        </div> -->
+	<!-- <div>
+            <app-button
+                [label]="'Clear Filter'"
+                [colorScheme]="'tertiary'"
+                [type]="'button'"
+                [paddingSize]="'full'"
+                (onClick)="clearFilters()"
+            ></app-button>
+        </div> -->
+</div>
+}
+<app-table
+	[headers]="headers"
+	[withMultipleSelection]="true"
+	[actions]="actions"
+	[data]="data()"
+	[currentPage]="currentPage()"
+	[totalItems]="totalItems()"
+	[pageSize]="itemsPerPage()"
+	(pageChangeEmitter)="onPageChange($event)"
+	(pageSizeChangeEmitter)="onPageSizeChange($event)"
+	(sortChangeEmitter)="onSortChange($event)"
+></app-table>

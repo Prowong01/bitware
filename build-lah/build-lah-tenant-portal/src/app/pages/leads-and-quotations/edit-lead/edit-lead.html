@@ -1,0 +1,162 @@
+<app-popup-header [title]="'Edit Client'"></app-popup-header>
+<div class="popup-content">
+	<form action="submit" [formGroup]="form">
+		<h2 class="mb-4 font-medium text-text">Client Information</h2>
+		<div class="grid grid-cols-2 gap-5 mb-6">
+			<app-form-input
+				[label]="'Client Name'"
+				[placeholder]="'Enter Client Name'"
+				[type]="FormInputType.Text"
+				[customFormControl]="getFormControlFromFormGroup(form, 'name')"
+				[customFormControlName]="'name'"
+				[showFormError]="showFormError"
+			></app-form-input>
+			<app-form-input
+				[label]="'Identification Number'"
+				[placeholder]="'000000-00-0000'"
+				[type]="FormInputType.Text"
+				[customFormControl]="getFormControlFromFormGroup(form, 'ic')"
+				[customFormControlName]="'ic'"
+				[showFormError]="showFormError"
+			></app-form-input>
+		</div>
+		<div class="grid grid-cols-2 gap-5 mb-6">
+			<app-form-input
+				[label]="'Contact Number'"
+				[placeholder]="'Enter Contact Number'"
+				[type]="FormInputType.Tel"
+				[customFormControl]="getFormControlFromFormGroup(form, 'contactNumber')"
+				[customFormControlName]="'contactNumber'"
+				[showFormError]="showFormError"
+			></app-form-input>
+			<app-form-input
+				[label]="'Email Address'"
+				[placeholder]="'Enter Email'"
+				[type]="FormInputType.Email"
+				[customFormControl]="getFormControlFromFormGroup(form, 'email')"
+				[customFormControlName]="'email'"
+				[showFormError]="showFormError"
+			></app-form-input>
+		</div>
+		<div class="grid grid-cols-2 gap-5 mb-6">
+			<app-form-input
+				[label]="'Lead Source'"
+				[type]="FormInputType.Select"
+				[dropdownOptions]="leadSourceOptions"
+				[placeholder]="'Select Lead Source'"
+				[customFormControl]="getFormControlFromFormGroup(form, 'source')"
+				[customFormControlName]="'source'"
+				[showFormError]="showFormError"
+				[patchIndex]="leadSourcePatchIndex"
+			></app-form-input>
+			<app-form-input
+				[label]="'Budget (MYR)'"
+				[placeholder]="'Enter Budget Amount'"
+				[type]="FormInputType.Number"
+				[customFormControl]="getFormControlFromFormGroup(form, 'budget')"
+				[customFormControlName]="'budget'"
+				[showFormError]="showFormError"
+			></app-form-input>
+		</div>
+		<app-form-input
+			[label]="'Remarks'"
+			[placeholder]="'Enter any remarks here...'"
+			[type]="FormInputType.Long"
+			[customFormControl]="getFormControlFromFormGroup(form, 'remarks')"
+			[customFormControlName]="'remarks'"
+			[showFormError]="showFormError"
+		></app-form-input>
+		<div class="mb-6"></div>
+		<h2 class="mb-4 font-medium text-text">Property Details</h2>
+		<app-form-input
+			[label]="'Property Type'"
+			[type]="FormInputType.Select"
+			[dropdownOptions]="propertyTypeOptions"
+			[placeholder]="'Select Property Type'"
+			[customFormControl]="getFormControlFromFormGroup(form, 'propertyType')"
+			[customFormControlName]="'propertyType'"
+			[showFormError]="showFormError"
+			[patchIndex]="propertyTypePatchIndex"
+		></app-form-input>
+		<div class="mb-6"></div>
+		<app-form-input
+			[label]="'Property Name'"
+			[placeholder]="'Enter Property Name'"
+			[type]="FormInputType.Text"
+			[customFormControl]="getFormControlFromFormGroup(form, 'propertyName')"
+			[customFormControlName]="'propertyName'"
+			[showFormError]="showFormError"
+		></app-form-input>
+		<div class="mb-6"></div>
+		<app-form-input
+			[label]="'Address'"
+			[placeholder]="'Enter Address'"
+			[type]="FormInputType.Text"
+			[customFormControl]="getFormControlFromFormGroup(form, 'address')"
+			[customFormControlName]="'address'"
+			[showFormError]="showFormError"
+		></app-form-input>
+		<div class="mb-6"></div>
+		<div class="grid grid-cols-2 gap-5 mb-6">
+			<app-form-input
+				[label]="'Country'"
+				[type]="FormInputType.Select"
+				[dropdownOptions]="formattedCountries"
+				[placeholder]="'Select Country'"
+				[customFormControl]="getFormControlFromFormGroup(form, 'country')"
+				[customFormControlName]="'country'"
+				[showFormError]="showFormError"
+				[patchIndex]="countryPatchIndex"
+				(select)="selectCountry($event)"
+			></app-form-input>
+			<app-form-input
+				[label]="'State'"
+				[type]="FormInputType.Select"
+				[dropdownOptions]="formattedStates"
+				[placeholder]="'Select State'"
+				[customFormControl]="getFormControlFromFormGroup(form, 'state')"
+				[customFormControlName]="'state'"
+				[showFormError]="showFormError"
+				[patchIndex]="statePatchIndex"
+				(select)="selectState($event)"
+			></app-form-input>
+		</div>
+		<div class="grid grid-cols-2 gap-5 mb-6">
+			<app-form-input
+				[label]="'Postal Code'"
+				[placeholder]="'Enter Postal Code'"
+				[type]="FormInputType.Text"
+				[customFormControl]="getFormControlFromFormGroup(form, 'postalCode')"
+				[customFormControlName]="'postalCode'"
+				[showFormError]="showFormError"
+			></app-form-input>
+			<app-form-input
+				[label]="'City'"
+				[placeholder]="'Enter City'"
+				[type]="FormInputType.Select"
+				[dropdownOptions]="formattedCities"
+				[customFormControl]="getFormControlFromFormGroup(form, 'city')"
+				[customFormControlName]="'city'"
+				[patchIndex]="cityPatchIndex"
+				[showFormError]="showFormError"
+			></app-form-input>
+		</div>
+		<h2 class="mb-4 font-medium text-text">Handler</h2>
+		<app-form-input
+			[label]="'Assigned To'"
+			[type]="FormInputType.Select"
+			[dropdownOptions]="userOptions"
+			[placeholder]="'Select User'"
+			[customFormControl]="getFormControlFromFormGroup(form, 'handlerId')"
+			[customFormControlName]="'handlerId'"
+			[showFormError]="showFormError"
+			[patchIndex]="userPatchIndex"
+		></app-form-input>
+	</form>
+</div>
+<app-popup-footer
+	[type]="'edit'"
+	[loading]="isLoading"
+	(openDeleteEmitter)="onOpenDelete()"
+	(editEmitter)="onEdit()"
+></app-popup-footer>

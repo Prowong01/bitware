@@ -1,0 +1,304 @@
+<h1 class="page-title">{{ title }}</h1>
+<div class="default-container">
+	<div class="mb-6">
+		<div class="flex flex-row justify-between items-center gap-5 mb-4">
+			<h2 class="text-xl font-medium text-text">Project Closing Status</h2>
+			<app-date-range-picker [isRoundedFull]="true"></app-date-range-picker>
+		</div>
+		<div class="grid grid-cols-1 md:grid-cols-5 gap-5">
+			<div class="md:col-span-5 custom-box-dark p-6">
+				<app-payment-bar
+					[title]="'Personal Sales (MYR)'"
+					[currentAmount]="280000"
+					[totalAmount]="400000"
+					[colorScheme]="'dark'"
+				></app-payment-bar>
+				<div class="mb-12"></div>
+				<app-payment-bar
+					[title]="'Team Sales (MYR)'"
+					[currentAmount]="900000"
+					[totalAmount]="1000000"
+					[colorScheme]="'dark'"
+				></app-payment-bar>
+			</div>
+			<div class="md:col-span-2">
+				<app-stats-box
+					[title]="'Average Value of Projects Closed'"
+					[value]="1000000"
+					[isValuePercentage]="false"
+					[percentageChange]="0.23"
+					[colorScheme]="'light'"
+				></app-stats-box>
+			</div>
+			<div class="md:col-span-1">
+				<app-stats-box
+					[title]="'Conversion Rate'"
+					[value]="0.32"
+					[isValuePercentage]="true"
+					[percentageChange]="0.23"
+					[colorScheme]="'light'"
+				></app-stats-box>
+			</div>
+			<div class="md:col-span-2 custom-box-light-no-graphics px-4 py-6">
+				<div class="text-sm text-center font-medium mb-2">Leads Status</div>
+				<div class="grid grid-cols-2 gap-5 max-w-80">
+					<table>
+						<tbody>
+							<tr>
+								<th class="w-fittext-sm font-normal">New Leads</th>
+								<td class="text-sm font-bold">10</td>
+							</tr>
+							<tr>
+								<th class="text-sm font-normal">Contacted</th>
+								<td class="text-sm font-bold">6</td>
+							</tr>
+						</tbody>
+					</table>
+					<table>
+						<tbody>
+							<tr>
+								<th class="text-sm font-normal">Project Closed</th>
+								<td class="text-sm font-bold">8</td>
+							</tr>
+							<tr>
+								<th class="text-sm font-normal">Proposal Done</th>
+								<td class="text-sm font-bold">8</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+	@if (isExpanded()) {
+	<div animate.enter="expand-animation" animate.leave="collapse-animation">
+		<div class="mb-6">
+			<div class="flex flex-row justify-between items-center gap-5 mb-4">
+				<h2 class="text-xl font-medium text-text">Enquiries Status</h2>
+				<app-date-range-picker [isRoundedFull]="true"></app-date-range-picker>
+			</div>
+			<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+				<div class="md:col-span-1">
+					<app-stats-box
+						[title]="'Conversion Rate'"
+						[value]="1000000"
+						[isValuePercentage]="false"
+						[percentageChange]="-0.23"
+						[colorScheme]="'dark'"
+					></app-stats-box>
+				</div>
+				<div class="md:col-span-2 md:row-span-2 custom-box-light p-6">
+					<app-breakdown-bar
+						[title]="'Leads Source Breakdown'"
+						[totalTitle]="'No of Leads Received'"
+						[totalAmount]="185"
+						[percentageChange]="0.23"
+						[breakdownItems]="leadsBreakdownItems"
+						[colorScheme]="'light'"
+					></app-breakdown-bar>
+				</div>
+				<div class="md:col-span-1">
+					<app-stats-box
+						[title]="'Leads Drop Off Rate'"
+						[value]="50"
+						[isValuePercentage]="false"
+						[percentageChange]="0.23"
+						[colorScheme]="'light'"
+					></app-stats-box>
+				</div>
+			</div>
+		</div>
+		<div class="mb-6">
+			<div class="flex flex-row justify-between items-center gap-5 mb-4">
+				<h2 class="text-xl font-medium text-text">Proposal Status</h2>
+				<app-date-range-picker [isRoundedFull]="true"></app-date-range-picker>
+			</div>
+			<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+				<div class="md:col-span-1">
+					<app-stats-box
+						[title]="'No of Proposal Done'"
+						[value]="50"
+						[isValuePercentage]="false"
+						[percentageChange]="0.23"
+						[colorScheme]="'dark'"
+					></app-stats-box>
+				</div>
+				<div class="md:col-span-1">
+					<app-stats-box
+						[title]="'Value of Proposals Done'"
+						[value]="1000000"
+						[isValuePercentage]="false"
+						[percentageChange]="0"
+						[colorScheme]="'light'"
+					></app-stats-box>
+				</div>
+				<div class="md:col-span-1">
+					<app-stats-box
+						[title]="'Average Value of Proposals Done'"
+						[value]="1000000"
+						[isValuePercentage]="false"
+						[percentageChange]="-0.23"
+						[colorScheme]="'light'"
+					></app-stats-box>
+				</div>
+			</div>
+		</div>
+	</div>
+	}
+	<div class="mb-10 flex flex-row justify-center">
+		<app-button
+			[label]="isExpanded() ? 'View Less' : 'View More'"
+			[colorScheme]="'tertiary'"
+			(onClick)="toggleExpand()"
+		></app-button>
+	</div>
+	<div
+		class="flex flex-row justify-between items-center flex-wrap lg:flex-nowrap gap-4 w-full mb-6"
+	>
+		<h2 class="text-xl font-medium text-text">Leads</h2>
+		<div class="button-group">
+			<app-button
+				[label]="'Filter'"
+				[colorScheme]="'tertiary'"
+				[usage]="'filter'"
+				[paddingSize]="isLg() ? 'full' : 'small'"
+				(onClick)="toggleFilter()"
+			></app-button>
+			<app-button
+				[label]="'Export'"
+				[colorScheme]="'tertiary'"
+				[usage]="'export'"
+				[paddingSize]="isLg() ? 'full' : 'small'"
+				(onClick)="export()"
+			></app-button>
+			<app-button
+				[label]="'Client'"
+				[colorScheme]="'primary'"
+				[usage]="'add'"
+				[paddingSize]="isLg() ? 'full' : 'small'"
+				(onClick)="openCreateLeadPopup()"
+			></app-button>
+			<app-button
+				[label]="'Quotation'"
+				[colorScheme]="'primary'"
+				[usage]="'add'"
+				[paddingSize]="isLg() ? 'full' : 'small'"
+				(onClick)="onRedirectToAddQuotationPage()"
+			></app-button>
+		</div>
+	</div>
+	@if (showFilter()) {
+	<div
+		class="w-full grid grid-cols-4 gap-5 mb-6"
+		animate.enter="expand-animation"
+		animate.leave="collapse-animation"
+	>
+		<div class="col-span-4">
+			<app-form-input
+				[label]="'Search'"
+				[placeholder]="'Search'"
+				[type]="FormInputType.Text"
+				[withLabel]="false"
+				[isRoundedFull]="true"
+				[customFormControl]="searchTerm"
+			></app-form-input>
+		</div>
+		<div>
+			<app-dropdown-menu
+				#handlerDropdown
+				[label]="'Select Handler'"
+				[options]="handlersDropdownOptions()"
+				[paddingSize]="'small'"
+				[fullWidth]="true"
+				[isRoundedFull]="true"
+				[paddingSize]="'full'"
+				(select)="onHandlerSelected($event)"
+			></app-dropdown-menu>
+		</div>
+		<div>
+			<app-dropdown-menu
+				#sourceDropdown
+				[label]="'Select Source'"
+				[options]="leadSourcesDropdownOptions"
+				[paddingSize]="'small'"
+				[fullWidth]="true"
+				[isRoundedFull]="true"
+				(select)="onSourceSelected($event)"
+			></app-dropdown-menu>
+		</div>
+		<div>
+			<app-dropdown-menu
+				#statusDropdown
+				[label]="'Select Status'"
+				[options]="leadStatusesDropdownOptions"
+				[paddingSize]="'small'"
+				[fullWidth]="true"
+				[isRoundedFull]="true"
+				(select)="onStatusSelected($event)"
+			></app-dropdown-menu>
+		</div>
+		<div>
+			<app-dropdown-menu
+				#propertyTypeDropdown
+				[label]="'Select Property Type'"
+				[options]="propertyTypesDropdownOptions"
+				[paddingSize]="'small'"
+				[fullWidth]="true"
+				[isRoundedFull]="true"
+				(select)="onPropertyTypeSelected($event)"
+			></app-dropdown-menu>
+		</div>
+		<div>
+			<app-form-input
+				[label]="'Budget Amount Above'"
+				[placeholder]="'Budget Amount Above'"
+				[type]="FormInputType.Number"
+				[withLabel]="false"
+				[isRoundedFull]="true"
+				[customFormControl]="minBudget"
+			></app-form-input>
+		</div>
+		<div>
+			<app-form-input
+				[label]="'Budget Amount Below'"
+				[placeholder]="'Budget Amount Below'"
+				[type]="FormInputType.Number"
+				[withLabel]="false"
+				[isRoundedFull]="true"
+				[customFormControl]="maxBudget"
+			></app-form-input>
+		</div>
+		<div>
+			<app-date-range-picker
+				#rangePicker
+				[isRoundedFull]="true"
+				(select)="onSelectDate($event)"
+			></app-date-range-picker>
+		</div>
+		<div>
+			<app-button
+				[label]="'Clear Filter'"
+				[colorScheme]="'tertiary'"
+				[type]="'button'"
+				[paddingSize]="'full'"
+				[fullWidth]="true"
+				(onClick)="clearFilters()"
+			></app-button>
+		</div>
+	</div>
+	}
+	<app-table
+		[withNumbering]="true"
+		[headers]="headers"
+		[onRowClick]="onTableRowClick"
+		[isRowClickable]="true"
+		[data]="data()"
+		[actions]="actions"
+		[currentPage]="currentPage()"
+		[totalItems]="totalItems()"
+		[pageSize]="itemsPerPage()"
+		(pageChangeEmitter)="onPageChange($event)"
+		(pageSizeChangeEmitter)="onPageSizeChange($event)"
+		(sortChangeEmitter)="onSortChange($event)"
+	></app-table>
+</div>

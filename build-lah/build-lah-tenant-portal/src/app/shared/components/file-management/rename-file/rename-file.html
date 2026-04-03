@@ -1,0 +1,18 @@
+<app-popup-header [title]="'Rename'"></app-popup-header>
+<div class="popup-content">
+	<form id="rename-file-form" action="submit" [formGroup]="form">
+		<app-form-input
+			[label]="'New File Name'"
+			[placeholder]="'Enter new file name'"
+			[type]="FormInputType.Text"
+			[customFormControl]="getFormControlFromFormGroup(form, 'newName')"
+			[showFormError]="showFormError"
+		></app-form-input>
+	</form>
+</div>
+<app-popup-footer
+	[type]="'create'"
+	[createLabel]="'Save'"
+	[loading]="isLoading"
+	(createEmitter)="onSave()"
+></app-popup-footer>

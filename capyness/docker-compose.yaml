@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  web-portal: 
+    image: capyness-web-production:v1
+    container_name: capyness-web-production
+    restart: always
+    ports:
+      - "3000:3000"
+    networks:
+      - capyness_network
+
+  admin-portal:
+    image: capyness-admin-production:v1
+    container_name: capyness-admin-production
+    restart: always
+    ports:
+      - "3001:3001"
+    networks:
+      - capyness_network
+
+  db:
+    image: mysql:8.0
+    container_name: capyness-production-db-1
+    environment:
+      MYSQL_ROOT_PASSWORD: capyness-production-123
+      MYSQL_DATABASE: capyness
+    networks:
+      - capyness_network
+    ports:
+    - "3336:3306"
+
+  # caddy:
+  #   image: caddy:latest
+  #   container_name: caddy
+  #   restart: always
+  #   ports:
+  #     - "3000:3000"
+  #     - "3001:3001"
+  #   volumes:
+  #     - ./Caddyfile:/etc/caddy/Caddyfile
+  #   networks:
+  #     - capyness_network
+  
+networks: 
+  capyness_network:
+    driver: bridge

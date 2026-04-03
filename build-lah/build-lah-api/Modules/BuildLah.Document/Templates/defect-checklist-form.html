@@ -1,0 +1,277 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Inspection Checklist</title>
+
+    <style>
+        @page {
+            size: A4;
+            margin: 16mm 14mm 18mm 14mm;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 18px;
+            color: #222;
+            margin: 0;
+            padding: 0;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .page {
+            width: 100%;
+        }
+
+        .header {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .page-header {
+            width: 100%;
+            margin-bottom: 40px;
+        }
+
+        .header-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .header-left {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .header-date {
+            font-size: 24px;
+            font-weight: 400;
+        }
+
+        .header-right {
+            text-align: right;
+            font-size: 24px;
+        }
+
+        .report-header th {
+            padding: 10px 6px;
+            border: none;
+        }
+
+        table.checklist {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        table.checklist thead {
+            display: table-header-group;
+        }
+
+        table.checklist thead tr.thead-pageheader table,
+        table.checklist thead tr.thead-pageheader td {
+            border: none !important;
+        }
+
+        table.checklist thead tr.thead-pageheader th {
+            background: #fff !important;
+            color: #222 !important;
+            border: none !important;    
+            padding: 0 !important;
+            text-align: left;
+        }
+
+        table.checklist thead tr.thead-pageheader th * {
+            color: #222 !important;
+        }
+
+        table.checklist thead tr.thead-pageheader .page-header {
+            margin: 0 0 40px 0; 
+        }
+
+        .header-table td {
+            padding: 0;
+            vertical-align: top;
+        }
+
+        table.checklist thead tr.thead-columns th {
+            background: #111;
+            color: #fff;
+            font-weight: 700;
+            font-size: 18px;
+            padding: 6px;
+            text-align: center;
+            border: 1px solid #000;
+        }
+
+        table.checklist tbody td {
+            border: 1px solid #000;
+        }
+
+        .col-no {
+            width: 36px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .col-before,
+        .col-after {
+            width: 43%;
+        }
+
+        .col-status {
+            width: 8%;
+            text-align: center;
+            font-weight: 600;
+            white-space: normal; 
+            word-break: break-word;
+            overflow-wrap: break-word; 
+        }
+
+        .photo {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .caption {
+            font-size: 18px;
+            line-height: 1.3;
+        }
+
+        .avoid-break {
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        .signature-page {
+            width: 100%;
+            margin-top: 20mm;
+        }
+
+        .signature-box {
+            border: 1px solid #000;
+            padding: 30px 40px;
+            min-height: 180mm; 
+        }
+
+        .signature-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .sig-col {
+            width: 50%;
+            vertical-align: top;
+            font-size: 18px;
+        }
+
+        .sig-line {
+            margin: 100px 0 8px;
+            border-bottom: 1px dashed #000;
+            width: 220px;
+        }
+
+        .break-before {
+            page-break-before: always;
+            break-before: page;
+        }
+    </style>
+</head>
+
+<body>
+    <!--<div class="page-header">
+        <table class="header-table">
+            <tr>
+                <td class="header-left">
+                    Inspection Checklist<br />
+                    <span class="header-date">Date: {{inspectionDate}}</span>
+                </td>
+                <td class="header-right">
+                    {{projectName}}
+                </td>
+            </tr>
+        </table>
+    </div>-->
+
+    <table class="checklist">
+        <colgroup>
+            <col style="width:6%">
+            <col style="width:42%">
+            <col style="width:42%">
+            <col style="width:10%">
+        </colgroup>
+
+        <thead>
+            <tr class="thead-pageheader">
+                <th colspan="4">
+                    <div class="page-header">
+                        <table class="header-table">
+                            <tr>
+                                <td class="header-left">
+                                    Inspection Checklist<br />
+                                    <span class="header-date">Date: {{inspectionDate}}</span>
+                                </td>
+                                <td class="header-right">
+                                    {{projectName}}
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </th>
+            </tr>
+
+            <tr class="thead-columns">
+                <th class="col-no">No</th>
+                <th class="col-before">Before</th>
+                <th class="col-after">After</th>
+                <th class="col-status">Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {{inspectionRows}}
+        </tbody>
+    </table>
+
+    <div class="signature-page break-before">
+        <div class="page-header">
+            <table class="header-table">
+                <tr>
+                    <td class="header-left">
+                        Inspection Checklist<br />
+                        <span class="header-date">Date: {{inspectionDate}}</span>
+                    </td>
+                    <td class="header-right">
+                        {{projectName}}
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="signature-box">
+            <table class="signature-table">
+                <tr>
+                    <td class="sig-col">
+                        <strong>Prepared by,</strong>
+                        <div class="sig-line"></div>
+                        <div>Consultant’s Signature</div>
+                        <div>Name: {{consultantName}}</div>
+                        <div>Date: {{consultantDate}}</div>
+                    </td>
+                    <td class="sig-col">
+                        <strong>Confirmed by,</strong>
+                        <div class="sig-line"></div>
+                        <div>Client’s Signature</div>
+                        <div>Name: {{clientName}}</div>
+                        <div>Date: {{clientDate}}</div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+::ng-deep .fc .fc-view-harness {
+    // height: max-content !important;
+}
+
+::ng-deep .fc .fc-col-header-cell {
+    padding: 1rem;
+}
+
+::ng-deep .fc .fc-daygrid-day-top {
+    padding: 1rem;
+    flex-direction: row;
+}
+
+ ::ng-deep .fc .fc-daygrid-day-frame {
+    aspect-ratio: 1 / 1.5;
+ }

@@ -1,0 +1,1 @@
+ALTER TABLE `therapists` ADD `calendar_color` varchar(7);

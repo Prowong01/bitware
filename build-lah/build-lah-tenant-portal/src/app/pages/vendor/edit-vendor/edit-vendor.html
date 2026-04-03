@@ -1,0 +1,156 @@
+<app-popup-header [title]="'Edit Vendor'"></app-popup-header>
+<div class="popup-content">
+	<form id="add-vendor-form" action="submit" [formGroup]="form">
+		<h2 class="mb-4 font-medium text-text">Person in Charge</h2>
+		<div class="grid grid-cols-2 gap-5 mb-6">
+			<app-form-input
+				[label]="'Contact Person'"
+				[placeholder]="'Enter Contact Person Name'"
+				[type]="FormInputType.Text"
+				[customFormControl]="getFormControlFromFormGroup(form, 'contactPerson')"
+				[customFormControlName]="'contactPerson'"
+				[showFormError]="showFormError"
+			></app-form-input>
+			<app-form-input
+				[label]="'Contact Number'"
+				[placeholder]="'Enter Contact Number'"
+				[type]="FormInputType.Tel"
+				[customFormControl]="getFormControlFromFormGroup(form, 'phoneNumber')"
+				[customFormControlName]="'phoneNumber'"
+				[showFormError]="showFormError"
+			></app-form-input>
+		</div>
+		<h2 class="mb-4 font-medium text-text">Company Profile</h2>
+		<app-form-input
+			[label]="'Company Name'"
+			[placeholder]="'Enter Company Name'"
+			[type]="FormInputType.Text"
+			[customFormControl]="getFormControlFromFormGroup(form, 'companyName')"
+			[customFormControlName]="'companyName'"
+			[showFormError]="showFormError"
+		></app-form-input>
+		<div class="mb-6"></div>
+		<app-form-input
+			[label]="'Description'"
+			[placeholder]="'Enter Company Description'"
+			[type]="FormInputType.Long"
+			[customFormControl]="getFormControlFromFormGroup(form, 'description')"
+			[customFormControlName]="'description'"
+			[showFormError]="showFormError"
+		></app-form-input>
+		<div class="mb-6"></div>
+		<app-form-input
+			[label]="'Address'"
+			[placeholder]="'Enter Company Address'"
+			[type]="FormInputType.Text"
+			[customFormControl]="getFormControlFromFormGroup(form, 'addressLine1')"
+			[customFormControlName]="'addressLine1'"
+			[showFormError]="showFormError"
+		></app-form-input>
+		<div class="mb-6"></div>
+		<div class="grid grid-cols-2 gap-5 mb-6">
+			<app-form-input
+				[type]="FormInputType.Select"
+				[label]="'Country'"
+				[dropdownOptions]="formattedCountries"
+				[placeholder]="'Select your country'"
+				[showFormError]="showFormError"
+				[customFormControl]="getFormControlFromFormGroup(form, 'country')"
+				[customFormControlName]="'country'"
+				[patchIndex]="countryPatchIndex"
+				[required]="true"
+				(select)="selectCountry($event)"
+			></app-form-input>
+			<app-form-input
+				[type]="FormInputType.Select"
+				[label]="'State'"
+				[dropdownOptions]="formattedStates"
+				[placeholder]="'Select your state'"
+				[showFormError]="showFormError"
+				[customFormControl]="getFormControlFromFormGroup(form, 'state')"
+				[customFormControlName]="'state'"
+				[patchIndex]="statePatchIndex"
+				[required]="true"
+				(select)="selectState($event)"
+			></app-form-input>
+		</div>
+		<div class="grid grid-cols-2 gap-5 mb-6">
+			<app-form-input
+				[label]="'Postcode'"
+				[type]="FormInputType.Text"
+				[placeholder]="'Enter your postcode'"
+				[showFormError]="showFormError"
+				[customFormControl]="getFormControlFromFormGroup(form, 'postalCode')"
+				[customFormControlName]="'postalCode'"
+				[required]="true"
+			></app-form-input>
+			<app-form-input
+				[type]="FormInputType.Select"
+				[label]="'City'"
+				[dropdownOptions]="formattedCities"
+				[placeholder]="'Select your city'"
+				[showFormError]="showFormError"
+				[customFormControl]="getFormControlFromFormGroup(form, 'city')"
+				[customFormControlName]="'city'"
+				[patchIndex]="cityPatchIndex"
+				[required]="true"
+			></app-form-input>
+		</div>
+		<h2 class="mb-4 font-medium text-text">Bank Details</h2>
+		<app-form-input
+			[label]="'Account Name'"
+			[placeholder]="'Enter Account Name'"
+			[type]="FormInputType.Text"
+			[customFormControl]="getFormControlFromFormGroup(form, 'accountName')"
+			[customFormControlName]="'accountName'"
+			[showFormError]="showFormError"
+		></app-form-input>
+		<div class="mb-6"></div>
+		<div class="grid grid-cols-2 gap-5 mb-6">
+			<app-form-input
+				[label]="'Bank'"
+				[placeholder]="'Select Bank'"
+				[type]="FormInputType.Select"
+				[customFormControl]="getFormControlFromFormGroup(form, 'bank')"
+				[customFormControlName]="'bank'"
+				[showFormError]="showFormError"
+				[dropdownOptions]="banksDropdownOptions"
+				[patchIndex]="bankPatchIndex"
+			></app-form-input>
+			<app-form-input
+				[label]="'Account Number'"
+				[placeholder]="'Enter Account Number'"
+				[type]="FormInputType.Text"
+				[customFormControl]="getFormControlFromFormGroup(form, 'accountNumber')"
+				[customFormControlName]="'accountNumber'"
+				[showFormError]="showFormError"
+			></app-form-input>
+		</div>
+		<h2 class="mb-4 font-medium text-text">Others</h2>
+		<app-form-input
+			[label]="'Categories'"
+			[placeholder]="'Select Categories'"
+			[dropdownOptions]="categoriesDropdownOptions"
+			[type]="FormInputType.MultiSelect"
+			[customFormControl]="getFormControlFromFormGroup(form, 'categoryIds')"
+			[customFormControlName]="'categoryIds'"
+			[patchData]="categoriesPatchData"
+			[showFormError]="showFormError"
+		></app-form-input>
+		<div class="mb-6"></div>
+		<app-form-input
+			[label]="'Remarks'"
+			[placeholder]="'Enter Remarks'"
+			[type]="FormInputType.Long"
+			[customFormControl]="getFormControlFromFormGroup(form, 'remark')"
+			[customFormControlName]="'remark'"
+			[showFormError]="showFormError"
+		></app-form-input>
+	</form>
+</div>
+<app-popup-footer
+	[type]="'edit'"
+	[loading]="isLoading"
+	(openDeleteEmitter)="onOpenDelete()"
+	(editEmitter)="onEdit()"
+></app-popup-footer>

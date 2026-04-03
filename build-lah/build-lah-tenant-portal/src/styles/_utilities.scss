@@ -1,0 +1,269 @@
+@import './variables';
+
+@tailwind base;
+@tailwind utilities;
+@tailwind components;
+
+@layer utilities {
+  .brand {
+      font-family: var(--brand-font-family) !important;
+      color: var(--color-primary) !important;
+      line-height: 100% !important;
+      font-weight: 600 !important;
+  }
+
+  .default-container {
+    @apply bg-[white] p-4 rounded-large w-full transition-all duration-300 ease-in-out;
+  }
+
+  .liquid-glass,
+  .custom-box-liquid-glass,
+  .custom-box-liquid-glass-no-graphics,
+  .type-two-progress-bar {
+    background-color: var(--color-liquid-glass);
+    backdrop-filter: url(#glass-distortion) blur(3px);
+    --webkit-backdrop-filter: url(#glass-distortion) blur(3px);
+    // position: relative;
+  }
+
+  .liquid-glass::before,
+  .custom-box-light::before,
+  .custom-box-liquid-glass::before,
+  .light-stats-box::before,
+  .type-two-progress-bar::before,
+  .custom-box-liquid-glass-no-graphics::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px; 
+    border-radius: inherit;
+    -webkit-mask: 
+      linear-gradient(#fff 0 0) content-box, 
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    z-index: 4;
+    pointer-events: none; /* Prevent mouse events on the pseudo-element */
+    background: conic-gradient(from 300deg at 50% 50%, white 0%, #fcfcfc66 25%, #ffffff 50%, #fcfcfc66 75%, white 100%);
+  }
+
+  .custom-box-liquid-glass-no-graphics {
+    border-radius: var(--border-radius-large);
+  }
+
+  .custom-box-liquid-glass {
+    background-image: url('/assets/images/stats-box-bg-light-graphics.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    border-radius: var(--border-radius-large);
+  }
+
+  .custom-box-light-no-graphics {
+    background-color: var(--color-background);
+    border-radius: var(--border-radius-large);
+    position: relative;
+  }
+
+  .custom-box-light {
+    background-color: var(--color-background);
+    background-image: url('/assets/images/stats-box-bg-light-graphics.svg');
+    background-repeat: no-repeat;
+    background-position: bottom;
+    background-size: 100%;
+    border-radius: var(--border-radius-large);
+    position: relative;
+  }
+
+  .custom-box-dark-no-graphics {
+    background-color: var(--color-text-light);
+    border-radius: var(--border-radius-large);
+    position: relative;
+  }
+
+  .custom-box-dark {
+    background-color: var(--color-text-light);
+    background-image: url('/assets/images/stats-box-bg-dark-graphics.svg');
+    background-repeat: no-repeat;
+    background-position: bottom;
+    background-size: 100%;
+    border-radius: var(--border-radius-large);
+    position: relative;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none;  /* IE and Edge */
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+      display: none;
+      padding-top: 10px
+  }
+
+  .page-title {
+    @apply font-medium text-xl text-text mb-6;
+  }
+
+  .filter-group,
+  .button-group {
+    @apply flex flex-row items-stretch gap-2;
+  }
+
+  .option-dropdown {
+    @apply mt-2 max-h-80 no-scrollbar border border-border w-fit min-w-0;
+  }
+
+  .popup-content {
+    padding: 1.25rem !important;
+    @apply max-h-[60vh] overflow-y-auto no-scrollbar;
+  }
+
+  .checkbox-container {
+    position: relative;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .checkbox-container > input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 1rem;
+    width: 1rem;
+    z-index: 2;
+    inset: 0;
+  }
+
+  .checkbox-container > input:disabled,
+  .checkbox-container > input:disabled + .checkmark {
+    cursor: default;
+  }
+
+  .checkbox-container .checkmark {
+    border: solid 1px var(--color-border);
+    border-radius: 2px;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+  }
+
+  .checkbox-container .checkmark:after {
+    content: "";
+    display: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    background-image: url('/assets/images/table-tick.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    background-color: black;
+    border: solid 1px black;
+  }
+
+  .checkbox-container input:checked ~ .checkmark:after {
+    display: block;
+  }
+
+  .checkbox-container input:checked ~ .checkmark {
+    border: solid 1px black;
+  }
+
+  .file-checkbox-container {
+    position: relative;
+    cursor: pointer;
+    height: 1rem;
+    aspect-ratio: 1/1;
+  }
+
+  .file-checkbox-container > input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 100%;
+    width: 100%;
+    z-index: 2;
+    inset: 0;
+  }
+
+  .file-checkbox-container .checkmark {
+    border: solid 1px white;
+    border-radius: var(--border-radius-default);
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--color-liquid-glass);
+    backdrop-filter: blur(10px);
+  }
+
+  .file-checkbox-container .checkmark:after {
+    content: "";
+    display: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--border-radius-default);
+    background: transparent;
+    background-image: url('/assets/images/table-tick.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-color: var(--color-blue);
+    border: solid 1px var(--color-blue);
+  }
+
+  .file-checkbox-container input:checked ~ .checkmark:after {
+    display: block;
+  }
+
+  .file-checkbox-container input:checked ~ .checkmark {
+    border: solid 1px var(--color-blue);
+  }
+
+  .red {
+    background-color: var(--color-background-red);
+    color: var(--color-text-red);
+  }
+
+  .blue {
+      background-color: var(--color-background-blue);
+      color: var(--color-text-blue);
+  }
+
+  .tiffany {
+      background-color: var(--color-background-tiffany);
+      color: var(--color-text-tiffany);
+  }
+
+  .green {
+      background-color: var(--color-background-green);
+      color: var(--color-text-green);
+  }
+
+  .orange {
+      background-color: var(--color-background-orange);
+      color: var(--color-text-orange);
+  }
+
+  .purple {
+      background-color: var(--color-background-purple);
+      color: var(--color-text-purple);
+  }
+
+  .grey {
+      background-color: var(--color-background-grey);
+      color: var(--color-text-grey);
+  }
+
+  .wide-offcanvas {
+    width: 500px;
+  }
+}
+

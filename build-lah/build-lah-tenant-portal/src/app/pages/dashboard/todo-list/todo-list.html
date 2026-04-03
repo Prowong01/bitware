@@ -1,0 +1,87 @@
+<div class="rounded-default w-full overflow-hidden flex flex-col min-h-[300px] h-full">
+	<div
+		class="todo-list-header px-4 py-3 rounded-t-default flex flex-row justify-between items-center"
+	>
+		<span class="font-bold text-white">To Do List</span>
+	</div>
+	<div
+		class="border border-border border-t-0 rounded-b-default grow flex flex-col justify-between bg-white"
+	>
+		<div class="overflow-y-auto max-h-[300px]">
+			@for (task of tasks(); let i = $index; track task.id) {
+			<div class="flex flex-row justify-between items-center gap-2 px-4 pt-2 pb-1">
+				<div class="flex flex-row items-center gap-2 min-w-0">
+					<div class="checkbox-container">
+						<input
+							type="checkbox"
+							name="task{{ i }}"
+							id="task{{ i }}"
+							[ngModel]="task.isDone"
+							(change)="toggleTaskDone(task)"
+						/>
+						<span class="checkmark"></span>
+					</div>
+					<span class="line-clamp-1 text-sm" [class.line-through]="task.isDone"
+						>{{ task.taskName }}</span
+					>
+				</div>
+				<div ngbDropdown container="body" class="flex-shrink-0">
+					<button
+						type="button"
+						ngbDropdownToggle
+						class="action-menu-btn"
+					>
+						<svg
+							width="14"
+							height="14"
+							viewBox="0 0 16 16"
+							fill="none"
+							xmlns="http://www.w3.org/2000/svg"
+						>
+							<path
+								d="M8 9C8.55228 9 9 8.55228 9 8C9 7.44772 8.55228 7 8 7C7.44772 7 7 7.44772 7 8C7 8.55228 7.44772 9 8 9Z"
+								fill="#6B7280"
+							/>
+							<path
+								d="M8 5C8.55228 5 9 4.55228 9 4C9 3.44772 8.55228 3 8 3C7.44772 3 7 3.44772 7 4C7 4.55228 7.44772 5 8 5Z"
+								fill="#6B7280"
+							/>
+							<path
+								d="M8 13C8.55228 13 9 12.5523 9 12C9 11.4477 8.55228 11 8 11C7.44772 11 7 11.4477 7 12C7 12.5523 7.44772 13 8 13Z"
+								fill="#6B7280"
+							/>
+						</svg>
+					</button>
+					<div ngbDropdownMenu class="option-dropdown">
+						<button class="text-sm text-center" ngbDropdownItem (click)="onEditTask(task)">
+							Rename
+						</button>
+						<button
+							class="text-sm text-center text-text-red"
+							ngbDropdownItem
+							(click)="onDeleteTask(task.id)"
+						>
+							Delete
+						</button>
+					</div>
+				</div>
+			</div>
+			@if (task.dueDateTime) {
+			<div class="px-4 pt-1 pb-2">
+				<app-tag [text]="formatDueDate(task.dueDateTime)" [color]="TagColor.orange"></app-tag>
+			</div>
+			} } @empty {
+			<div class="px-4 py-6 text-sm text-text-lightest text-center">No tasks yet.</div>
+			}
+		</div>
+		<div class="px-4 py-3 border-t border-border">
+			<app-button
+				[fullWidth]="true"
+				[colorScheme]="'secondary'"
+				[customTextColor]="'black'"
+				[label]="'+ Add Task'"
+				(onClick)="onAddTask()"
+			></app-button>
+		</div>
+	</div>
+</div>

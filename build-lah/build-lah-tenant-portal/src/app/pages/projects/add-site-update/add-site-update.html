@@ -1,0 +1,95 @@
+<div class="pb-[250px]">
+	<app-breadcrumb [items]="breadcrumbItems()"></app-breadcrumb>
+	<div class="default-container">
+		<h1 class="page-title">Create Site Update Form</h1>
+		<div>
+			<form [formGroup]="siteUpdateForm" (ngSubmit)="onSubmit()">
+				<div class="flex flex-col gap-5 mb-6">
+					@if (project) {
+					<app-form-input
+						[label]="'Project Name'"
+						[displayValue]="project.projectName"
+						[type]="FormInputType.Display"
+					></app-form-input>
+					}
+
+					<app-form-input
+						[label]="'Project Manager'"
+						[placeholder]="'Select Project Manager'"
+						[type]="FormInputType.Select"
+						[showFormError]="showFormErrors()"
+						[customFormControl]="getFormControlFromFormGroup(siteUpdateForm, 'projectManagerId')"
+						[customFormControlName]="'projectManagerId'"
+						[dropdownOptions]="projectManagerDropdownOptions()"
+					></app-form-input>
+
+					<h2 class="page-title">Site Updates</h2>
+					@for (update of updates.controls; track $index; let i=$index) {
+					<div class="mb-8 p-6 border border-border rounded-default gap-y-2 flex flex-col">
+						<div class="w-full flex justify-between items-center">
+							<div class="text-md">Site Updates {{ i + 1 }}</div>
+							@if(i > 0) {
+							<div>
+								<img
+									class="w-3 cursor-pointer"
+									(click)="handleDeleteUpdate(i)"
+									src="/assets/images/bin.svg"
+									alt=""
+								/>
+							</div>
+							}
+						</div>
+						<app-form-input
+							[label]="'Choose file'"
+							[placeholder]="'Supported file types: JPG, JPEG, PNG, PDF. Total file size not exceeding 1GB'"
+							[type]="FormInputType.Upload"
+							[customFormControl]="getFormControlFromFormGroup(toGroup(update), 'files')"
+							[customFormControlName]="'files'"
+							[showFormError]="showFormErrors()"
+							[acceptedFileTypes]="acceptedFileTypes"
+							[multipleFile]="true"
+							[nonWhiteBackground]="true"
+						></app-form-input>
+
+						<app-form-input
+							[label]="'Remarks'"
+							[placeholder]="'Enter Remarks'"
+							[type]="FormInputType.Long"
+							[customFormControl]="getFormControlFromFormGroup(toGroup(update), 'remarks')"
+							[customFormControlName]="'remarks'"
+							[showFormError]="showFormErrors()"
+							[nonWhiteBackground]="true"
+						></app-form-input>
+					</div>
+					}
+					<app-button
+						[label]="'Add Site Update'"
+						[type]="'button'"
+						[usage]="'add'"
+						[colorScheme]="'tertiary'"
+						(onClick)="handleAddUpdate()"
+					></app-button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+<div class="absolute w-full left-0 bottom-0 bg-white z-40 p-5">
+	<div class="flex flex-row justify-end items-center gap-5 w-full">
+		<app-button
+			[label]="'Cancel'"
+			[type]="'button'"
+			[colorScheme]="'tertiary'"
+			(onClick)="onCancel()"
+		></app-button>
+		<app-button
+			[label]="'Submit'"
+			[type]="'button'"
+			[usage]="'add'"
+			[colorScheme]="'primary'"
+			[loading]="isLoading()"
+			(onClick)="onSubmit()"
+		></app-button>
+	</div>
+</div>

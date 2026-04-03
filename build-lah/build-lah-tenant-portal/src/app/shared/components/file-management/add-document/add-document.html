@@ -1,0 +1,19 @@
+<app-popup-header [title]="'Add File'"></app-popup-header>
+<div class="popup-content">
+	<form id="add-document-form" action="submit" [formGroup]="form">
+		<app-form-input
+			[label]="'Upload File'"
+			[placeholder]="placeholderText"
+			[type]="FormInputType.Upload"
+			[customFormControl]="getFormControlFromFormGroup(form, 'files')"
+			[showFormError]="showFormError"
+			[acceptedFileTypes]="acceptedFileTypes"
+			[multipleFile]="multipleFiles"
+		></app-form-input>
+	</form>
+</div>
+<app-popup-footer
+	[type]="'create'"
+	[loading]="isLoading"
+	(createEmitter)="onCreate()"
+></app-popup-footer>

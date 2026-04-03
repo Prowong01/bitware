@@ -1,0 +1,81 @@
+<div class="max-w-[800px] mx-auto">
+	<h1 class="page-title">User Profile</h1>
+	<div class="default-container rounded-default">
+		<form [formGroup]="form" (ngSubmit)="onSave()">
+			<table class="w-full mb-6">
+				<tbody>
+					<tr>
+						<td class="py-2">Profile Picture</td>
+						<td class="py-2 float-end">
+							@if (logoPreviewUrl()) {
+							<div
+								class="cursor-pointer aspect-square rounded-[.5rem] overflow-hidden w-20 h-20 relative"
+								(click)="onOpenAddPhoto()"
+							>
+								<img [src]="logoPreviewUrl()" alt="Company Logo" class="w-full h-full absolute" />
+							</div>
+							} @else {
+							<div
+								class="cursor-pointer aspect-square rounded-[.5rem] bg-[#B3B3B366] w-20 h-20 font-medium text-text flex justify-center items-center"
+								(click)="onOpenAddPhoto()"
+							>
+								{{ data()?.fullName[0] }}
+							</div>
+							}
+						</td>
+					</tr>
+					<tr>
+						<td class="py-2">Full Name</td>
+						<td class="py-2">
+							<app-form-input
+								[label]="'Full Name'"
+								[placeholder]="'Enter Full Name'"
+								[type]="FormInputType.Text"
+								[customFormControl]="getFormControlFromFormGroup(form, 'fullName')"
+								[customFormControlName]="'fullName'"
+								[showFormError]="showFormError"
+								[withLabel]="false"
+							></app-form-input>
+						</td>
+					</tr>
+					<tr>
+						<td class="py-2">Identity Number</td>
+						<td class="py-2">
+							<app-form-input
+								[label]="'Identity Number'"
+								[placeholder]="'Enter Identity Number'"
+								[type]="FormInputType.Text"
+								[customFormControl]="getFormControlFromFormGroup(form, 'identityNo')"
+								[customFormControlName]="'identityNo'"
+								[showFormError]="showFormError"
+								[withLabel]="false"
+							></app-form-input>
+						</td>
+					</tr>
+					<tr>
+						<td class="py-2">Phone Number</td>
+						<td class="py-2">
+							<app-form-input
+								[label]="'Phone Number'"
+								[placeholder]="'Enter Phone Number'"
+								[type]="FormInputType.Text"
+								[customFormControl]="getFormControlFromFormGroup(form, 'phoneNumber')"
+								[customFormControlName]="'phoneNumber'"
+								[showFormError]="showFormError"
+								[withLabel]="false"
+							></app-form-input>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<div class="flex flex-row justify-end items-center">
+				<app-button
+					[label]="'Save Changes'"
+					[colorScheme]="'primary'"
+					[type]="'submit'"
+					[loading]="isLoading"
+				></app-button>
+			</div>
+		</form>
+	</div>
+</div>

@@ -1,0 +1,67 @@
+@if (showFilter) {
+<div
+	class="w-full filter-group mb-6"
+	animate.enter="expand-animation"
+	animate.leave="collapse-animation"
+>
+	<div class="grow">
+		<app-form-input
+			[label]="'Search Activity'"
+			[placeholder]="'Search Activity'"
+			[type]="FormInputType.Text"
+			[withLabel]="false"
+			[isRoundedFull]="true"
+			[customFormControl]="searchTerm"
+		></app-form-input>
+	</div>
+	<!-- <div>
+            <app-datepicker
+                #startDatePicker
+                [label]="'Select Date'"
+                [isRoundedFull]="true"
+                (select)="onStartDateSelected($event)"
+            ></app-datepicker>
+        </div>
+        <div>
+            <app-datepicker
+                #endDatePicker
+                [label]="'Select Date'"
+                [isRoundedFull]="true"
+                (select)="onEndDateSelected($event)"
+            ></app-datepicker>
+        </div> -->
+	<div>
+		<app-dropdown-menu
+			#statusDropdown
+			[label]="'Select Status'"
+			[options]="statusDropdownOptions"
+			[paddingSize]="'full'"
+			[fullWidth]="true"
+			[isRoundedFull]="true"
+			(select)="onStatusSelected($event)"
+		></app-dropdown-menu>
+	</div>
+	<div>
+		<app-button
+			[label]="'Clear Filter'"
+			[colorScheme]="'tertiary'"
+			[type]="'button'"
+			[paddingSize]="'full'"
+			(onClick)="clearFilters()"
+		></app-button>
+	</div>
+</div>
+}
+<app-table
+	[headers]="headers"
+	[withNumbering]="true"
+	[actions]="actions"
+	[data]="data()"
+	[currentPage]="currentPage()"
+	[totalItems]="totalItems()"
+	[pageSize]="itemsPerPage()"
+	[onRowClick]="onTableRowClick.bind(this)"
+	(pageChangeEmitter)="onPageChange($event)"
+	(pageSizeChangeEmitter)="onPageSizeChange($event)"
+	(sortChangeEmitter)="onSortChange($event)"
+></app-table>

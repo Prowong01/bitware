@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Aleo:ital,wght@0,100..900;1,100..900&display=swap');
+@import 'tailwindcss';
+@plugin "daisyui" {
+    themes: false;
+}
+
+@theme {
+    --color-primary: #897157;         
+    --color-primary-light: #A67B5B;   
+    --color-primary-lighter: #BC9773;    
+    --color-primary-dark: #675A50;   
+    --color-primary-darker: #938477;   
+    --color-secondary: #F3A370;      
+    --color-secondary-dark: #D77E56;  
+    --color-secondary-darker: #B27056;  
+    --color-tertiary: #FFF8DB;     
+    --color-focus: #A3A398;   
+    --color-focus-light: #C9C9C9;   
+    --color-background: #FAF5EF;  
+    --color-background-dark: #F7E6D5;
+    --alert-color: oklch(71% .194 13.428);
+    --color-base-content: oklch(21% .006 285.885);
+}
+
+
+html, body {
+    font-family: 'Aleo', sans-serif !important;
+    color: var(--color-primary);
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none !important;
+    margin: 0 !important;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield !important;
+    appearance: textfield;
+}
+
+input:where(:not([type="checkbox"],[type="radio"],[type="file"])),
+textarea,
+select {
+    background-color: var(--color-tertiary);
+    border: 2px solid var(--color-primary);
+    color: var(--color-primary);
+    border-radius: 8px;
+    width: 100%;
+    font-size: 16px; /* Prevents zoom on iOS */
+    font-weight: 400;
+    padding: 10px 12px;
+    min-height: 44px; /* Touch-friendly minimum height */
+}
+
+@media (min-width: 768px) {
+    input:where(:not([type="checkbox"],[type="radio"],[type="file"])),
+    textarea,
+    select {
+        font-size: 14px;
+        padding: 8px 12px;
+        min-height: auto;
+    }
+}
+
+input:where(:not([type="checkbox"],[type="radio"],[type="file"])):focus,
+textarea:focus,
+select:focus {
+    outline: none;
+}
+
+input:where(:not([type="checkbox"],[type="radio"],[type="file"]))::placeholder,
+textarea::placeholder {
+    color: var(--color-primary-lighter);
+}
+
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url('/images/dropdown-icon.svg');
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    cursor: pointer;
+    padding-right: 30px !important;
+    min-width: 150px;
+}
+
+option {
+    font-size: 20px;
+}
+
+.checkbox {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    background: transparent;
+
+    label {
+        text-wrap: nowrap;
+    }
+}
+
+.custom-checkbox {
+    position: relative;
+    cursor: pointer;
+    border: solid 2px var(--color-primary);
+    height: 16px;
+    min-width: 16px;
+    box-sizing: content-box;
+    
+    input {
+        position: absolute;
+        opacity: 0;
+        cursor: pointer;
+        height: 16px;
+        width: 16px;
+        z-index: 2;
+        inset: 0;
+    }
+
+    .checkmark {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: transparent;
+        transition: background 0.2s;
+        background-image: url('/images/tick.svg');
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+        background-color: var(--color-background-dark);
+    }
+
+    .checkmark:after {
+        content: "";
+        position: absolute;
+        display: block;
+        background-color: var(--color-background-dark);
+        width: 100%;
+        height: 100%;
+    }
+
+    input:checked ~ .checkmark:after {
+        display: none;
+    }
+
+    &:has(input:disabled) {
+        opacity: 0.4;
+        cursor: not-allowed;
+        border-color: var(--color-focus-light);
+
+        input {
+            cursor: not-allowed;
+        }
+    }
+
+    &:has(input:disabled) + label {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+}

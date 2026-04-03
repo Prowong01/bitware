@@ -1,0 +1,35 @@
+.expand-animation {
+    transform-origin: top;
+    animation: expand 0.3s linear forwards;
+}
+
+.collapse-animation {
+    transform-origin: top;
+    animation: collapse 0.3s linear forwards;
+}
+
+@keyframes expand {
+    from {
+    //   transform: scaleY(0);
+      max-height: 0;
+      opacity: 0;
+    }
+    to {
+    //   transform: scaleY(1);
+      max-height: 100px; // Set a max-height for the expanded state
+      opacity: 1;
+    }
+}
+
+@keyframes collapse {
+    from {
+    //   transform: scaleY(1);
+      max-height: 1000px; // Set a max-height for the expanded state
+      opacity: 1;
+    }
+    to {
+    //   transform: scaleY(0);
+      max-height: 0;
+      opacity: 0;
+    }
+}

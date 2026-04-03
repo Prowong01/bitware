@@ -1,0 +1,10 @@
+** CONFIRM YOUR EMAIL **
+
+Welcome to BuildLah.
+Let's confirm your email address
+
+{{ OTP }}
+
+
+
+This is a system generated e-mail. Kindly do not reply

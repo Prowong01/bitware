@@ -1,0 +1,26 @@
+<div ngbDropdown #dropdown="ngbDropdown" [attr.aria-labelledby]="label" class="input-select">
+	<div [class.rounded-full]="isRoundedFull" [class.rounded-default]="!isRoundedFull">
+		<input
+			#inputSelectInput
+			class="w-full"
+			[type]="FormInputType.Text"
+			[id]="customFormControlName"
+			[name]="customFormControlName"
+			[formControl]="customFormControl"
+			[placeholder]="placeholder"
+			[required]="required"
+			(blur)="focusOutInput()"
+		/>
+	</div>
+	<div
+		class="max-h-80 overflow-y-auto no-scrollbar border-border rounded-default text-sm z-50 mt-1"
+		ngbDropdownMenu
+		[attr.aria-labelledby]="label"
+	>
+		@for (item of filteredOptions(); track item) {
+		<button #optionBtn type="button" ngbDropdownItem (click)="selectItem(item)">
+			{{ item.label }}
+		</button>
+		}
+	</div>
+</div>

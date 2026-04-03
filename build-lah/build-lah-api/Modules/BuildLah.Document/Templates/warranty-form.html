@@ -1,0 +1,279 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Warranty Form</title>
+
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 12px;
+            color: gray;
+            margin: 0;
+            padding: 0;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .page {
+            width: 100%;
+        }
+
+        .header {
+            display: table;
+            width: 100%;
+            margin-bottom: 24px;
+        }
+
+        .header-left {
+            display: table-cell;
+            vertical-align: top;
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        .header-right {
+            display: table-cell;
+            vertical-align: top;
+            text-align: right;
+        }
+
+        .logo {
+            width: 60px;
+            height: auto;
+        }
+
+        .title {
+            margin: 30px 0 18px;
+            font-size: 18px;
+            letter-spacing: 4px;
+            font-weight: 600;
+        }
+
+        .info {
+            display: table;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .info-col {
+            display: table-cell;
+            width: 50%;
+            vertical-align: top;
+        }
+
+        .info-row {
+            margin-bottom: 6px;
+        }
+
+        .label {
+            display: inline-block;
+            width: 90px;
+            font-weight: 600;
+        }
+
+        .value {
+            display: inline-block;
+            border-bottom: 1px solid #000;
+            min-width: 220px;
+        }
+
+        .section-bar {
+            background: #efefef;
+            border-top: 1px solid #999;
+            border-bottom: 1px solid #999;
+            padding: 6px 8px;
+            font-weight: 700;
+            margin-top: 22px;
+            margin-bottom: 10px;
+        }
+
+        .text {
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .underline {
+            display: inline-block;
+            border-bottom: 1px solid #000;
+            min-width: 140px;
+            text-align: center;
+        }
+
+        .coverage {
+            width: 85%;
+            border-collapse: collapse;
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+        .coverage th,
+        .coverage td {
+            border: 1px solid #666;
+            padding: 6px;
+            vertical-align: top;
+        }
+
+        .coverage th {
+            background: #f5f5f5;
+            font-weight: 700;
+        }
+
+        ol {
+            margin: 6px 0 0 18px;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 4px;
+        }
+
+        .signature-box {
+            background: #efefef;
+            border: 1px solid #777;
+            padding: 14px;
+            margin-top: 28px;
+        }
+
+        .signature-line {
+            margin-top: 28px;
+            border-bottom: 1px solid #000;
+            width: 260px;
+        }
+
+        .note {
+            margin-top: 14px;
+            font-size: 10px;
+            color: #555;
+        }
+
+        .dark-text {
+            color: #484848;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+
+        <div class="header">
+            <div class="header-left">
+                <strong class="dark-text">{{companyName}} {{registerNo}}</strong><br />
+                {{line1}}<br />
+                {{line2}},<br />
+                {{city}},<br />
+                {{postcode}} {{state}}
+            </div>
+            <div class="header-right">
+                <img src="{{logoUrl}}" class="logo" />
+            </div>
+        </div>
+
+        <div class="title dark-text">WARRANTY FORM</div>
+
+        <div class="info">
+            <div class="info-col">
+                <div class="info-row dark-text"><span class="label">CLIENT</span><span class="value">{{clientName}}</span></div>
+                <div class="info-row dark-text"><span class="label">CONTACT</span><span class="value">{{contact}}</span></div>
+                <div class="info-row dark-text"><span class="label">ADDRESS</span><span class="value">{{address}}</span></div>
+            </div>
+            <div class="info-col">
+                <div class="info-row dark-text"><span class="label">DATE</span><span class="value">{{date}}</span></div>
+                <div class="info-row dark-text"><span class="label">PROJECT NO</span><span class="value">{{projectNo}}</span></div>
+                <div class="info-row dark-text"><span class="label">CONSULTANT</span><span class="value">{{consultant}}</span></div>
+            </div>
+        </div>
+
+        <div class="section-bar dark-text">WARRANTY VALIDITY</div>
+        <div class="text">
+            Date of Handover [
+            <span class="underline">{{handoverDate}}</span>
+            ]<br /><br />
+            1. Standard warranty is valid for 12 months from Date of Handover to
+            <span class="underline">{{warrantyEndDate}}</span>
+            unless otherwise stated.<br />
+            2. The warranty will be voided if balance final payment has not been received within 14 days of handover.
+        </div>
+
+        <div class="section-bar dark-text">WARRANTY COVERAGE</div>
+        <table class="coverage">
+            <tr>
+                <th class="dark-text">Item / Workmanship Category</th>
+                <th class="dark-text">Coverage Duration</th>
+                <th class="dark-text">Notes / Exclusions</th>
+            </tr>
+            <tr>
+                <td>Structural Works</td>
+                <td>12 months</td>
+                <td>Subject to regular use</td>
+            </tr>
+            <tr>
+                <td>Plumbing Works</td>
+                <td>12 months</td>
+                <td>Excludes clogs due to misuse</td>
+            </tr>
+            <tr>
+                <td>Electrical Works</td>
+                <td>12 months</td>
+                <td>Covers installation, excludes electrical appliances and items</td>
+            </tr>
+            <tr>
+                <td>Carpentry &amp; Joinery</td>
+                <td>12 months</td>
+                <td>Covers hinges and runner only. Excludes scratches, dirt, moisture and wear &amp; tear</td>
+            </tr>
+            <tr>
+                <td>Painting &amp; Finishes</td>
+                <td>6 months</td>
+                <td>Peeling, bubbling not due to impact, scratches or dirt</td>
+            </tr>
+            <tr>
+                <td>Glass &amp; Mirror Installations</td>
+                <td>6 months</td>
+                <td>Does not cover breakage</td>
+            </tr>
+            <tr>
+                <td>Doors, Hinges &amp; Locks</td>
+                <td>6 months</td>
+                <td>Misalignment, malfunctioning only</td>
+            </tr>
+        </table>
+
+        <div class="section-bar dark-text">EXCLUSIONS</div>
+        <div class="text">
+            This warranty does not cover the following:
+            <ol>
+                <li>Wear and tear from normal use.</li>
+                <li>Accidental damage, misuse or neglect after handover.</li>
+                <li>Items not covered in quotation.</li>
+                <li>Third-party warranty items.</li>
+                <li>Water damage from external factors.</li>
+                <li>Alterations by third parties.</li>
+                <li>Natural disasters.</li>
+                <li>Cracks due to natural settlement.</li>
+            </ol>
+            <br/>
+            There may be inspection charges if the issue is not covered under warranty.
+        </div>
+
+        <div class="signature-box">
+            <strong class="dark-text">CONFIRMED AND ACKNOWLEDGED BY</strong><br /><br />
+            <div class="signature-line"></div>
+            Signed on behalf of <strong class="dark-text">{{companyName}}</strong><br/>
+            [Name]<br />
+            [Date]<br />
+            [Company Stamp]
+        </div>
+
+        <div class="note">
+            Note: This warranty form does not substitute for legally binding contractual terms.
+            Please refer to the original agreement for full terms and limitations.
+        </div>
+    </div>
+</body>
+</html>

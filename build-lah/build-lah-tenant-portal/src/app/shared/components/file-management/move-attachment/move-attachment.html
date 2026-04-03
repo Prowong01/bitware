@@ -1,0 +1,20 @@
+<app-popup-header [title]="'Move Attachment to Folder'"></app-popup-header>
+<div class="popup-content">
+	<form id="move-attachment-form" action="submit" [formGroup]="form">
+		<app-form-input
+			[label]="'Folder Name'"
+			[placeholder]="'Select folder name'"
+			[type]="FormInputType.Select"
+			[customFormControl]="getFormControlFromFormGroup(form, 'folderId')"
+			[showFormError]="showFormError"
+			[dropdownOptions]="folderDropdownOptions"
+			[withPlaceholder]="false"
+			[patchIndex]="0"
+		></app-form-input>
+	</form>
+</div>
+<app-popup-footer
+	[type]="'create'"
+	[createLabel]="'Confirm'"
+	(createEmitter)="onConfirm()"
+></app-popup-footer>

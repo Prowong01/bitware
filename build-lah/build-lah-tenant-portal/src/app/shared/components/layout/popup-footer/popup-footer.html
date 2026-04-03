@@ -1,0 +1,96 @@
+<div class="w-full px-5 py-3 border-t border-border grid grid-cols-4 gap-2">
+    @if (type == "confirm") {
+        <div class="col-start-3">
+            <app-button
+                [label]="cancelLabel"
+                [colorScheme]="'tertiary'"
+                [type]="'button'"
+                [fullWidth]="true"
+                (onClick)="onCancel()"
+            ></app-button>
+        </div>
+        <div class="col-start-4">
+            <app-button
+                [label]="confirmLabel"
+                [colorScheme]="'primary'"
+                [type]="'button'"
+                [fullWidth]="true"
+                (onClick)="onConfirm()"
+            ></app-button>
+        </div>      
+    } @else if (type == "create") {
+        <div class="col-start-3">
+            <app-button
+                [label]="cancelLabel"
+                [colorScheme]="'tertiary'"
+                [type]="'button'"
+                [fullWidth]="true"
+                (onClick)="onCancel()"
+            ></app-button>
+        </div>
+        <div class="col-start-4">
+            <app-button
+                [label]="createLabel"
+                [colorScheme]="'primary'"
+                [type]="'button'"
+                [fullWidth]="true"
+                [loading]="loading"
+                (onClick)="onCreate()"
+            ></app-button>
+        </div>
+    } @else if (type == "edit") {
+        <div class="col-start-1">
+            <app-button
+                [label]="deleteLabel"
+                [customBackground]="'transparent'"
+                [customTextColor]="'var(--color-text-red)'"
+                [customBorder]="'solid 1px var(--color-text-red)'"
+                [type]="'button'"
+                [fullWidth]="true"
+                (onClick)="onOpenDelete()"
+            ></app-button>
+        </div>
+        <div class="col-start-3">
+            <app-button
+                [label]="cancelLabel"
+                [colorScheme]="'tertiary'"
+                [type]="'button'"
+                [fullWidth]="true"
+                (onClick)="onCancel()"
+            ></app-button>
+        </div>
+        <div class="col-start-4">
+            <app-button
+                [label]="editLabel"
+                [colorScheme]="'primary'"
+                [type]="'button'"
+                [fullWidth]="true"
+                [loading]="loading"
+                (onClick)="onEdit()"
+            ></app-button>
+        </div>
+    } @else if (type == "delete") {
+        <div class="col-start-3">
+            <app-button
+                [label]="cancelLabel"
+                [customBackground]="'transparent'"
+                [customTextColor]="'var(--color-text-red)'"
+                [customBorder]="'solid 1px var(--color-text-red)'"
+                [type]="'button'"
+                [fullWidth]="true"
+                (onClick)="onCancel()"
+            ></app-button>
+        </div>
+        <div class="col-start-4">
+            <app-button
+                [label]="deleteLabel"
+                [customBackground]="'var(--color-text-red)'"
+                [customTextColor]="'white'"
+                [type]="'button'"
+                [fullWidth]="true"
+                [loading]="loading"
+                (onClick)="onDelete()"
+            ></app-button>
+        </div>
+    } 
+</div>

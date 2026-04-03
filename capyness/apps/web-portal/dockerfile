@@ -1,0 +1,29 @@
+# Use an official Node.js runtime as the base image
+FROM node:22.11.0
+
+# Set the working directory inside the container
+WORKDIR /capyness-web-production
+
+# Copy package.json and package-lock.json (or yarn.lock)
+COPY package*.json ./
+COPY apps/web-portal/package*.json ./apps/web-portal/
+COPY packages/db/package*.json ./packages/db/
+
+# Install dependencies
+RUN npm install
+
+# Copy all files into the container
+COPY apps/web-portal/. ./apps/web-portal/
+COPY packages/db/. ./packages/db/
+COPY .env .
+COPY .env ./packages/db/
+COPY .env ./apps/web-portal/
+
+# Build the SvelteKit app
+RUN npm run build --workspace=@capyness/web-portal
+
+# Expose the port the app will run on
+EXPOSE 3000
+
+# Command to run your app
+CMD ["node", "apps/web-portal/build"]

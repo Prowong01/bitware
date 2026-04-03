@@ -1,0 +1,473 @@
+<div class="font-default mb-4 w-full rounded-large overflow-x-auto no-scrollbar">
+	<table class="w-full">
+		<thead>
+			<tr class="rounded-t-large">
+				@if (withPinning) {
+				<th class="px-4 py-3 font-normal text-sm border-b border-text-white w-10"></th>
+				} @if (withMultipleSelection) {
+				<th class="px-4 py-3 font-normal text-sm border-b border-text-white w-10"></th>
+				} @if (withNumbering) {
+				<th class="px-4 py-3 font-normal text-sm border-b border-text-white text-text-light w-10">
+					No
+				</th>
+				} @for (header of headers; track $index) {
+				<th class="px-4 py-3 font-normal text-sm border-b border-text-white text-text-light w-24">
+					@if (header.sortable) {
+					<div
+						class="cursor-pointer flex flex-start items-center gap-2 text-nowrap"
+						(click)="sort(header)"
+					>
+						{{header.label}} @if (header.sortOrder == SortOrder.asc) { @if (caretUpMarkup()) {
+						<div class="w-3 h-3 text-text-light" [innerHTML]="caretUpMarkup()"></div>
+						} } @else if (header.sortOrder == SortOrder.desc) { @if (caretDownMarkup() ) {
+						<div class="w-3 h-3 text-text-light" [innerHTML]="caretDownMarkup()"></div>
+						} } @else {
+						<div class="w-3 h-3 opacity-0" [innerHTML]="caretDownMarkup()"></div>
+						}
+					</div>
+					} @else {
+					<div class="text-nowrap">{{header.label}}</div>
+					}
+				</th>
+				} @if (actions && actions.length > 0) {
+				<th
+					class="px-4 py-3 font-normal text-sm border-b border-text-white text-text-light w-10"
+				></th>
+				}
+			</tr>
+		</thead>
+		<tbody>
+			@if(data.length === 0) {
+			<tr>
+				<td
+					class="px-4 py-3 font-normal text-sm text-center text-text-light"
+					[attr.colspan]="(withPinning ? 1 : 0) + (withMultipleSelection ? 1 : 0) + (withNumbering ? 1 : 0) + headers.length + (actions && actions.length > 0 ? 1 : 0)"
+				>
+					<div class="flex flex-col justify-center items-center gap-5 py-10">
+						<svg
+							width="128"
+							height="102"
+							viewBox="0 0 128 102"
+							fill="none"
+							xmlns="http://www.w3.org/2000/svg"
+						>
+							<path
+								fill-rule="evenodd"
+								clip-rule="evenodd"
+								d="M114.587 35.6875H13.2891V82.6325C13.2891 84.8737 14.7544 86.8481 16.8992 87.4885C27.077 90.5434 55.7054 99.148 62.4861 101.189C63.4319 101.469 64.4444 101.469 65.4036 101.189C72.1843 99.148 100.813 90.5568 110.99 87.4885C113.135 86.8481 114.601 84.8737 114.601 82.6325V35.6875H114.587Z"
+								fill="url(#paint0_linear_81_25355)"
+							/>
+							<path
+								fill-rule="evenodd"
+								clip-rule="evenodd"
+								d="M114.587 35.6875H63.9378C63.9378 35.6875 63.4449 101.403 63.9378 101.403C64.4307 101.403 64.9236 101.336 65.3899 101.189C72.1706 99.148 100.799 90.5568 110.977 87.4885C113.122 86.8481 114.587 84.8737 114.587 82.6325V35.6875Z"
+								fill="url(#paint1_linear_81_25355)"
+							/>
+							<path
+								fill-rule="evenodd"
+								clip-rule="evenodd"
+								d="M63.9383 52.1379L13.2892 35.6758C13.2892 35.6758 4.40362 48.8695 0.433749 54.7526C-0.00586736 55.4196 -0.125763 56.2468 0.140671 56.9938C0.407105 57.7409 0.99326 58.3279 1.7526 58.5813C11.3709 61.7163 39.8527 70.9746 47.3261 73.4026C48.3919 73.7494 49.5775 73.3492 50.2036 72.4154C53.6007 67.3994 63.9383 52.1246 63.9383 52.1246V52.1379Z"
+								fill="url(#paint2_linear_81_25355)"
+							/>
+							<path
+								fill-rule="evenodd"
+								clip-rule="evenodd"
+								d="M114.588 35.6875L63.9385 52.1496C63.9385 52.1496 74.2761 67.4244 77.6731 72.4404C78.3126 73.3743 79.4849 73.7745 80.5506 73.4276C88.0241 70.9997 116.506 61.7281 126.124 58.6064C126.883 58.3529 127.483 57.7659 127.736 57.0189C127.989 56.2718 127.883 55.4314 127.443 54.7777C123.473 48.8812 114.588 35.7008 114.588 35.7008V35.6875Z"
+								fill="url(#paint3_linear_81_25355)"
+							/>
+							<path
+								fill-rule="evenodd"
+								clip-rule="evenodd"
+								d="M51.6821 1.12251C51.0427 0.188674 49.8703 -0.211542 48.8046 0.13531C41.3445 2.56327 12.8493 11.8349 3.23107 14.9699C2.47173 15.21 1.87226 15.797 1.61915 16.5574C1.36603 17.3178 1.47261 18.1449 1.91222 18.7986C5.57569 24.2282 13.289 35.6876 13.289 35.6876L63.9381 19.1721C63.9381 19.1721 54.8393 5.77832 51.6821 1.10916V1.12251Z"
+								fill="url(#paint4_linear_81_25355)"
+							/>
+							<path
+								fill-rule="evenodd"
+								clip-rule="evenodd"
+								d="M125.977 18.7869C126.417 18.1332 126.537 17.2927 126.27 16.5457C126.004 15.7986 125.417 15.2116 124.658 14.9582C115.04 11.8232 86.5448 2.55155 79.0846 0.123592C78.0189 -0.22326 76.8466 0.176951 76.2071 1.11078C73.0499 5.7666 63.9512 19.1737 63.9512 19.1737L114.6 35.6892C114.6 35.6892 122.327 24.2298 125.977 18.8002V18.7869Z"
+								fill="url(#paint5_linear_81_25355)"
+							/>
+							<path
+								fill-rule="evenodd"
+								clip-rule="evenodd"
+								d="M114.587 35.6873L63.9382 19.1719L13.2891 35.6873L63.9382 52.1495L114.587 35.6873Z"
+								fill="url(#paint6_linear_81_25355)"
+							/>
+							<path
+								fill-rule="evenodd"
+								clip-rule="evenodd"
+								d="M63.9382 52.1361V19.1719L13.2891 35.6873L63.9382 52.1495V52.1361Z"
+								fill="url(#paint7_linear_81_25355)"
+							/>
+							<defs>
+								<linearGradient
+									id="paint0_linear_81_25355"
+									x1="15.0608"
+									y1="66.0664"
+									x2="113.109"
+									y2="66.0664"
+									gradientUnits="userSpaceOnUse"
+								>
+									<stop stop-color="#CADCF0" />
+									<stop offset="1" stop-color="#A4BBDB" />
+								</linearGradient>
+								<linearGradient
+									id="paint1_linear_81_25355"
+									x1="60.2497"
+									y1="66.0664"
+									x2="111.626"
+									y2="66.0664"
+									gradientUnits="userSpaceOnUse"
+								>
+									<stop stop-color="#A4BBDB" />
+									<stop offset="1" stop-color="#8DA3BE" />
+								</linearGradient>
+								<linearGradient
+									id="paint2_linear_81_25355"
+									x1="-27682.8"
+									y1="-27861.8"
+									x2="-27657.2"
+									y2="-27811.6"
+									gradientUnits="userSpaceOnUse"
+								>
+									<stop stop-color="#E9F3FC" />
+									<stop offset="1" stop-color="#CADCF0" />
+								</linearGradient>
+								<linearGradient
+									id="paint3_linear_81_25355"
+									x1="-12023.9"
+									y1="-710.105"
+									x2="-11963.8"
+									y2="-683.441"
+									gradientUnits="userSpaceOnUse"
+								>
+									<stop stop-color="#E9F3FC" />
+									<stop offset="1" stop-color="#CADCF0" />
+								</linearGradient>
+								<linearGradient
+									id="paint4_linear_81_25355"
+									x1="10661.5"
+									y1="-3438.49"
+									x2="10673.5"
+									y2="-3479.08"
+									gradientUnits="userSpaceOnUse"
+								>
+									<stop stop-color="#E9F3FC" />
+									<stop offset="1" stop-color="#CADCF0" />
+								</linearGradient>
+								<linearGradient
+									id="paint5_linear_81_25355"
+									x1="-32969.1"
+									y1="-30262.6"
+									x2="-32946.2"
+									y2="-30210.6"
+									gradientUnits="userSpaceOnUse"
+								>
+									<stop stop-color="#E9F3FC" />
+									<stop offset="1" stop-color="#CADCF0" />
+								</linearGradient>
+								<linearGradient
+									id="paint6_linear_81_25355"
+									x1="452706"
+									y1="36.221"
+									x2="453132"
+									y2="36.221"
+									gradientUnits="userSpaceOnUse"
+								>
+									<stop stop-color="#95ABC8" />
+									<stop offset="1" stop-color="#A4BBDB" />
+								</linearGradient>
+								<linearGradient
+									id="paint7_linear_81_25355"
+									x1="33.6993"
+									y1="16.9768"
+									x2="34.8059"
+									y2="58.3504"
+									gradientUnits="userSpaceOnUse"
+								>
+									<stop stop-color="#A4BBDB" />
+									<stop offset="1" stop-color="#8DA3BE" />
+								</linearGradient>
+							</defs>
+						</svg>
+						<span class="text-sm text-text-lighter">No data found</span>
+					</div>
+				</td>
+			</tr>
+			} @for (item of data; track $index) {
+			<tr [class.row-hover]="isRowClickable != null">
+				@if (withPinning) {
+				<td class="px-4 py-3 font-normal text-sm w-10">
+					@if (checkPinKey && item[checkPinKey]) { @if (item[pinKey]) {
+					<svg
+						class="cursor-pointer"
+						width="16"
+						height="16"
+						viewBox="0 0 16 16"
+						fill="none"
+						xmlns="http://www.w3.org/2000/svg"
+						(click)="togglePin(item)"
+					>
+						<path
+							d="M14.7088 6.5002L11.3669 9.85333C11.6519 10.6452 11.77 11.9715 10.5425 13.6033C10.4567 13.7181 10.3471 13.8129 10.2212 13.8814C10.0953 13.9499 9.95613 13.9904 9.81316 14.0002C9.78941 14.0002 9.76628 14.0002 9.74253 14.0002C9.61113 14.0002 9.48101 13.9743 9.35961 13.924C9.23821 13.8738 9.12792 13.8 9.03503 13.7071L6.01878 10.6877L3.35441 13.354C3.26059 13.4478 3.13334 13.5005 3.00066 13.5005C2.86797 13.5005 2.74073 13.4478 2.64691 13.354C2.55309 13.2601 2.50038 13.1329 2.50038 13.0002C2.50038 12.8675 2.55309 12.7403 2.64691 12.6465L5.31316 9.98208L2.29441 6.96333C2.19518 6.86398 2.11799 6.74485 2.06786 6.61369C2.01773 6.48253 1.99578 6.34228 2.00344 6.20207C2.01111 6.06187 2.04821 5.92485 2.11234 5.79994C2.17647 5.67502 2.26619 5.56502 2.37566 5.47708C3.96441 4.1952 5.48503 4.44708 6.15066 4.65583L9.50066 1.29395C9.59352 1.20107 9.70377 1.12739 9.82511 1.07712C9.94645 1.02685 10.0765 1.00098 10.2078 1.00098C10.3392 1.00098 10.4692 1.02685 10.5906 1.07712C10.7119 1.12739 10.8222 1.20107 10.915 1.29395L14.7082 5.08645C14.8956 5.27389 15.001 5.52809 15.0011 5.7932C15.0012 6.0583 14.8961 6.3126 14.7088 6.5002Z"
+							fill="#3C3FD4"
+						/>
+					</svg>
+					} @else {
+					<svg
+						class="cursor-pointer"
+						width="16"
+						height="16"
+						viewBox="0 0 16 16"
+						fill="none"
+						xmlns="http://www.w3.org/2000/svg"
+						(click)="togglePin(item)"
+					>
+						<path
+							d="M14.7077 5.08547L10.9146 1.29297C10.8217 1.20009 10.7115 1.12641 10.5902 1.07614C10.4688 1.02587 10.3388 1 10.2074 1C10.0761 1 9.94602 1.02587 9.82468 1.07614C9.70334 1.12641 9.59309 1.20009 9.50023 1.29297L6.14836 4.65547C5.48211 4.44672 3.96086 4.19485 2.37336 5.47672C2.26393 5.56471 2.17427 5.67475 2.11019 5.79969C2.04612 5.92463 2.00907 6.06166 2.00147 6.20186C1.99386 6.34207 2.01587 6.4823 2.06605 6.61343C2.11623 6.74457 2.19347 6.86367 2.29273 6.96297L5.31273 9.98173L2.64648 12.6461C2.55266 12.7399 2.49995 12.8672 2.49995 12.9999C2.49995 13.1325 2.55266 13.2598 2.64648 13.3536C2.7403 13.4474 2.86755 13.5001 3.00023 13.5001C3.13291 13.5001 3.26016 13.4474 3.35398 13.3536L6.01836 10.6874L9.03648 13.7055C9.12927 13.7986 9.23951 13.8726 9.36092 13.9231C9.48232 13.9736 9.61249 13.9997 9.74398 13.9999C9.76773 13.9999 9.79086 13.9999 9.81461 13.9999C9.95716 13.99 10.0959 13.9495 10.2214 13.8813C10.347 13.813 10.4563 13.7185 10.5421 13.6042C11.7696 11.973 11.6515 10.6467 11.3665 9.85423L14.7084 6.49985C14.8012 6.40695 14.8748 6.29666 14.925 6.1753C14.9753 6.05394 15.0011 5.92387 15.001 5.79253C15.001 5.66119 14.975 5.53115 14.9247 5.40983C14.8744 5.28851 14.8007 5.1783 14.7077 5.08547ZM14.0002 5.79297L10.4209 9.38422C10.3469 9.45842 10.2982 9.55396 10.2815 9.65735C10.2648 9.76074 10.2809 9.86677 10.3277 9.96048C10.919 11.1436 10.2152 12.3724 9.74398 12.9992L3.00023 6.25485C3.75523 5.6461 4.47773 5.48547 5.03023 5.48547C5.38081 5.48069 5.7285 5.54946 6.05086 5.68735C6.1449 5.73442 6.25139 5.75063 6.35519 5.73369C6.45898 5.71674 6.55479 5.66751 6.62898 5.59297L10.2077 1.99985L14.0002 5.79235V5.79297Z"
+							fill="#393939"
+						/>
+					</svg>
+
+					} } @else if (checkPinKey && !item[checkPinKey]) { } @else { @if (item[pinKey]) {
+					<svg
+						class="cursor-pointer"
+						width="16"
+						height="16"
+						viewBox="0 0 16 16"
+						fill="none"
+						xmlns="http://www.w3.org/2000/svg"
+						(click)="togglePin(item)"
+					>
+						<path
+							d="M14.7088 6.5002L11.3669 9.85333C11.6519 10.6452 11.77 11.9715 10.5425 13.6033C10.4567 13.7181 10.3471 13.8129 10.2212 13.8814C10.0953 13.9499 9.95613 13.9904 9.81316 14.0002C9.78941 14.0002 9.76628 14.0002 9.74253 14.0002C9.61113 14.0002 9.48101 13.9743 9.35961 13.924C9.23821 13.8738 9.12792 13.8 9.03503 13.7071L6.01878 10.6877L3.35441 13.354C3.26059 13.4478 3.13334 13.5005 3.00066 13.5005C2.86797 13.5005 2.74073 13.4478 2.64691 13.354C2.55309 13.2601 2.50038 13.1329 2.50038 13.0002C2.50038 12.8675 2.55309 12.7403 2.64691 12.6465L5.31316 9.98208L2.29441 6.96333C2.19518 6.86398 2.11799 6.74485 2.06786 6.61369C2.01773 6.48253 1.99578 6.34228 2.00344 6.20207C2.01111 6.06187 2.04821 5.92485 2.11234 5.79994C2.17647 5.67502 2.26619 5.56502 2.37566 5.47708C3.96441 4.1952 5.48503 4.44708 6.15066 4.65583L9.50066 1.29395C9.59352 1.20107 9.70377 1.12739 9.82511 1.07712C9.94645 1.02685 10.0765 1.00098 10.2078 1.00098C10.3392 1.00098 10.4692 1.02685 10.5906 1.07712C10.7119 1.12739 10.8222 1.20107 10.915 1.29395L14.7082 5.08645C14.8956 5.27389 15.001 5.52809 15.0011 5.7932C15.0012 6.0583 14.8961 6.3126 14.7088 6.5002Z"
+							fill="#3C3FD4"
+						/>
+					</svg>
+					} @else {
+					<svg
+						class="cursor-pointer"
+						width="16"
+						height="16"
+						viewBox="0 0 16 16"
+						fill="none"
+						xmlns="http://www.w3.org/2000/svg"
+						(click)="togglePin(item)"
+					>
+						<path
+							d="M14.7077 5.08547L10.9146 1.29297C10.8217 1.20009 10.7115 1.12641 10.5902 1.07614C10.4688 1.02587 10.3388 1 10.2074 1C10.0761 1 9.94602 1.02587 9.82468 1.07614C9.70334 1.12641 9.59309 1.20009 9.50023 1.29297L6.14836 4.65547C5.48211 4.44672 3.96086 4.19485 2.37336 5.47672C2.26393 5.56471 2.17427 5.67475 2.11019 5.79969C2.04612 5.92463 2.00907 6.06166 2.00147 6.20186C1.99386 6.34207 2.01587 6.4823 2.06605 6.61343C2.11623 6.74457 2.19347 6.86367 2.29273 6.96297L5.31273 9.98173L2.64648 12.6461C2.55266 12.7399 2.49995 12.8672 2.49995 12.9999C2.49995 13.1325 2.55266 13.2598 2.64648 13.3536C2.7403 13.4474 2.86755 13.5001 3.00023 13.5001C3.13291 13.5001 3.26016 13.4474 3.35398 13.3536L6.01836 10.6874L9.03648 13.7055C9.12927 13.7986 9.23951 13.8726 9.36092 13.9231C9.48232 13.9736 9.61249 13.9997 9.74398 13.9999C9.76773 13.9999 9.79086 13.9999 9.81461 13.9999C9.95716 13.99 10.0959 13.9495 10.2214 13.8813C10.347 13.813 10.4563 13.7185 10.5421 13.6042C11.7696 11.973 11.6515 10.6467 11.3665 9.85423L14.7084 6.49985C14.8012 6.40695 14.8748 6.29666 14.925 6.1753C14.9753 6.05394 15.0011 5.92387 15.001 5.79253C15.001 5.66119 14.975 5.53115 14.9247 5.40983C14.8744 5.28851 14.8007 5.1783 14.7077 5.08547ZM14.0002 5.79297L10.4209 9.38422C10.3469 9.45842 10.2982 9.55396 10.2815 9.65735C10.2648 9.76074 10.2809 9.86677 10.3277 9.96048C10.919 11.1436 10.2152 12.3724 9.74398 12.9992L3.00023 6.25485C3.75523 5.6461 4.47773 5.48547 5.03023 5.48547C5.38081 5.48069 5.7285 5.54946 6.05086 5.68735C6.1449 5.73442 6.25139 5.75063 6.35519 5.73369C6.45898 5.71674 6.55479 5.66751 6.62898 5.59297L10.2077 1.99985L14.0002 5.79235V5.79297Z"
+							fill="#393939"
+						/>
+					</svg>
+
+					} }
+				</td>
+				} @if (withMultipleSelection) {
+				<td class="px-4 py-3 font-normal text-sm w-10">
+					<div class="checkbox-container">
+						<input type="checkbox" (change)="onCheckboxChange(item)" />
+						<span class="checkmark"></span>
+					</div>
+				</td>
+				} @if (withNumbering) {
+				<td class="px-4 py-3 font-normal text-sm text-text-light w-10">{{ $index + 1 }}</td>
+				} @for (header of headers; track $index) { @if (header.type == TableColumnType.tag) {
+				<td
+					class="w-24 px-4 py-3 font-normal text-sm text-text-light"
+					[class.cursor-pointer]="isRowClickable != null"
+					(click)="onRowClick(item)"
+				>
+					<app-tag
+						[text]="item[header.key]"
+						[color]="getTagColor(header, item[header.key])"
+					></app-tag>
+				</td>
+				} @else if(header.type == TableColumnType.enumTag) {
+				<td
+					class="w-24 px-4 py-3 font-normal text-sm text-text-light"
+					[class.cursor-pointer]="isRowClickable != null"
+					(click)="onRowClick(item)"
+				>
+					<app-tag
+						[text]="header.enumDescription[item[header.key]]"
+						[color]="getTagColor(header, header.enumDescription[item[header.key]])"
+					></app-tag>
+				</td>
+				} @else if (header.type == TableColumnType.multiTag) {
+				<td
+					class="w-24 px-4 py-3 font-normal text-sm text-text-light"
+					[class.cursor-pointer]="isRowClickable != null"
+					(click)="onRowClick(item)"
+				>
+					<div class="flex flex-row flex-wrap gap-2 justify-start items-center">
+						@for (tagText of item[header.key]; track tagText) {
+						<app-tag [text]="tagText" [color]="getTagColor(header, tagText)"></app-tag>
+						}
+					</div>
+				</td>
+				} @else if (header.type == TableColumnType.enum) {
+				<td
+					class="w-24 px-4 py-3 text-sm text-nowrap"
+					[class.cursor-pointer]="isRowClickable != null"
+					(click)="onRowClick(item)"
+				>
+					{{ header.enumDescription[item[header.key]] }}
+				</td>
+				} @else if (header.type == TableColumnType.progress) {
+				<td
+					class="w-52 px-4 py-3 text-sm text-nowrap"
+					[class.cursor-pointer]="isRowClickable != null"
+					(click)="onRowClick(item)"
+				>
+					<div>
+						<span>{{ item[header.key] }}</span>
+						<div class="flex flex-nowrap justify-between items-center gap-2">
+							<div class="w-3/4">
+								<app-progress-bar
+									[value]="item[header.key2]"
+									[max]="100"
+									[height]="'0.5rem'"
+								></app-progress-bar>
+							</div>
+							<span>{{ (item[header.key2] / 100) | percentage }}</span>
+						</div>
+					</div>
+				</td>
+				} @else if (header.type == TableColumnType.multiLine) {
+				<td
+					class="w-24 px-4 py-3 text-sm text-nowrap"
+					[class.cursor-pointer]="isRowClickable != null"
+					(click)="onRowClick(item)"
+				>
+					<div>{{ item[header.key] }}</div>
+					<div>{{ item[header.key2] }}</div>
+				</td>
+				} @else if (header.type == TableColumnType.boolean) {
+				<td
+					class="w-24 px-4 py-3 text-sm text-nowrap"
+					[class.cursor-pointer]="isRowClickable != null"
+					(click)="onRowClick(item)"
+				>
+					<div class="flex">
+						<div class="checkbox-container cursor-default">
+							<input type="checkbox" [checked]="item[header.key]" disabled />
+							<span class="checkmark"></span>
+						</div>
+					</div>
+				</td>
+				} @else {
+				<td
+					class="w-24 px-4 py-3 text-sm text-nowrap"
+					[class.cursor-pointer]="isRowClickable != null"
+					(click)="onRowClick(item)"
+				>
+					{{ formatTableData(header, item[header.key] ? item[header.key] : item[header.key2]) }}
+				</td>
+				} } @if (actions && actions.length > 0) {
+				<td class="px-4 py-3 font-normal text-sm w-10">
+					<div ngbDropdown #actionDrop="ngbDropdown" class="flex justify-end" container="body">
+						<button
+							type="button"
+							id="actionMenu"
+							ngbDropdownToggle
+							class="flex justify-end items-center"
+						>
+							<svg
+								width="16"
+								height="16"
+								viewBox="0 0 16 16"
+								fill="none"
+								xmlns="http://www.w3.org/2000/svg"
+							>
+								<path
+									d="M9 8C9 8.19778 8.94135 8.39112 8.83147 8.55557C8.72159 8.72002 8.56541 8.84819 8.38268 8.92388C8.19996 8.99957 7.99889 9.01937 7.80491 8.98078C7.61093 8.9422 7.43275 8.84696 7.29289 8.70711C7.15304 8.56725 7.0578 8.38907 7.01921 8.19509C6.98063 8.00111 7.00043 7.80004 7.07612 7.61732C7.15181 7.43459 7.27998 7.27841 7.44443 7.16853C7.60888 7.05865 7.80222 7 8 7C8.26522 7 8.51957 7.10536 8.70711 7.29289C8.89464 7.48043 9 7.73478 9 8ZM3.75 7C3.55222 7 3.35888 7.05865 3.19443 7.16853C3.02998 7.27841 2.90181 7.43459 2.82612 7.61732C2.75043 7.80004 2.73063 8.00111 2.76922 8.19509C2.8078 8.38907 2.90304 8.56725 3.04289 8.70711C3.18275 8.84696 3.36093 8.9422 3.55491 8.98078C3.74889 9.01937 3.94996 8.99957 4.13268 8.92388C4.31541 8.84819 4.47159 8.72002 4.58147 8.55557C4.69135 8.39112 4.75 8.19778 4.75 8C4.75 7.73478 4.64464 7.48043 4.45711 7.29289C4.26957 7.10536 4.01522 7 3.75 7ZM12.25 7C12.0522 7 11.8589 7.05865 11.6944 7.16853C11.53 7.27841 11.4018 7.43459 11.3261 7.61732C11.2504 7.80004 11.2306 8.00111 11.2692 8.19509C11.3078 8.38907 11.403 8.56725 11.5429 8.70711C11.6827 8.84696 11.8609 8.9422 12.0549 8.98078C12.2489 9.01937 12.45 8.99957 12.6327 8.92388C12.8154 8.84819 12.9716 8.72002 13.0815 8.55557C13.1914 8.39112 13.25 8.19778 13.25 8C13.25 7.73478 13.1446 7.48043 12.9571 7.29289C12.7696 7.10536 12.5152 7 12.25 7Z"
+									fill="#9C9C9C"
+								/>
+							</svg>
+						</button>
+						<div ngbDropdownMenu [attr.aria-labelledby]="'actionMenu'" class="option-dropdown">
+							@for (option of actions; track option) {
+							@if (!option.isVisible || option.isVisible(item)) {
+							<button
+								class="text-sm text-center"
+								[class.text-text-red]="option.isDeleteAction"
+								ngbDropdownItem
+								(click)="option.onClick(item)"
+							>
+								{{ getActionLabel(option, item) }}
+							</button>
+							}
+							}
+						</div>
+					</div>
+				</td>
+				}
+			</tr>
+			}
+		</tbody>
+	</table>
+</div>
+<div class="font-default flex flex-row justify-end items-center gap-4 text-sm">
+	<div class="text-text-lightest">
+		{{ totalItems > 0 ? (currentPage - 1) * pageSize + 1 : 0 }} - {{ Math.min(currentPage *
+		pageSize, totalItems) }} of {{ totalItems }} items
+	</div>
+	<div class="flex flex-row justify-center items-center gap-2">
+		@if (caretLeftMarkup()) {
+		<button
+			class="w-3 h-3 text-text"
+			[class.text-text-lightest]="currentPage === 1"
+			[innerHTML]="caretLeftMarkup()"
+			(click)="currentPage -= 1; changePage()"
+			[disabled]="currentPage === 1"
+		></button>
+		}
+		<div class="text-text-lightest flex flex-row justify-center items-center gap-2">
+			<input
+				class="text-text relative aspect-square py-2 text-center rounded-[.5rem]"
+				type="number"
+				[max]="totalPages"
+				[min]="1"
+				[(ngModel)]="currentPage"
+				(ngModelChange)="changePage()"
+			/>
+			<span>/</span>
+			<span>{{ totalPages }}</span>
+		</div>
+		@if (caretRightMarkup()) {
+		<button
+			class="w-3 h-3 text-text"
+			[class.text-text-lightest]="currentPage === totalPages"
+			[innerHTML]="caretRightMarkup()"
+			(click)="currentPage += 1; changePage()"
+			[disabled]="currentPage === totalPages"
+		></button>
+		}
+	</div>
+	<div>
+		<details class="relative" [id]="'pagination-' + tableTitle">
+			<summary
+				tabindex="0"
+				role="button"
+				class="flex flex-row justify-center items-center gap-2 bg-text-white border border-border rounded-[.5rem] py-2 px-3"
+			>
+				<span>{{ pageSize }} / page</span>
+				<div class="w-3 h-3 text-text-lightest" [innerHTML]="caretDownMarkup()"></div>
+			</summary>
+			<div
+				class="w-full absolute bottom-[110%] z-10 rounded-[.5rem] bg-text-white border border-border"
+			>
+				<ul>
+					@for (size of pageSizeOptions; track size) {
+					<li
+						class="cursor-pointer text-center first:rounded-t-[.5rem] last:rounded-b-[.5rem] p-2 hover:bg-secondary text-nowrap"
+						(click)="changePageSize(size)"
+					>
+						{{ size }} / page
+					</li>
+					}
+				</ul>
+			</div>
+		</details>
+	</div>
+</div>

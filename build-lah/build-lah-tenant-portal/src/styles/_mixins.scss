@@ -1,0 +1,31 @@
+@import './variables';
+
+@mixin max($breakpoint) {
+    @if ($breakpoint == xs) {
+        @warn "Invalid breakpoint";
+    }
+
+    @if map-has-key($breakpoints, $breakpoint) {
+        @media (max-width: (map-get($breakpoints, $breakpoint))) {
+            @content;
+        }
+    } @else {
+        @warn "No breakpoint defined for #{$breakpoint}.";
+    }
+}
+
+@mixin custom-max($width) {
+    @media (max-width: $width) {
+        @content;
+    }
+}
+
+@mixin min($breakpoint) {
+    @if map-has-key($breakpoints, $breakpoint) {
+        @media (min-width: (map-get($breakpoints, $breakpoint))) {
+            @content;
+        }
+    } @else {
+        @warn "No breakpoint defined for #{$breakpoint}.";
+    }
+}

@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  backend: 
+    image: medinova-backend:v1
+    container_name: medinova-backend
+    restart: always
+    ports:
+      - "3001:3001"
+    networks:
+      - medinova_network
+
+  frontend:
+    image: medinova-frontend:v1
+    container_name: medinova-frontend
+    restart: always
+    ports:
+      - "3000:3000"
+    networks:
+      - medinova_network
+
+networks:
+  medinova_network:
+    driver: bridge

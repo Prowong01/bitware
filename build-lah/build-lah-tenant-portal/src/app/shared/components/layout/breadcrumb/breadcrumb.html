@@ -1,0 +1,12 @@
+<div class="mb-6">
+    @for (item of items; let i = $index; track $index) {
+        @if (item.url) {
+            <a [class.active-breadcrumb]="item.isActive" [class.default-breadcrumb]="!item.isActive" [routerLink]="item.url">{{ item.label }}</a>
+        } @else {
+            <span [class.active-breadcrumb]="item.isActive" [class.default-breadcrumb]="!item.isActive">{{ item.label }}</span>
+        }
+        @if (!item.isActive) {
+            <span class="mx-2 text-text-lighter">/</span>
+        }
+    }
+</div>

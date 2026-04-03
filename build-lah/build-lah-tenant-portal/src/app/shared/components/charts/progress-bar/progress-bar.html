@@ -1,0 +1,11 @@
+<div class="relative w-full">
+	<ngb-progressbar
+		[class.type-one-progress-bar]="type === 'one'"
+		[class.type-two-progress-bar]="type === 'two'"
+		[class.type-three-progress-bar]="type === 'three'"
+		[class.progress-percentage-buffer]="showPercentage"
+		[value]="percentValue"
+		[showValue]="showPercentage"
+		[height]="height"
+	></ngb-progressbar>
+</div>

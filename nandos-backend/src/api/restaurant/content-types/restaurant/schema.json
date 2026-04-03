@@ -1,0 +1,111 @@
+{
+  "kind": "collectionType",
+  "collectionName": "restaurants",
+  "info": {
+    "singularName": "restaurant",
+    "pluralName": "restaurants",
+    "displayName": "Restaurant",
+    "description": "Restaurant locations across Malaysia and Singapore"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "storeName": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "required": true
+    },
+    "state": {
+      "type": "enumeration",
+      "conditions": {
+        "visible": {
+          "==": [
+            {
+              "var": "country"
+            },
+            "MY"
+          ]
+        }
+      },
+      "required": true,
+      "enum": [
+        "Johor",
+        "Kedah",
+        "Kelantan",
+        "Kuala Lumpur",
+        "Melaka",
+        "Negeri Sembilan",
+        "Pahang",
+        "Penang",
+        "Perak",
+        "Sabah",
+        "Sarawak",
+        "Selangor"
+      ]
+    },
+    "storeAddress": {
+      "type": "text",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "required": true
+    },
+    "storeContactNumber": {
+      "type": "string",
+      "required": true
+    },
+    "storeOpeningHours": {
+      "type": "text",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "required": true
+    },
+    "googleMapsUrl": {
+      "type": "text",
+      "required": false
+    },
+    "wazeUrl": {
+      "type": "text",
+      "required": false
+    },
+    "sortOrder": {
+      "type": "integer",
+      "required": false,
+      "default": 0
+    },
+    "country": {
+      "type": "enumeration",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      },
+      "required": true,
+      "default": "MY",
+      "enum": [
+        "MY",
+        "SG"
+      ]
+    },
+    "useNewEInvoiceSystem": {
+      "type": "boolean",
+      "required": false,
+      "default": false
+    }
+  }
+}

@@ -1,0 +1,27 @@
+<div class="custom-box-liquid-glass-no-graphics p-5 h-full">
+    <h2 class="font-semibold text-2xl text-text-primary mb-2 font-title">BuildLah</h2>
+    <h3 class="font-medium text-[32px] text-[#3C3FD4] font-title">{{ product.name }}</h3>
+    <div class="py-6 border-bottom border-border">
+        <span class="text-text-lightest align-top">MYR  </span> 
+        <span class="text-text text-4xl font-medium">{{ product.adminPrice }} /month</span>
+    </div>
+    <ul class="py-6 mb-6">
+        @for (feature of features; track feature) {
+            <li class="list-disc ml-5">
+                {{ feature }}
+            </li>
+        }
+    </ul>
+    <div class="mb-2">
+        <app-button
+            [label]="'Subscribe'"
+            [fullWidth]="true"
+            [colorScheme]="'primary'"
+            [type]="'button'"
+            (onClick)="onSubscribe()"
+        ></app-button>
+    </div>
+    <div>
+        <a class="block text-text-primary underline text-sm text-center" href="#">Terms apply</a>
+    </div>
+</div>

@@ -1,0 +1,56 @@
+<app-breadcrumb [items]="breadcrumbItems"></app-breadcrumb>
+<div class="default-container">
+	<div class="custom-box-dark p-5 text-text-white mb-6">
+		<h1 class="page-title text-text-white">Profit Margin Summary</h1>
+		<div class="grid grid-cols-3 gap-5">
+			<div class="flex flex-col justify-end items-start bg-[#404040] p-4 rounded-default w-full">
+				<span class="text-xl font-medium"
+					>RM {{ data()?.estimatedProfit?.toLocaleString(undefined, { minimumFractionDigits: 2,
+					maximumFractionDigits: 2 }) }}</span
+				>
+				<span class="text-text-lightest text-sm">Estimated Profit</span>
+			</div>
+			<div class="flex flex-col justify-end items-start bg-[#404040] p-4 rounded-default w-full">
+				<span class="text-xl font-medium">
+					{{ data()?.estimatedProfitMarginPercentage?.toLocaleString(undefined, {
+					minimumFractionDigits: 2, maximumFractionDigits: 2 }) }} %</span
+				>
+				<span class="text-text-lightest text-sm">Estimated Profit Margin</span>
+			</div>
+			<div
+				class="flex flex-col justify-end items-start bg-[#404040] p-4 rounded-default w-full row-span-2"
+			>
+				<span class="text-xl font-medium"
+					>RM {{ data()?.totalIncurredCostAcrossAll?.toLocaleString(undefined, {
+					minimumFractionDigits: 2, maximumFractionDigits: 2 }) }}</span
+				>
+				<span class="text-text-lightest text-sm">Total Incurred Cost</span>
+			</div>
+			<div class="flex flex-col justify-end items-start bg-[#404040] p-4 rounded-default w-full">
+				<span class="text-xl font-medium"
+					>RM {{ data()?.actualProfit?.toLocaleString(undefined, { minimumFractionDigits: 2,
+					maximumFractionDigits: 2 }) }}</span
+				>
+				<span class="text-text-lightest text-sm">Actual Profit</span>
+			</div>
+			<div class="flex flex-col justify-end items-start bg-[#404040] p-4 rounded-default w-full">
+				<span class="text-xl font-medium"
+					>{{ data()?.actualProfitMarginPercentage?.toLocaleString(undefined, {
+					minimumFractionDigits: 2, maximumFractionDigits: 2 }) }} %</span
+				>
+				<span class="text-text-lightest text-sm">Actual Profit Margin</span>
+			</div>
+		</div>
+	</div>
+	<app-editable-table
+		[headers]="headers"
+		[withMultipleSelection]="false"
+		[withNumbering]="true"
+		[data]="data()?.categories ?? []"
+		[currentPage]="currentPage()"
+		[totalItems]="totalItems()"
+		[pageSize]="itemsPerPage()"
+		(pageChangeEmitter)="onPageChange($event)"
+		(pageSizeChangeEmitter)="onPageSizeChange($event)"
+	></app-editable-table>
+</div>

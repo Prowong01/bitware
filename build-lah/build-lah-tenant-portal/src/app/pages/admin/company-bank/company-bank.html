@@ -1,0 +1,55 @@
+<div class="max-w-[800px] mx-auto">
+	<div class="flex flex-row justify-between items-center gap-5 mb-6">
+		<h1 class="page-title mb-0">Bank Details</h1>
+		<app-button
+			[label]="'Add Bank Details'"
+			[usage]="'add'"
+			[colorScheme]="'primary'"
+			(onClick)="onOpenCreate()"
+		></app-button>
+	</div>
+	<div class="flex flex-col justify-start items-stretch p-5 w-full bg-white rounded-default">
+		@for (bank of bankDetails(); let i = $index; track $index) {
+		<div
+			class="w-full flex flex-row justify-between items-stretch gap-5 min-h-[120px] border-t border-border first:border-none p-3"
+		>
+			<div class="flex flex-col justify-between items-start gap-4">
+				<div>
+					<h2 class="text-text font-medium test-sm">{{ BankDescription[bank.bankName] }}</h2>
+					<p class="text-text-lightest text-sm">{{ bank.accountName }}</p>
+				</div>
+				@if (!bank.isDefault) {
+				<app-button
+					[label]="'Mark as Default'"
+					[colorScheme]="'tertiary'"
+					(onClick)="onMarkAsDefault(bank.id)"
+				></app-button>
+				}
+			</div>
+			<div
+				class="flex flex-col items-end"
+				[class.justify-between]="bank.isDefault"
+				[class.justify-end]="!bank.isDefault"
+			>
+				@if (bank.isDefault) {
+				<app-tag [text]="'Default'" [color]="TagColor.blue"></app-tag>
+				}
+				<div class="button-group">
+					<app-button
+						[label]="'Edit'"
+						[colorScheme]="'tertiary'"
+						(onClick)="onOpenEdit(bank.id)"
+					></app-button>
+					<app-button
+						[label]="'Delete'"
+						[customBackground]="'transparent'"
+						[customTextColor]="'var(--color-text-red)'"
+						[customBorder]="'solid 1px var(--color-text-red)'"
+						(onClick)="onOpenDelete(bank.id)"
+					></app-button>
+				</div>
+			</div>
+		</div>
+		}
+	</div>
+</div>

@@ -1,0 +1,29 @@
+<app-popup-header [title]="'Edit Catalogue'"></app-popup-header>
+<div class="popup-content">
+	<form id="edit-catalogue-form" action="submit" [formGroup]="form">
+		<app-form-input
+			[label]="'Name'"
+			[placeholder]="'Enter catalogue name'"
+			[type]="FormInputType.Text"
+			[customFormControl]="getFormControlFromFormGroup(form, 'name')"
+			[showFormError]="showFormError"
+		></app-form-input>
+		<div class="mb-6"></div>
+		<app-form-input
+			[label]="'Upload Catalogue'"
+			[placeholder]="'Supported file types: JPG, JPEG, PNG, PDF. Total file size not exceeding 1GB'"
+			[type]="FormInputType.Upload"
+			[customFormControl]="getFormControlFromFormGroup(form, 'file')"
+			[showFormError]="showFormError"
+			[acceptedFileTypes]="acceptedFileTypes"
+			[multipleFile]="multipleFiles"
+			[existingFiles]="existingFiles"
+		></app-form-input>
+	</form>
+</div>
+<app-popup-footer
+	[type]="'edit'"
+	[loading]="isLoading"
+	(openDeleteEmitter)="onOpenDelete()"
+	(editEmitter)="onEdit()"
+></app-popup-footer>

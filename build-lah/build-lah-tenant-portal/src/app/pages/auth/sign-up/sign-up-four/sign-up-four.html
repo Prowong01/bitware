@@ -1,0 +1,13 @@
+<h1 class="text-2xl font-medium text-center mb-8">Choose your package</h1>
+<div class="flex flex-row justify-between items-stretch flex-wrap gap-y-8">
+    @for (product of products(); track product.id) {
+        <div class="w-1/2 grow min-w-80 px-4">
+            <div class="w-full">
+            <app-product-showcase
+                [product]="product"
+                (select)="selectProduct($event)"
+            ></app-product-showcase>
+            </div>
+        </div>
+    }
+</div>

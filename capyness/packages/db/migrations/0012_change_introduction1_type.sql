@@ -1,0 +1,1 @@
+ALTER TABLE `therapists` MODIFY COLUMN `introduction1` text;

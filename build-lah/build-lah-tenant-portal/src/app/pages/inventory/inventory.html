@@ -1,0 +1,58 @@
+<h1 class="page-title">{{ title }}</h1>
+<div class="default-container">
+	<div
+		class="flex flex-row justify-between items-stretch flex-wrap lg:flex-nowrap gap-4 w-full mb-6"
+	>
+		<app-tab [tabNames]="tabNames" (tabSelected)="onSelectTab($event)"></app-tab>
+		<div class="button-group">
+			<!-- <app-button
+                [label]="'Filter'"
+                [colorScheme]="'tertiary'"
+                [usage]="'filter'"
+                [paddingSize]="isLg() ? 'full' : 'small'"
+                (onClick)="toggleFilter()"
+            ></app-button> -->
+			<app-button
+				[label]="'Search'"
+				[colorScheme]="'tertiary'"
+				[usage]="'search'"
+				[paddingSize]="isLg() ? 'full' : 'small'"
+				(onClick)="toggleFilter()"
+			></app-button>
+			<app-button
+				[label]="'Export'"
+				[colorScheme]="'tertiary'"
+				[usage]="'export'"
+				[paddingSize]="isLg() ? 'full' : 'small'"
+				(onClick)="export()"
+			></app-button>
+			<app-button
+				[label]="'Template'"
+				[usage]="'export'"
+				[colorScheme]="'tertiary'"
+				[paddingSize]="isLg() ? 'full' : 'small'"
+				(onClick)="downloadTemplate()"
+			></app-button>
+			<input type="file" #fileInput hidden (change)="importFromExcel($event)" accept=".xlsx" />
+			<app-button
+				[label]="'Bulk Upload'"
+				[usage]="'add'"
+				[colorScheme]="'primary'"
+				[paddingSize]="isLg() ? 'full' : 'small'"
+				(onClick)="fileInput.click()"
+			></app-button>
+			<app-button
+				[label]="selectedTab() == 0 ? 'Add Category' : 'Add Item'"
+				[colorScheme]="'primary'"
+				[usage]="'add'"
+				[paddingSize]="isLg() ? 'full' : 'small'"
+				(onClick)="openCreatePopup()"
+			></app-button>
+		</div>
+	</div>
+	@if (selectedTab() == 0) {
+	<app-item-category #categoryComponent [showFilter]="showCategoryFilter"></app-item-category>
+	} @else {
+	<app-item-listing #listingComponent [showFilter]="showListingFilter"></app-item-listing>
+	}
+</div>

@@ -1,0 +1,70 @@
+@if (showFilter) {
+<div
+	class="w-full grid grid-cols-5 gap-2 mb-6"
+	animate.enter="expand-animation"
+	animate.leave="collapse-animation"
+>
+	<div>
+		<app-dropdown-menu
+			#projectStatusDropdown
+			[label]="'Select Project Status'"
+			[options]="projectStatusDropdownOptions"
+			[paddingSize]="'small'"
+			[fullWidth]="true"
+			[isRoundedFull]="true"
+			[paddingSize]="'full'"
+			(select)="onProjectStatusSelected($event)"
+		></app-dropdown-menu>
+	</div>
+	<div>
+		<app-form-input
+			[label]="'Contract Amount Above'"
+			[placeholder]="'Contract Amount Above'"
+			[type]="FormInputType.Number"
+			[withLabel]="false"
+			[isRoundedFull]="true"
+			[customFormControl]="contractMinValue"
+		></app-form-input>
+	</div>
+	<div>
+		<app-form-input
+			[label]="'Contract Amount Below'"
+			[placeholder]="'Contract Amount Below'"
+			[type]="FormInputType.Number"
+			[withLabel]="false"
+			[isRoundedFull]="true"
+			[customFormControl]="contractMaxValue"
+		></app-form-input>
+	</div>
+	<div>
+		<app-date-range-picker
+			#rangePicker
+			[isRoundedFull]="true"
+			(select)="onSelectDate($event)"
+		></app-date-range-picker>
+	</div>
+	<div>
+		<app-button
+			[label]="'Clear Filter'"
+			[colorScheme]="'tertiary'"
+			[type]="'button'"
+			[paddingSize]="'full'"
+			[fullWidth]="true"
+			(onClick)="clearFilters()"
+		></app-button>
+	</div>
+</div>
+}
+<app-table
+	[headers]="headers"
+	[onRowClick]="onTableRowClick"
+	[isRowClickable]="true"
+	[data]="data()"
+	[actions]="actions"
+	[currentPage]="currentPage()"
+	[totalItems]="totalItems()"
+	[pageSize]="itemsPerPage()"
+	(pageChangeEmitter)="onPageChange($event)"
+	(pageSizeChangeEmitter)="onPageSizeChange($event)"
+	(sortChangeEmitter)="onSortChange($event)"
+></app-table>

@@ -1,0 +1,1 @@
+ALTER TABLE `clients` ADD `emergency_contact_relationship` varchar(100);

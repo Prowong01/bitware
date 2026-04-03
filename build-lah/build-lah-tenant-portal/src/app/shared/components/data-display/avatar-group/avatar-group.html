@@ -1,0 +1,28 @@
+<div class="flex flex-row">
+	@for (avatar of avatars; track $index) { @if (avatar.imageUrl) {
+	<button
+		class="rounded-full overflow-hidden bg-white border border-white shadow-custom"
+		[ngClass]="{ 'avatar-small': size == 'sm', 'avatar-medium': size == 'md', 'avatar-large': size == 'lg' }"
+		[ngStyle]="{ 'transform': 'translateX(-' + ($index * 10) + 'px)' }"
+		placement="top"
+		[ngbTooltip]="tipContent"
+	>
+		<img [src]="avatar.imageUrl" class="w-full h-full object-contain" alt="" />
+	</button>
+	} @else {
+	<button
+		class="bg-[#B3B3B3] rounded-full border border-white shadow-custom"
+		[ngClass]="{ 'avatar-small': size == 'sm', 'avatar-medium': size == 'md', 'avatar-large': size == 'lg' }"
+		[ngStyle]="{ 'transform': 'translateX(-' + ($index * 10) + 'px)' }"
+		placement="top"
+		[ngbTooltip]="tipContent"
+	>
+		<span class="font-medium text-xs text-text flex justify-center items-center h-full w-full">
+			{{ avatar.userName[0] }}
+		</span>
+	</button>
+	}
+	<ng-template #tipContent
+		><span class="text-xs font-medium font-default">{{ avatar.userName }}</span></ng-template
+	>}
+</div>

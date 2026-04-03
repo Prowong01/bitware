@@ -1,0 +1,1 @@
+ALTER TABLE `session_types` ADD `is_purchaseable` boolean DEFAULT false NOT NULL;

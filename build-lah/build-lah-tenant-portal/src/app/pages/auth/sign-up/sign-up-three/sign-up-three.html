@@ -1,0 +1,87 @@
+<h1 class="mb-8 text-2xl font-medium">Fill in your personal details</h1>
+<form class="auth-form" action="submit" (ngSubmit)="onSubmit()" [formGroup]="form">
+	<div class="mb-6">
+		<app-form-input
+			[label]="'Company Name'"
+			[type]="FormInputType.Text"
+			[placeholder]="'Enter your company name'"
+			[showFormError]="showFormError"
+			[required]="true"
+			[customFormControl]="getFormControlFromFormGroup(form, 'company')"
+			[customFormControlName]="'company'"
+		></app-form-input>
+	</div>
+	<div class="mb-6">
+		<app-form-input
+			[label]="'Full Name'"
+			[type]="FormInputType.Text"
+			[placeholder]="'Enter your full name'"
+			[showFormError]="showFormError"
+			[required]="true"
+			[customFormControl]="getFormControlFromFormGroup(form, 'name')"
+			[customFormControlName]="'name'"
+		></app-form-input>
+	</div>
+	<div class="mb-6">
+		<app-form-input
+			[label]="'Identification Number'"
+			[type]="FormInputType.Text"
+			[placeholder]="'000000-00-0000'"
+			[showFormError]="showFormError"
+			[required]="true"
+			[customFormControl]="getFormControlFromFormGroup(form, 'ic')"
+			[customFormControlName]="'ic'"
+		></app-form-input>
+	</div>
+	<div class="flex flex-row justify-between items-end gap-4" [class.mb-6]="isOtpSent()">
+		<div class="grow">
+			<app-form-input
+				[label]="'Contact Number'"
+				[type]="FormInputType.Text"
+				[placeholder]="'012-345 6789'"
+				[showFormError]="showFormError"
+				[required]="true"
+				[customFormControl]="getFormControlFromFormGroup(form, 'phone')"
+				[customFormControlName]="'phone'"
+			></app-form-input>
+		</div>
+		<div class="w-1/4">
+			<div [class.mb-6]="showFormError && form.get('phone')?.invalid">
+				<app-button
+					[label]="isOtpSent() ? convertToCountdown(timeRemaining()) : otpButtonLabel"
+					[type]="'button'"
+					[colorScheme]="'tertiary'"
+					[customTextColor]="!isOtpSent() ? 'var(--color-text-primary)' : 'black'"
+					[paddingSize]="'medium'"
+					[loading]="isOtpLoading"
+					[fullWidth]="true"
+					[disabled]="isPhoneVerified"
+					(onClick)="requestOtp()"
+				></app-button>
+			</div>
+		</div>
+	</div>
+	@if (isOtpSent() && !isPhoneVerified) {
+	<div class="">
+		<app-form-input
+			[label]="'OTP'"
+			[type]="FormInputType.Text"
+			[placeholder]="'000 000'"
+			[showFormError]="showFormError"
+			[required]="true"
+			[customFormControl]="getFormControlFromFormGroup(form, 'otp')"
+			[customFormControlName]="'otp'"
+		></app-form-input>
+	</div>
+	}
+	<div class="mt-10">
+		<app-button
+			[label]="'Continue'"
+			[fullWidth]="true"
+			[loading]="isLoading"
+			[colorScheme]="'primary'"
+			[type]="'submit'"
+			[disabled]="!isOtpSent() && !isPhoneVerified"
+		></app-button>
+	</div>
+</form>

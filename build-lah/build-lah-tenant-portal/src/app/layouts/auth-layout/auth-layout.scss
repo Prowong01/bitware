@@ -1,0 +1,26 @@
+@import '../../../styles/variables';
+@import '../../../styles/mixins';
+
+#auth-layout > img {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    z-index: 1;
+}
+
+#auth-layout > div {
+    z-index: 2;
+}
+
+.auth-container {
+    border-radius: 1.25rem;
+    padding: 1.5rem;
+    min-width: 300px !important;
+    width: 80vw;
+    max-width: 600px;
+}
+
+.product-showcase-max-width {
+    max-width: 1000px !important;
+}

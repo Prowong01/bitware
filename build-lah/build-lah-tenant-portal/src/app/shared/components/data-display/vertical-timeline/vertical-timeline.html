@@ -1,0 +1,11 @@
+<div class="flex flex-row justify-start items-stretch gap-4">
+	<div class="min-w-fit flex flex-col justify-start items-center">
+		<div class="w-[14px] h-[14px] rounded-full bg-black"></div>
+		@if (!isLast) {
+		<div class="grow w-[2px] bg-border"></div>
+		}
+	</div>
+	<div class="grow pb-6 -mt-1">
+		<ng-content></ng-content>
+	</div>
+</div>

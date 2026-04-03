@@ -1,0 +1,37 @@
+<app-popup-header [title]="'Add Task'"></app-popup-header>
+<div class="popup-content">
+	<form [formGroup]="form">
+		<app-form-input
+			[type]="FormInputType.Text"
+			[label]="'Task Name'"
+			[placeholder]="'Enter Task Name'"
+			[customFormControl]="getFormControlFromFormGroup(form, 'taskName')"
+			[customFormControlName]="'taskName'"
+			[showFormError]="showFormError"
+		></app-form-input>
+		<div class="mb-6"></div>
+		<div class="grid grid-cols-2 gap-5">
+			<app-form-input
+				[type]="FormInputType.Date"
+				[label]="'Due Date'"
+				[placeholder]="'Select Due Date'"
+				[customFormControl]="getFormControlFromFormGroup(form, 'dueDate')"
+				[customFormControlName]="'dueDate'"
+				[showFormError]="showFormError"
+			></app-form-input>
+			<app-form-input
+				[type]="FormInputType.Time"
+				[label]="'Due Time'"
+				[placeholder]="'Select Due Time'"
+				[customFormControl]="getFormControlFromFormGroup(form, 'dueTime')"
+				[customFormControlName]="'dueTime'"
+				[showFormError]="showFormError"
+			></app-form-input>
+		</div>
+	</form>
+</div>
+<app-popup-footer
+	[type]="'create'"
+	[loading]="isLoading"
+	(createEmitter)="onSave()"
+></app-popup-footer>

@@ -1,0 +1,41 @@
+// Custom Theming for Angular Material
+// For more information: https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+@import "./styles/variables";
+@import "./styles/mixins";
+@import "./styles/utilities";
+@import "./styles/animation";
+@import 'bootstrap/scss/bootstrap';
+
+@tailwind base;
+@tailwind utilities;
+@tailwind components;
+
+.dropdown-toggle::after {
+  display: none !important;
+}
+
+@layer base {
+  html, body { 
+    margin: 0; 
+    font-family: var(--default-font-family) !important; 
+    background-color: var(--color-background) !important; 
+    color: var(--color-text) !important; 
+  }
+
+  input:active,
+  input:focus,
+  textarea:active,
+  textarea:focus,
+  button:focus {
+    outline: none !important;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+

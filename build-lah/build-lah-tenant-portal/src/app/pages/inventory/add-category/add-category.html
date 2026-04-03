@@ -1,0 +1,27 @@
+<app-popup-header [title]="'Add Category'"></app-popup-header>
+<div class="popup-content">
+	<form id="add-category-form" action="submit" [formGroup]="form">
+		<app-form-input
+			[label]="'Category Name'"
+			[placeholder]="'Enter Category Name'"
+			[type]="FormInputType.Text"
+			[customFormControl]="getFormControlFromFormGroup(form, 'categoryName')"
+			[customFormControlName]="'categoryName'"
+			[showFormError]="showFormError"
+		></app-form-input>
+		<div class="mb-6"></div>
+		<app-form-input
+			[label]="'Display Order'"
+			[placeholder]="'Enter Display Order'"
+			[type]="FormInputType.Number"
+			[customFormControl]="getFormControlFromFormGroup(form, 'displayOrder')"
+			[customFormControlName]="'displayOrder'"
+			[showFormError]="showFormError"
+		></app-form-input>
+	</form>
+</div>
+<app-popup-footer
+	[type]="'create'"
+	[loading]="isLoading"
+	(createEmitter)="onSubmit()"
+></app-popup-footer>

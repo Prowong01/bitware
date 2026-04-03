@@ -1,0 +1,398 @@
+@if (type === 'text' || type === 'email' || type === 'number' || type === 'tel') {
+<div class="form-field">
+	@if (withLabel) {
+	<label [for]="customFormControlName">{{ label }}</label>
+	}
+	<div [class.rounded-full]="isRoundedFull" [class.rounded-default]="!isRoundedFull">
+		<input
+			class="w-full"
+			[type]="type"
+			[id]="customFormControlName"
+			[name]="customFormControlName"
+			[formControl]="customFormControl"
+			[placeholder]="placeholder"
+			[required]="required"
+		/>
+	</div>
+	<app-validation-error-message
+		[showFormError]="showFormError"
+		[control]="customFormControl"
+	></app-validation-error-message>
+</div>
+} @else if (type === 'password') {
+<div class="form-field">
+	@if (withLabel) {
+	<label [for]="customFormControlName">{{ label }}</label>
+	}
+	<div
+		class="input-with-icon"
+		[class.rounded-full]="isRoundedFull"
+		[class.rounded-default]="!isRoundedFull"
+	>
+		<input
+			[type]="showPassword() ? 'text' : 'password'"
+			[id]="customFormControlName"
+			[name]="customFormControlName"
+			[formControl]="customFormControl"
+			[placeholder]="showPassword() ? placeholder : '*************'"
+			[required]="required"
+		/>
+		@if (showPassword()) {
+		<svg
+			(click)="setShowPassword(false)"
+			class="cursor-pointer"
+			xmlns="http://www.w3.org/2000/svg"
+			width="16"
+			height="16"
+			fill="#9c9c9c"
+			viewBox="0 0 256 256"
+		>
+			<path
+				d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"
+			></path>
+		</svg>
+		} @else {
+		<svg
+			(click)="setShowPassword(true)"
+			class="cursor-pointer"
+			xmlns="http://www.w3.org/2000/svg"
+			width="16"
+			height="16"
+			fill="#9c9c9c"
+			viewBox="0 0 256 256"
+		>
+			<path
+				d="M53.92,34.62A8,8,0,1,0,42.08,45.38L61.32,66.55C25,88.84,9.38,123.2,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208a127.11,127.11,0,0,0,52.07-10.83l22,24.21a8,8,0,1,0,11.84-10.76Zm47.33,75.84,41.67,45.85a32,32,0,0,1-41.67-45.85ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.16,133.16,0,0,1,25,128c4.69-8.79,19.66-33.39,47.35-49.38l18,19.75a48,48,0,0,0,63.66,70l14.73,16.2A112,112,0,0,1,128,192Zm6-95.43a8,8,0,0,1,3-15.72,48.16,48.16,0,0,1,38.77,42.64,8,8,0,0,1-7.22,8.71,6.39,6.39,0,0,1-.75,0,8,8,0,0,1-8-7.26A32.09,32.09,0,0,0,134,96.57Zm113.28,34.69c-.42.94-10.55,23.37-33.36,43.8a8,8,0,1,1-10.67-11.92A132.77,132.77,0,0,0,231.05,128a133.15,133.15,0,0,0-23.12-30.77C185.67,75.19,158.78,64,128,64a118.37,118.37,0,0,0-19.36,1.57A8,8,0,1,1,106,49.79,134,134,0,0,1,128,48c34.88,0,66.57,13.26,91.66,38.35,18.83,18.83,27.3,37.62,27.65,38.41A8,8,0,0,1,247.31,131.26Z"
+			></path>
+		</svg>
+		}
+	</div>
+	<app-validation-error-message
+		[showFormError]="showFormError"
+		[control]="customFormControl"
+	></app-validation-error-message>
+</div>
+} @else if (type === 'select') {
+<div class="form-field">
+	@if (withLabel) {
+	<label [for]="customFormControlName">{{ label }}</label>
+	}
+	<input
+		type="hidden"
+		[id]="customFormControlName"
+		[name]="customFormControlName"
+		[formControl]="customFormControl"
+	/>
+	<app-dropdown-menu
+		[label]="placeholder"
+		[options]="dropdownOptions"
+		[patchIndex]="patchIndex"
+		(select)="selectItem($event)"
+		[fullWidth]="true"
+		[isRoundedFull]="isRoundedFull"
+		[withPlaceholder]="withPlaceholder"
+	></app-dropdown-menu>
+	<app-validation-error-message
+		[showFormError]="showFormError"
+		[control]="customFormControl"
+	></app-validation-error-message>
+</div>
+} @else if (type === 'long') {
+<div class="form-field">
+	@if (withLabel) {
+	<label [for]="customFormControlName">{{ label }}</label>
+	}
+	<div [class.rounded-full]="isRoundedFull" [class.rounded-default]="!isRoundedFull" [class.bg-white]="nonWhiteBackground">
+		<textarea
+			class="w-full"
+			[id]="customFormControlName"
+			[name]="customFormControlName"
+			[formControl]="customFormControl"
+			[placeholder]="placeholder"
+			[required]="required"
+		></textarea>
+	</div>
+	<app-validation-error-message
+		[showFormError]="showFormError"
+		[control]="customFormControl"
+	></app-validation-error-message>
+</div>
+} @else if (type === 'upload') {
+<div class="form-field">
+	@if (withLabel) {
+	<label [for]="customFormControlName">{{ label }}</label>
+	}
+	<p class="upload-placeholder" [innerHTML]="placeholder"></p>
+	<input
+		#fileInput
+		class="hidden"
+		type="file"
+		[id]="customFormControlName"
+		[name]="customFormControlName"
+		[accept]="acceptedFileTypes"
+		[multiple]="multipleFile"
+		[disabled]="customFormControl?.disabled"
+		(change)="onFileChange($event)"
+	/>
+	<app-button
+		[label]="'Choose File'"
+		[colorScheme]="nonWhiteBackground ? 'primary' : 'tertiary'"
+		[type]="'button'"
+		[usage]="'add'"
+		[disabled]="customFormControl?.disabled"
+		(onClick)="fileInput.click()"
+	></app-button>
+	<app-validation-error-message
+		[showFormError]="showFormError"
+		[control]="customFormControl"
+	></app-validation-error-message>
+	<div class="file-list pt-4 flex flex-col gap-2">
+		@if (multipleFile) { @for (file of existingFiles; let i = $index; track file) {
+		<div
+			class="w-full rounded-default border border-border p-3 flex flex-row justify-between items-center"
+		>
+			<div class="flex flex-row justify-start items-center gap-2">
+				<svg
+					width="20"
+					height="20"
+					viewBox="0 0 20 20"
+					fill="none"
+					xmlns="http://www.w3.org/2000/svg"
+				>
+					<path
+						d="M16.6922 6.43281L12.3172 2.05781C12.2591 1.99979 12.1902 1.95378 12.1143 1.92241C12.0384 1.89105 11.9571 1.87494 11.875 1.875H4.375C4.04348 1.875 3.72554 2.0067 3.49112 2.24112C3.2567 2.47554 3.125 2.79348 3.125 3.125V16.875C3.125 17.2065 3.2567 17.5245 3.49112 17.7589C3.72554 17.9933 4.04348 18.125 4.375 18.125H15.625C15.9565 18.125 16.2745 17.9933 16.5089 17.7589C16.7433 17.5245 16.875 17.2065 16.875 16.875V6.875C16.8751 6.7929 16.859 6.71159 16.8276 6.63572C16.7962 6.55985 16.7502 6.4909 16.6922 6.43281ZM12.5 4.00859L14.7414 6.25H12.5V4.00859ZM15.625 16.875H4.375V3.125H11.25V6.875C11.25 7.04076 11.3158 7.19973 11.4331 7.31694C11.5503 7.43415 11.7092 7.5 11.875 7.5H15.625V16.875Z"
+						fill="#9C9C9C"
+					/>
+				</svg>
+				<span>{{ file.fileName }}</span>
+				<span>({{ file.fileSizeFormatted }})</span>
+			</div>
+			<div>
+				<svg
+					class="cursor-pointer"
+					(click)="removeExistingFile(i)"
+					width="16"
+					height="16"
+					viewBox="0 0 16 16"
+					fill="none"
+					xmlns="http://www.w3.org/2000/svg"
+				>
+					<path
+						d="M12.8535 12.1465C12.9 12.193 12.9368 12.2481 12.962 12.3088C12.9871 12.3695 13.0001 12.4346 13.0001 12.5003C13.0001 12.566 12.9871 12.631 12.962 12.6917C12.9368 12.7524 12.9 12.8076 12.8535 12.854C12.8071 12.9005 12.7519 12.9373 12.6912 12.9625C12.6305 12.9876 12.5655 13.0006 12.4998 13.0006C12.4341 13.0006 12.369 12.9876 12.3083 12.9625C12.2476 12.9373 12.1925 12.9005 12.146 12.854L7.99979 8.70715L3.85354 12.854C3.75972 12.9478 3.63247 13.0006 3.49979 13.0006C3.36711 13.0006 3.23986 12.9478 3.14604 12.854C3.05222 12.7602 2.99951 12.633 2.99951 12.5003C2.99951 12.3676 3.05222 12.2403 3.14604 12.1465L7.29291 8.00028L3.14604 3.85403C3.05222 3.76021 2.99951 3.63296 2.99951 3.50028C2.99951 3.3676 3.05222 3.24035 3.14604 3.14653C3.23986 3.05271 3.36711 3 3.49979 3C3.63247 3 3.75972 3.05271 3.85354 3.14653L7.99979 7.2934L12.146 3.14653C12.2399 3.05271 12.3671 3 12.4998 3C12.6325 3 12.7597 3.05271 12.8535 3.14653C12.9474 3.24035 13.0001 3.3676 13.0001 3.50028C13.0001 3.63296 12.9474 3.76021 12.8535 3.85403L8.70666 8.00028L12.8535 12.1465Z"
+						fill="#CF1322"
+					/>
+				</svg>
+			</div>
+		</div>
+		} @for (file of this.customFormControl.value; let i = $index; track file) {
+		<div
+			class="w-full rounded-default border border-border p-3 flex flex-row justify-between items-center"
+		>
+			<div class="flex flex-row justify-start items-center gap-2">
+				<svg
+					width="20"
+					height="20"
+					viewBox="0 0 20 20"
+					fill="none"
+					xmlns="http://www.w3.org/2000/svg"
+				>
+					<path
+						d="M16.6922 6.43281L12.3172 2.05781C12.2591 1.99979 12.1902 1.95378 12.1143 1.92241C12.0384 1.89105 11.9571 1.87494 11.875 1.875H4.375C4.04348 1.875 3.72554 2.0067 3.49112 2.24112C3.2567 2.47554 3.125 2.79348 3.125 3.125V16.875C3.125 17.2065 3.2567 17.5245 3.49112 17.7589C3.72554 17.9933 4.04348 18.125 4.375 18.125H15.625C15.9565 18.125 16.2745 17.9933 16.5089 17.7589C16.7433 17.5245 16.875 17.2065 16.875 16.875V6.875C16.8751 6.7929 16.859 6.71159 16.8276 6.63572C16.7962 6.55985 16.7502 6.4909 16.6922 6.43281ZM12.5 4.00859L14.7414 6.25H12.5V4.00859ZM15.625 16.875H4.375V3.125H11.25V6.875C11.25 7.04076 11.3158 7.19973 11.4331 7.31694C11.5503 7.43415 11.7092 7.5 11.875 7.5H15.625V16.875Z"
+						fill="#9C9C9C"
+					/>
+				</svg>
+				<span>{{ file.name }}</span>
+				<span>({{ file.size | fileSize }})</span>
+			</div>
+			<div>
+				<svg
+					class="cursor-pointer"
+					(click)="removeFile(i)"
+					width="16"
+					height="16"
+					viewBox="0 0 16 16"
+					fill="none"
+					xmlns="http://www.w3.org/2000/svg"
+				>
+					<path
+						d="M12.8535 12.1465C12.9 12.193 12.9368 12.2481 12.962 12.3088C12.9871 12.3695 13.0001 12.4346 13.0001 12.5003C13.0001 12.566 12.9871 12.631 12.962 12.6917C12.9368 12.7524 12.9 12.8076 12.8535 12.854C12.8071 12.9005 12.7519 12.9373 12.6912 12.9625C12.6305 12.9876 12.5655 13.0006 12.4998 13.0006C12.4341 13.0006 12.369 12.9876 12.3083 12.9625C12.2476 12.9373 12.1925 12.9005 12.146 12.854L7.99979 8.70715L3.85354 12.854C3.75972 12.9478 3.63247 13.0006 3.49979 13.0006C3.36711 13.0006 3.23986 12.9478 3.14604 12.854C3.05222 12.7602 2.99951 12.633 2.99951 12.5003C2.99951 12.3676 3.05222 12.2403 3.14604 12.1465L7.29291 8.00028L3.14604 3.85403C3.05222 3.76021 2.99951 3.63296 2.99951 3.50028C2.99951 3.3676 3.05222 3.24035 3.14604 3.14653C3.23986 3.05271 3.36711 3 3.49979 3C3.63247 3 3.75972 3.05271 3.85354 3.14653L7.99979 7.2934L12.146 3.14653C12.2399 3.05271 12.3671 3 12.4998 3C12.6325 3 12.7597 3.05271 12.8535 3.14653C12.9474 3.24035 13.0001 3.3676 13.0001 3.50028C13.0001 3.63296 12.9474 3.76021 12.8535 3.85403L8.70666 8.00028L12.8535 12.1465Z"
+						fill="#CF1322"
+					/>
+				</svg>
+			</div>
+		</div>
+		} } @else if (this.customFormControl.value || (existingFiles?.length > 0 &&
+		existingFiles?.[0]?.fileName)) {
+		<div
+			class="w-full rounded-default border border-border p-3 flex flex-row justify-between items-center"
+		>
+			<div class="flex flex-row justify-start items-center gap-2">
+				<svg
+					width="20"
+					height="20"
+					viewBox="0 0 20 20"
+					fill="none"
+					xmlns="http://www.w3.org/2000/svg"
+				>
+					<path
+						d="M16.6922 6.43281L12.3172 2.05781C12.2591 1.99979 12.1902 1.95378 12.1143 1.92241C12.0384 1.89105 11.9571 1.87494 11.875 1.875H4.375C4.04348 1.875 3.72554 2.0067 3.49112 2.24112C3.2567 2.47554 3.125 2.79348 3.125 3.125V16.875C3.125 17.2065 3.2567 17.5245 3.49112 17.7589C3.72554 17.9933 4.04348 18.125 4.375 18.125H15.625C15.9565 18.125 16.2745 17.9933 16.5089 17.7589C16.7433 17.5245 16.875 17.2065 16.875 16.875V6.875C16.8751 6.7929 16.859 6.71159 16.8276 6.63572C16.7962 6.55985 16.7502 6.4909 16.6922 6.43281ZM12.5 4.00859L14.7414 6.25H12.5V4.00859ZM15.625 16.875H4.375V3.125H11.25V6.875C11.25 7.04076 11.3158 7.19973 11.4331 7.31694C11.5503 7.43415 11.7092 7.5 11.875 7.5H15.625V16.875Z"
+						fill="#9C9C9C"
+					/>
+				</svg>
+				<span
+					>{{ existingFiles?.length > 0 ? existingFiles?.[0]?.fileName :
+					this.customFormControl.value?.name }}</span
+				>
+				<span
+					>({{ existingFiles?.length > 0 ? existingFiles?.[0]?.fileSizeFormatted :
+					(this.customFormControl.value?.size | fileSize) }})</span
+				>
+			</div>
+			<div>
+				<svg
+					class="cursor-pointer"
+					(click)="removeSingleFile()"
+					width="16"
+					height="16"
+					viewBox="0 0 16 16"
+					fill="none"
+					xmlns="http://www.w3.org/2000/svg"
+				>
+					<path
+						d="M12.8535 12.1465C12.9 12.193 12.9368 12.2481 12.962 12.3088C12.9871 12.3695 13.0001 12.4346 13.0001 12.5003C13.0001 12.566 12.9871 12.631 12.962 12.6917C12.9368 12.7524 12.9 12.8076 12.8535 12.854C12.8071 12.9005 12.7519 12.9373 12.6912 12.9625C12.6305 12.9876 12.5655 13.0006 12.4998 13.0006C12.4341 13.0006 12.369 12.9876 12.3083 12.9625C12.2476 12.9373 12.1925 12.9005 12.146 12.854L7.99979 8.70715L3.85354 12.854C3.75972 12.9478 3.63247 13.0006 3.49979 13.0006C3.36711 13.0006 3.23986 12.9478 3.14604 12.854C3.05222 12.7602 2.99951 12.633 2.99951 12.5003C2.99951 12.3676 3.05222 12.2403 3.14604 12.1465L7.29291 8.00028L3.14604 3.85403C3.05222 3.76021 2.99951 3.63296 2.99951 3.50028C2.99951 3.3676 3.05222 3.24035 3.14604 3.14653C3.23986 3.05271 3.36711 3 3.49979 3C3.63247 3 3.75972 3.05271 3.85354 3.14653L7.99979 7.2934L12.146 3.14653C12.2399 3.05271 12.3671 3 12.4998 3C12.6325 3 12.7597 3.05271 12.8535 3.14653C12.9474 3.24035 13.0001 3.3676 13.0001 3.50028C13.0001 3.63296 12.9474 3.76021 12.8535 3.85403L8.70666 8.00028L12.8535 12.1465Z"
+						fill="#CF1322"
+					/>
+				</svg>
+			</div>
+		</div>
+		}
+	</div>
+</div>
+} @else if (type === 'multi-select') {
+<div class="form-field">
+	@if (withLabel) {
+	<label [for]="customFormControlName">{{ label }}</label>
+	}
+	<input
+		type="hidden"
+		[id]="customFormControlName"
+		[name]="customFormControlName"
+		[formControl]="customFormControl"
+	/>
+	<app-multi-select-dropdown-menu
+		[label]="placeholder"
+		[options]="dropdownOptions"
+		(select)="selectItem($event)"
+		[allowReset]="allowReset"
+		[patchData]="patchData"
+		[fullWidth]="true"
+		[isRoundedFull]="isRoundedFull"
+	></app-multi-select-dropdown-menu>
+	<app-validation-error-message
+		[showFormError]="showFormError"
+		[control]="customFormControl"
+	></app-validation-error-message>
+</div>
+} @else if (type === 'date') {
+<div class="form-field">
+	@if (withLabel) {
+	<label [for]="customFormControlName">{{ label }}</label>
+	}
+	<input
+		type="hidden"
+		[id]="customFormControlName"
+		[name]="customFormControlName"
+		[formControl]="customFormControl"
+	/>
+	<app-datepicker
+		[label]="placeholder"
+		[fullWidth]="true"
+		[patchData]="patchDate"
+		[isRoundedFull]="isRoundedFull"
+		(select)="selectDate($event)"
+	></app-datepicker>
+	<app-validation-error-message
+		[showFormError]="showFormError"
+		[control]="customFormControl"
+	></app-validation-error-message>
+</div>
+} @else if (type === 'time') {
+<div class="form-field">
+	@if (withLabel) {
+	<label [for]="customFormControlName">{{ label }}</label>
+	}
+	<input
+		type="hidden"
+		[id]="customFormControlName"
+		[name]="customFormControlName"
+		[formControl]="customFormControl"
+	/>
+	<app-timepicker
+		[label]="placeholder"
+		[fullWidth]="true"
+		[patchData]="patchTime"
+		[isRoundedFull]="isRoundedFull"
+		(select)="selectTime($event)"
+	></app-timepicker>
+	<app-validation-error-message
+		[showFormError]="showFormError"
+		[control]="customFormControl"
+	></app-validation-error-message>
+</div>
+} @else if (type === 'checkbox') {
+<div>
+	<div class="flex items-center gap-2">
+		<div class="checkbox-container">
+			<input
+				type="checkbox"
+				[id]="customFormControlName"
+				[name]="customFormControlName"
+				[formControl]="customFormControl"
+				[required]="required"
+			/>
+			<span class="checkmark"></span>
+		</div>
+		<label class="text-sm mb-0" [for]="customFormControlName">{{ label }}</label>
+	</div>
+	<app-validation-error-message
+		[showFormError]="showFormError"
+		[control]="customFormControl"
+	></app-validation-error-message>
+</div>
+} @else if (type === 'input-select') {
+<div class="form-field">
+	@if (withLabel) {
+	<label [for]="customFormControlName">{{ label }}</label>
+	}
+	<app-input-dropdown
+		[label]="label"
+		[options]="dropdownOptions"
+		[paddingSize]="'medium'"
+		[fullWidth]="true"
+		[patchIndex]="patchIndex"
+		[isRoundedFull]="isRoundedFull"
+		[withPlaceholder]="withPlaceholder"
+		[placeholder]="placeholder"
+		(onSelect)="selectItem($event)"
+		[customFormControl]="customFormControl"
+		[isPassValue]="isPassValue"
+	></app-input-dropdown>
+	<app-validation-error-message
+		[showFormError]="showFormError"
+		[control]="customFormControl"
+	></app-validation-error-message>
+</div>
+} @else if (type === 'display') {
+<div class="form-field">
+	@if (withLabel) {
+	<label>{{ label }}</label>
+	}
+	<div class="border border-border rounded-default text-text-lightest">
+		<input type="text" [value]="displayValue" disabled class="w-full" />
+	</div>
+	<app-validation-error-message
+		[showFormError]="showFormError"
+		[control]="customFormControl"
+	></app-validation-error-message>
+</div>
+}

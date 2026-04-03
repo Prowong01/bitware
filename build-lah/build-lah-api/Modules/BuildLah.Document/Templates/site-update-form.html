@@ -1,0 +1,187 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Site Status Report</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm;
+        }
+
+        html, body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 12px;
+            color: #222;
+            margin: 0;
+            padding: 0;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .page {
+            width: 100%;
+            margin: auto;
+        }
+
+        .title {
+            text-align: left;
+            font-size: 28px;
+            font-weight: 600;
+            margin: 8mm 0 6mm;
+        }
+
+        .meta-wrap {
+            border: 1px solid #666;
+            background: #efefef;
+            padding: 10px 12px;
+        }
+
+        .meta-grid {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .meta-grid td {
+            padding: 3px 6px;
+            vertical-align: top;
+        }
+
+        .meta-grid .label {
+            width: 160px;
+            font-weight: 700;
+            color: #222;
+            white-space: nowrap;
+        }
+
+        .meta-grid .value {
+            font-weight: 400;
+            color: #111;
+        }
+
+        .section-header {
+            background: #5d5d5d;
+            color: #fff;
+            font-weight: 700;
+            letter-spacing: .5px;
+            padding: 8px 10px;
+            border: 1px solid #666;
+            border-bottom: none;
+            text-transform: uppercase;
+        }
+
+        .updates {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            border: 1px solid #666;
+        }
+
+        .updates td, .updates th {
+            border: 1px solid #666;
+            vertical-align: top;
+        }
+
+        .updates .no-col {
+            width: 36px;
+            text-align: center;
+            font-weight: 700;
+            padding: 10px 6px;
+            background: #f4f4f4;
+        }
+
+        .updates .content-col {
+            padding: 10px;
+        }
+
+        .photo-grid {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .photo {
+            display: inline-block;
+            max-width: 48%;
+            height: auto;
+            object-fit: contain;
+            max-height: 300px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+    
+        .remarks {
+            padding: 8px 10px;
+            background: #f4f4f4;
+            border: 1px solid #aaa;
+        }
+
+        .remarks-title {
+            font-weight: 700;
+            margin-bottom: 2px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: #333;
+            border-radius: 50%;
+            display: inline-block;
+            flex: 0 0 auto;
+        }
+
+        .remarks-text {
+            margin-left: 12px;
+            line-height: 1.35;
+            white-space: pre-wrap;
+        }
+
+        .footer {
+            margin-top: 8mm;
+            margin-bottom: 8mm;
+            text-align: center;
+            color: #555;
+            font-size: 11px;
+        }
+
+        .avoid-break {
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="title">Site Status Report</div>
+        <div class="meta-wrap avoid-break">
+            <table class="meta-grid">
+                <tr>
+                    <td class="label">Project Name</td>
+                    <td class="value">{{projectName}}</td>
+                </tr>
+                <tr>
+                    <td class="label">Project Manager</td>
+                    <td class="value">{{projectManager}}</td>
+                </tr>
+                <tr>
+                    <td class="label">Report Date</td>
+                    <td class="value">{{reportDate}}</td>
+                </tr>
+                <tr>
+                    <td class="label">Report No</td>
+                    <td class="value">{{reportNo}}</td>
+                </tr>
+            </table>
+        </div>
+        <div class="section-header">SITE UPDATES</div>
+        <table class="updates">
+            {{siteUpdateRows}}
+        </table>
+        <div class="footer">{{companyName}}</div>
+    </div>
+</body>
+</html>

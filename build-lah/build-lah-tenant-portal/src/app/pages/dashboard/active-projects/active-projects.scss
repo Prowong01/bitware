@@ -1,0 +1,7 @@
+.project-card {
+	transition: box-shadow 0.2s ease;
+
+	&:hover {
+		box-shadow: var(--shadow-custom);
+	}
+}

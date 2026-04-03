@@ -1,0 +1,41 @@
+{
+  "kind": "collectionType",
+  "collectionName": "banner_texts",
+  "info": {
+    "singularName": "banner-text",
+    "pluralName": "banner-texts",
+    "displayName": "Banner Text"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "country": {
+      "type": "enumeration",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      },
+      "required": true,
+      "default": "MY",
+      "enum": [
+        "MY",
+        "SG"
+      ]
+    },
+    "text": {
+      "type": "richtext",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    }
+  }
+}

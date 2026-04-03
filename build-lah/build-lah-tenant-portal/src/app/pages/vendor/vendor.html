@@ -1,0 +1,80 @@
+<h1 class="page-title">{{ title }}</h1>
+<div class="default-container">
+	<div class="flex flex-row justify-end items-stretch flex-wrap lg:flex-nowrap gap-4 w-full mb-6">
+		<div class="button-group">
+			<app-button
+				[label]="'Filter'"
+				[colorScheme]="'tertiary'"
+				[usage]="'filter'"
+				[paddingSize]="isLg() ? 'full' : 'small'"
+				(onClick)="toggleFilter()"
+			></app-button>
+			<app-button
+				[label]="'Export'"
+				[colorScheme]="'tertiary'"
+				[usage]="'export'"
+				[paddingSize]="isLg() ? 'full' : 'small'"
+				(onClick)="export()"
+			></app-button>
+			<app-button
+				[label]="'Add Vendor'"
+				[colorScheme]="'primary'"
+				[usage]="'add'"
+				[paddingSize]="isLg() ? 'full' : 'small'"
+				(onClick)="openCreatePopup()"
+			></app-button>
+		</div>
+	</div>
+	@if (showFilter) {
+	<div
+		class="w-full filter-group mb-6"
+		animate.enter="expand-animation"
+		animate.leave="collapse-animation"
+	>
+		<div class="grow">
+			<app-form-input
+				[label]="'Search Vendor Name'"
+				[placeholder]="'Search Vendor Name'"
+				[type]="FormInputType.Text"
+				[withLabel]="false"
+				[isRoundedFull]="true"
+				[customFormControl]="searchTerm"
+			></app-form-input>
+		</div>
+		<div>
+			<app-dropdown-menu
+				#categoryDropdown
+				[label]="'Select Category'"
+				[options]="categoriesDropdownOptions"
+				[paddingSize]="'full'"
+				[fullWidth]="true"
+				[isRoundedFull]="true"
+				(select)="onCategorySelected($event)"
+			></app-dropdown-menu>
+		</div>
+		<div>
+			<app-button
+				[label]="'Clear Filter'"
+				[colorScheme]="'tertiary'"
+				[type]="'button'"
+				[paddingSize]="'full'"
+				(onClick)="clearFilters()"
+			></app-button>
+		</div>
+	</div>
+	}
+	<app-table
+		[headers]="headers"
+		[onRowClick]="onTableRowClick"
+		[isRowClickable]="true"
+		[withMultipleSelection]="true"
+		[actions]="actions"
+		[data]="processData(data())"
+		[currentPage]="currentPage()"
+		[totalItems]="totalItems()"
+		[pageSize]="itemsPerPage()"
+		(pageChangeEmitter)="onPageChange($event)"
+		(pageSizeChangeEmitter)="onPageSizeChange($event)"
+		(sortChangeEmitter)="onSortChange($event)"
+	></app-table>
+</div>

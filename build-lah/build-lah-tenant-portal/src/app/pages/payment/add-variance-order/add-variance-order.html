@@ -1,0 +1,99 @@
+<div class="pb-[250px]">
+	<app-breadcrumb [items]="breadcrumbItems"></app-breadcrumb>
+	<div class="default-container">
+		<form #varianceForm action="submit" [formGroup]="form()">
+			<app-variance-form
+				[title]="'Add Variance Order'"
+				[form]="form()"
+				[showFormError]="showFormError"
+				[isViewOnly]="isViewOnly"
+				#varianceFormComponent
+			></app-variance-form>
+		</form>
+	</div>
+</div>
+<div class="absolute w-full left-0 bottom-0 bg-white z-40">
+	<div class="grid md:grid-cols-2 gap-x-5 gap-y-8 p-5 bg-white border border-border">
+		<div class="flex flex-col items-start">
+			<table>
+				<tbody>
+					<tr>
+						<td class="text-xs text-text pr-1">Total Amount</td>
+						<td class="text-xs text-text font-medium text-right pl-1">
+							MYR {{ getTotalAmount()?.toLocaleString() }}
+						</td>
+					</tr>
+					@if (form().get('showDiscount').value) {
+					<tr>
+						<td class="text-xs text-text pr-1">Total Discount</td>
+						<td class="text-xs text-text font-medium text-right pl-1">
+							MYR {{ getSummaryTotalDiscount()?.toLocaleString() }}
+						</td>
+					</tr>
+					<tr>
+						<td class="text-xs text-text pr-1">Total Amount After Discount</td>
+						<td class="text-xs text-text font-medium text-right pl-1">
+							MYR {{ (getTotalAmount() - getSummaryTotalDiscount())?.toLocaleString() }}
+						</td>
+					</tr>
+					} @if (form().get('showTax').value) {
+					<tr>
+						<td class="text-xs text-text pr-1">Tax</td>
+						<td class="text-xs text-text font-medium text-right pl-1">
+							MYR {{ getTotalTaxAmount()?.toLocaleString() }}
+						</td>
+					</tr>
+					}
+					<tr>
+						<td class="text-xs text-text pr-1">Total Complimentary Amount</td>
+						<td class="text-xs text-text font-medium text-right pl-1">
+							MYR {{ getTotalComplimentaryAmount()?.toLocaleString() }}
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<div class="my-4 w-full border-t border-border"></div>
+			<div class="flex flex-row justify-between items-center gap-5">
+				<span class="font-medium text-text">Final Amount</span>
+				<div class="flex gap-2 items-center">
+					<span class="text-xl text-text font-medium text-right"
+						>MYR {{ getFinalAmount()?.toLocaleString() }}</span
+					>
+					@if (project()?.clientBudget) {
+					<div class="px-2 py-1 rounded-default bg-background">
+						<span class="text-sm text-text">Client Budget </span>
+						<span class="text-sm text-text font-medium"
+							>MYR {{ project().clientBudget?.toLocaleString() }}</span
+						>
+					</div>
+					}
+				</div>
+			</div>
+		</div>
+		<div class="flex flex-row md:justify-end items-end gap-3 flex-wrap">
+			@if (isSaveAsDraftAllowed()) {
+			<app-button
+				[label]="'Save As Draft'"
+				[loading]="isSaveAsDraftLoading"
+				[colorScheme]="'tertiary'"
+				(onClick)="onSaveAsDraft()"
+			></app-button>
+			} @if (isSaveAllowed()) {
+			<app-button
+				[label]="'Save'"
+				[loading]="isSaveLoading"
+				[colorScheme]="'tertiary'"
+				(onClick)="onSave()"
+			></app-button>
+			} @if (isSubmitAllowed()) {
+			<app-button
+				[label]="'Submit'"
+				[loading]="isSubmitLoading"
+				[usage]="'add'"
+				[colorScheme]="'primary'"
+				(onClick)="onSubmit()"
+			></app-button>
+			}
+		</div>
+	</div>
+</div>

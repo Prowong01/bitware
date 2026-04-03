@@ -1,0 +1,11 @@
+<div class="font-default font-medium text-sm leading-4 px-2 py-1.5 rounded-[6px] w-fit text-nowrap"
+    [ngClass]="{
+        'red': color === TagColor.red,
+        'blue': color === TagColor.blue,
+        'tiffany': color === TagColor.tiffany,
+        'green': color === TagColor.green,
+        'orange': color === TagColor.orange,
+        'purple': color === TagColor.purple,
+        'grey': color === TagColor.grey
+    }"
+>{{ text }}</div>

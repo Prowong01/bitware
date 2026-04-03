@@ -1,0 +1,30 @@
+<div class="w-full h-full aspect-[2] relative">
+	<canvas
+		class="z-10 relative w-full"
+		baseChart
+		[data]="doughnutChartData"
+		[options]="doughnutChartOptions"
+		[type]="doughnutChartType"
+		[plugins]="doughnutChartPlugins"
+	>
+	</canvas>
+	<canvas
+		class="absolute w-full left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-0"
+		baseChart
+		[data]="doughnutChartBgData"
+		[options]="doughnutChartBgOptions"
+		[type]="doughnutChartType"
+	>
+	</canvas>
+	<div
+		class="w-1/2 h-1/2 aspect-[2] absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/4 z-20 flex flex-col justify-end items-center"
+	>
+		<span class="font-default text-sm text-center text-text-light"
+			>{{ data?.mainLabel ?? '' }}</span
+		>
+		<span class="font-default text-2xl text-center font-bold"
+			>{{ data?.mainValue?.toLocaleString(undefined, { maximumFractionDigits: 0 }) ?? '' }} {{
+			isPercentageDisplay ? '%' : '' }}
+		</span>
+	</div>
+</div>

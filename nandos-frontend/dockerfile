@@ -1,0 +1,66 @@
+# Multi-stage Dockerfile for Nando's Malaysia Frontend (SvelteKit)
+# Production-ready build for staging deployment
+
+# Stage 1: Build dependencies and application
+FROM node:20-alpine AS builder
+
+RUN apk add --no-cache curl
+
+# Set working directory
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install all dependencies (including devDependencies needed for build)
+RUN npm i
+
+# Copy source code and configuration
+COPY . .
+COPY .env .env
+
+# Build the SvelteKit application
+RUN npm run build
+
+# Prune dev dependencies
+# RUN npm prune --production
+
+# Stage 2: Staging runtime
+FROM node:20-alpine AS runner
+
+# Set working directory
+WORKDIR /app
+
+# Create non-root user for security
+RUN addgroup -g 1001 -S nodejs && \
+    adduser -S nodejs -u 1001
+
+# Copy built application from builder
+COPY --from=builder --chown=nodejs:nodejs /app/build ./build
+COPY --from=builder --chown=nodejs:nodejs /app/node_modules ./node_modules
+COPY --from=builder --chown=nodejs:nodejs /app/package.json ./package.json
+
+# Copy static assets and other necessary files
+COPY --from=builder --chown=nodejs:nodejs /app/static ./static
+COPY --from=builder --chown=nodejs:nodejs /app/messages ./messages
+COPY --from=builder --chown=nodejs:nodejs /app/.env ./.env
+
+# Set NODE_ENV to production
+ENV NODE_ENV=production
+
+# Switch to non-root user
+USER nodejs
+
+# Expose port 5173
+EXPOSE 5173
+
+# Set port environment variable
+ENV PORT=5173
+ENV HOST=0.0.0.0
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=3s --start-period=40s --retries=3 \
+    CMD node -e "require('http').get('http://localhost:5173', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"
+
+# Start the SvelteKit application
+CMD ["node", "build"]

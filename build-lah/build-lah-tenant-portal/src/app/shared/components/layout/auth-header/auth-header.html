@@ -1,0 +1,14 @@
+@if (isBackButtonVisible) { 
+    @if (caretLeftMarkup) {
+        <div class="flex flex-row justify-start items-center gap-2 cursor-pointer mb-8" (click)="onBackButtonClick.emit()">
+            <div class="w-4 h-4 text-text" [innerHTML]="caretLeftMarkup()"></div>
+            Back
+        </div>
+    }
+} @else {
+    <h1 class="brand mb-2 text-5xl">BuildLah</h1>
+    <p class="mb-8 font-default text-text">
+        Your one-stop cloud solution for managing your Interior Design and Renovation
+        business.
+    </p>
+}

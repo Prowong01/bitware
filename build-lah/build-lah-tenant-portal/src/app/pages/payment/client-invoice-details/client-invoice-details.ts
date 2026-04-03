@@ -1,0 +1,404 @@
+import { Component, signal, ViewChild, WritableSignal } from '@angular/core';
+import { Breadcrumb } from '../../../shared/components/layout/breadcrumb/breadcrumb';
+import { Table } from '../../../shared/components/data-display/table/table';
+import { Button } from '../../../shared/components/ui-elements/button/button';
+import { FormInput } from '../../../shared/components/forms/form-input/form-input';
+import { FormControl } from '@angular/forms';
+import { DateRangePicker } from '../../../shared/components/forms/date-range-picker/date-range-picker';
+import { TableActionModel, TableHeader } from '../../../core/models/ui/table';
+import {
+	ClientInvoiceResponseModel,
+	ClientPaymentListingResponseModel,
+	GetClientPaymentsRequestModel,
+} from '../../../core/models/payment/payment-model';
+import { FormInputType, SortOrder, TableColumnType, TagColor } from '../../../core/models/ui/enum';
+import {
+	InvoiceStatus,
+	InvoiceStatusColorMapping,
+	InvoiceStatusDescription,
+	PaymentMethodDescription,
+} from '../../../core/models/payment/enum';
+import { PaymentService } from '../../../core/services/api/payment.service';
+import { ErrorService } from '../../../core/services/error.service';
+import { forkJoin, Subscription } from 'rxjs';
+import { debounceTime } from 'rxjs/operators';
+import { ListingModel } from '../../../core/models/base.model';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Tag } from '../../../shared/components/data-display/tag/tag';
+import { MetaDataDetails } from '../../../core/models/ui/meta-data';
+import { MetaData } from '../../../shared/components/data-display/meta-data/meta-data';
+import { PopupService } from '../../../shared/services/popup.service';
+import { VoidClientInvoice } from '../void-client-invoice/void-client-invoice';
+import { CommunicationService } from '../../../core/services/communication.service';
+import { BreadcrumbItemModel } from '../../../core/models/ui/breadcrumb';
+import { ProjectService } from '../../../core/services/api/project.service';
+import { ProjectDetailResponseModel } from '../../../core/models/project/project-model';
+import { VoidClientPayment } from '../void-client-payment/void-client-payment';
+
+@Component({
+	selector: 'app-client-invoice-details',
+	imports: [Breadcrumb, Table, Button, FormInput, DateRangePicker, Tag, MetaData],
+	templateUrl: './client-invoice-details.html',
+	styleUrl: './client-invoice-details.scss',
+})
+export class ClientInvoiceDetails {
+	// ==================== ViewChild ====================
+	@ViewChild('rangeDatepicker') rangeDatepicker: DateRangePicker;
+
+	// ==================== Route & State Signals ====================
+	projectId: WritableSignal<string | null> = signal(null);
+	invoiceId: WritableSignal<string | null> = signal(null);
+	projectCode: WritableSignal<string> = signal('');
+
+	// ==================== Data Signals ====================
+	data: WritableSignal<ClientInvoiceResponseModel | null> = signal(null);
+	payments: ClientPaymentListingResponseModel[] = [];
+	metaDataCol1: MetaDataDetails[] = [];
+	metaDataCol2: MetaDataDetails[] = [];
+
+	// ==================== UI State Signals ====================
+	showFilter: WritableSignal<boolean> = signal(false);
+	breadcrumbItems: BreadcrumbItemModel[] = [];
+	isVoidAllowed: WritableSignal<boolean> = signal(true);
+	isCreatePaymentAllowed: WritableSignal<boolean> = signal(true);
+
+	// ==================== Filter & Pagination Signals ====================
+	searchTerm: FormControl = new FormControl('');
+	startDate: WritableSignal<Date | null> = signal(null);
+	endDate: WritableSignal<Date | null> = signal(null);
+	currentPage: WritableSignal<number> = signal(1);
+	totalItems: WritableSignal<number> = signal(0);
+	itemsPerPage: WritableSignal<number> = signal(15);
+	sortBy: WritableSignal<string> = signal('PaymentDate');
+	isOrderDesc: WritableSignal<boolean> = signal(true);
+
+	// ==================== Subscriptions ====================
+	routeSubscription: Subscription;
+	dataSubscription: Subscription;
+	searchTermSubscription: Subscription;
+
+	// ==================== Configuration ====================
+	selectedMenuItem: string = 'Payment';
+
+	headers: TableHeader[] = [
+		{
+			label: 'Contact Name',
+			key: 'contactName',
+			type: TableColumnType.default,
+			sortProperty: 'ContactName',
+			sortable: true,
+			sortOrder: SortOrder.none,
+		},
+		{
+			label: 'Payment Method',
+			key: 'paymentMethod',
+			type: TableColumnType.enum,
+			sortProperty: 'PaymentMethod',
+			sortable: true,
+			sortOrder: SortOrder.none,
+			enumDescription: PaymentMethodDescription,
+		},
+		{
+			label: 'Payment Received',
+			key: 'amountReceived',
+			type: TableColumnType.currency,
+			sortProperty: 'AmountReceived',
+			sortable: true,
+			sortOrder: SortOrder.none,
+		},
+		{
+			label: 'Payment Date',
+			key: 'paymentDate',
+			type: TableColumnType.date,
+			sortProperty: 'PaymentDate',
+			sortable: true,
+			sortOrder: SortOrder.desc,
+		},
+	];
+
+	actions: TableActionModel[] = [
+		{ label: 'Void', icon: '', onClick: this.onVoidPayment.bind(this) },
+	];
+
+	// ==================== Template References ====================
+	InvoiceStatusDescription = InvoiceStatusDescription;
+	FormInputType = FormInputType;
+
+	// ==================== Constructor ====================
+	constructor(
+		private paymentService: PaymentService,
+		private errorService: ErrorService,
+		private route: ActivatedRoute,
+		private router: Router,
+		private popupService: PopupService,
+		private communicationService: CommunicationService,
+		private projectService: ProjectService
+	) {}
+
+	// ==================== Lifecycle Hooks ====================
+	ngOnInit() {
+		this.communicationService.passCurrentMenuItem(this.selectedMenuItem);
+		this.setupSearchFilter();
+
+		this.routeSubscription = this.route.paramMap.subscribe((params) => {
+			const projectId = params.get('projectId');
+			const invoiceId = params.get('invoiceId');
+			this.projectId.set(projectId);
+			this.invoiceId.set(invoiceId);
+			this.fetchData();
+		});
+	}
+
+	ngOnDestroy() {
+		this.routeSubscription?.unsubscribe();
+		this.dataSubscription?.unsubscribe();
+		this.searchTermSubscription?.unsubscribe();
+	}
+
+	// ==================== Data Fetching Methods ====================
+	fetchData() {
+		if (!this.projectId() || !this.invoiceId()) return;
+
+		this.dataSubscription?.unsubscribe();
+
+		const model = this.buildPaymentRequest();
+
+		const apiCalls = [
+			this.projectService.getProjectById(this.projectId()),
+			this.paymentService.getClientInvoiceById(this.projectId(), this.invoiceId()),
+			this.paymentService.getClientPaymentListingByInvoiceId(
+				this.projectId(),
+				this.invoiceId(),
+				model
+			),
+		];
+
+		this.dataSubscription = forkJoin(apiCalls).subscribe({
+			next: (result) => {
+				const [projectData, invoiceData, paymentData] = result as [
+					ProjectDetailResponseModel,
+					ClientInvoiceResponseModel,
+					ListingModel<ClientPaymentListingResponseModel>
+				];
+
+				this.projectCode.set(projectData.projectCode);
+				this.data.set(invoiceData);
+
+				if (this.data().status === InvoiceStatus.Draft) {
+					this.router.navigate([
+						`/payments/${this.projectId()}/create-client-invoice/${this.invoiceId()}`,
+					]);
+				}
+				this.payments = paymentData.data;
+
+				this.totalItems.set(paymentData.totalCount);
+				this.currentPage.set(paymentData.pageIndex);
+				this.itemsPerPage.set(paymentData.take);
+
+				this.metaDataCol1 = this.buildMetaDataCol1();
+				this.metaDataCol2 = this.buildMetaDataCol2();
+
+				this.updatePermissions();
+				this.setupBreadcrumbs();
+			},
+			error: (error) => {
+				const popup = this.errorService.showError(error);
+				popup.result.then(() => {
+					this.router.navigate(['/payments']);
+				});
+			},
+		});
+	}
+
+	refreshPayments() {
+		if (!this.projectId() || !this.invoiceId()) return;
+
+		this.dataSubscription?.unsubscribe();
+
+		const model = this.buildPaymentRequest();
+
+		this.dataSubscription = this.paymentService
+			.getClientPaymentListingByInvoiceId(this.projectId(), this.invoiceId(), model)
+			.subscribe({
+				next: (result) => {
+					this.payments = result.data;
+					this.totalItems.set(result.totalCount);
+					this.currentPage.set(result.pageIndex);
+					this.itemsPerPage.set(result.take);
+				},
+				error: (error) => {
+					this.errorService.showError(error);
+				},
+			});
+	}
+
+	// ==================== Event Handlers ====================
+	toggleFilter() {
+		this.showFilter.set(!this.showFilter());
+	}
+
+	onDateRangeSelect(event: any) {
+		this.startDate.set(event.fromDate);
+		this.endDate.set(event.toDate);
+		this.currentPage.set(1);
+		this.refreshPayments();
+	}
+
+	clearFilters() {
+		this.searchTerm.setValue('');
+		this.startDate.set(null);
+		this.endDate.set(null);
+		this.rangeDatepicker.clearDate();
+		this.currentPage.set(1);
+		this.refreshPayments();
+	}
+
+	onPageSizeChange(newPageSize: number) {
+		this.itemsPerPage.set(newPageSize);
+		this.currentPage.set(1);
+		this.refreshPayments();
+	}
+
+	onPageChange(newPage: number) {
+		this.currentPage.set(newPage);
+		this.refreshPayments();
+	}
+
+	onSortChange(header: TableHeader) {
+		if (header.sortProperty === this.sortBy()) {
+			this.isOrderDesc.set(header.sortOrder === SortOrder.asc ? false : true);
+		} else {
+			this.sortBy.set(header.sortProperty || header.key);
+			this.isOrderDesc.set(false);
+		}
+		this.refreshPayments();
+	}
+
+	// ==================== Action Handlers ====================
+	onVoid() {
+		const popup = this.popupService.openCustom(VoidClientInvoice);
+		popup.componentInstance.projectId = this.projectId();
+		popup.componentInstance.invoiceId = this.invoiceId();
+
+		popup.result.then((result) => {
+			if (result) {
+				this.router.navigate([`/payments/${this.projectId()}`]);
+			}
+		});
+	}
+
+	onVoidPayment(item: ClientPaymentListingResponseModel) {
+		const popup = this.popupService.openCustom(VoidClientPayment);
+		popup.componentInstance.projectId = this.projectId();
+		popup.componentInstance.invoiceId = this.invoiceId();
+		popup.componentInstance.paymentId = item.id;
+
+		popup.result.then((result) => {
+			if (result) {
+				this.fetchData();
+			}
+		});
+	}
+
+	onCreatePayment() {
+		this.router.navigate([
+			`/payments/${this.projectId()}/client-invoices/${this.invoiceId()}/create-client-payment`,
+		]);
+	}
+
+	onCancel() {
+		this.redirectBack();
+	}
+
+	// ==================== Public Methods ====================
+	getStatusTagColor(status: InvoiceStatus): TagColor {
+		return (
+			InvoiceStatusColorMapping.find((tag) => tag.label === InvoiceStatusDescription[status])
+				?.color || TagColor.grey
+		);
+	}
+
+	redirectBack() {
+		this.router.navigate([`/payments/${this.projectId()}/client-invoices`]);
+	}
+
+	// ==================== Private Helper Methods ====================
+	private setupSearchFilter() {
+		this.searchTermSubscription = this.searchTerm.valueChanges
+			.pipe(debounceTime(300))
+			.subscribe(() => {
+				this.currentPage.set(1);
+				this.refreshPayments();
+			});
+	}
+
+	private setupBreadcrumbs() {
+		this.breadcrumbItems = [
+			{ label: 'Payments', url: '/payments' },
+			{
+				label: this.projectCode() || 'Project Payments',
+				url: `/payments/${this.projectId()}/client-invoices`,
+			},
+			{ label: `Invoice #${this.data()?.invoiceNumber || ''}`, url: '', isActive: true },
+		];
+	}
+
+	private buildPaymentRequest(): GetClientPaymentsRequestModel {
+		return {
+			projectId: this.projectId(),
+			fromDate: this.startDate() ?? null,
+			toDate: this.endDate() ?? null,
+			keywords: this.searchTerm.value,
+			orderBy: this.sortBy(),
+			isOrderByDesc: this.isOrderDesc(),
+			skip: (this.currentPage() - 1) * this.itemsPerPage(),
+			take: this.itemsPerPage(),
+			currentPage: this.currentPage(),
+		};
+	}
+
+	private buildMetaDataCol1(): MetaDataDetails[] {
+		return [
+			{
+				label: 'Project Title',
+				value: this.data().projectTitle,
+				type: TableColumnType.default,
+			},
+			{ label: 'Client Name', value: this.data().clientName, type: TableColumnType.default },
+			{
+				label: 'Quotation Number',
+				value: this.data().quotationNumber,
+				type: TableColumnType.default,
+			},
+			{
+				label: 'Stage',
+				value: this.data().paymentTermStage.stageNumber,
+				type: TableColumnType.default,
+			},
+		];
+	}
+
+	private buildMetaDataCol2(): MetaDataDetails[] {
+		return [
+			{ label: 'Issued Date', value: this.data().issuedDate, type: TableColumnType.date },
+			{ label: 'Due Date', value: this.data().dueDate, type: TableColumnType.date },
+			{
+				label: 'Amt Invoiced',
+				value: this.data().amountInvoiced,
+				type: TableColumnType.currency,
+			},
+		];
+	}
+
+	private updatePermissions() {
+		const status = this.data().status;
+		const isRestricted = [
+			InvoiceStatus.Voided,
+			InvoiceStatus.Draft,
+			InvoiceStatus.FullyPaid,
+		].includes(status);
+
+		this.isVoidAllowed.set(!isRestricted);
+		this.isCreatePaymentAllowed.set(!isRestricted);
+	}
+}

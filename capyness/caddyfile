@@ -1,0 +1,19 @@
+:3000 {
+    reverse_proxy capyness-web-app:3000
+
+    encode gzip zstd
+    log {
+        output stdout
+        level info
+    }
+}
+
+:3001 {
+    reverse_proxy capyness-admin-app:3001
+
+    encode gzip zstd
+    log {
+        output stdout
+        level info
+    }
+}

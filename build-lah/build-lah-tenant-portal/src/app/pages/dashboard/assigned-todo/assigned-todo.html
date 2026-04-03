@@ -1,0 +1,49 @@
+<div class="rounded-default w-full overflow-hidden flex flex-col min-h-[300px] h-full">
+	<div
+		class="assigned-todo-header px-4 py-3 rounded-t-default flex flex-row justify-between items-center"
+	>
+		<span class="font-bold text-white">Assigned To Do</span>
+	</div>
+	<div
+		class="border border-border border-t-0 rounded-b-default grow flex flex-col justify-between bg-white"
+	>
+		<div class="overflow-y-auto max-h-[300px]">
+			@for (task of tasks(); let i = $index; track task.id) {
+			<div class="flex flex-row justify-start items-center gap-2 px-4 pt-2 pb-1">
+				<div class="checkbox-container">
+					<input
+						type="checkbox"
+						name="assigned{{ i }}"
+						id="assigned{{ i }}"
+						[ngModel]="task.isDone"
+						(change)="toggleTaskDone(task)"
+					/>
+					<span class="checkmark"></span>
+				</div>
+				<span
+					class="line-clamp-1 max-w-[80%] text-sm"
+					[class.line-through]="task.isDone"
+					>{{ task.taskName }}</span
+				>
+			</div>
+			<div class="px-4 pt-1 pb-2 flex flex-row justify-between items-center gap-2">
+				@if (task.dueDateTime) {
+				<app-tag [text]="formatDueDate(task.dueDateTime)" [color]="TagColor.orange"></app-tag>
+				}
+				@if (task.assignees && task.assignees.length > 0) {
+				<app-avatar-group [avatars]="getAssigneeAvatars(task.assignees)"></app-avatar-group>
+				}
+			</div>
+			} @empty {
+			<div class="px-4 py-6 text-sm text-text-lightest text-center">
+				No assigned tasks yet.
+			</div>
+			}
+		</div>
+		<div class="px-4 py-3 border-t border-border">
+			<div class="text-sm text-text-lightest italic">
+				Manage tasks in your project's Tasks & To-Dos tab.
+			</div>
+		</div>
+	</div>
+</div>

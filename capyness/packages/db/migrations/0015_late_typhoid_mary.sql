@@ -1,0 +1,1 @@
+ALTER TABLE `payments` ADD `bukku_invoice_id` varchar(50);

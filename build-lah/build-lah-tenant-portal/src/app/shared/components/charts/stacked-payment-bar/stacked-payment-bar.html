@@ -1,0 +1,31 @@
+<div class="relative w-full">
+	<ngb-progressbar-stacked class="h-fit rounded-full">
+		<ngb-progressbar
+			[ngbPopover]="'RM ' + data.receivedAmount?.toLocaleString()"
+			[popoverTitle]="'Received Amount (' + receivedPercentage().toFixed(0) + '%)'"
+			triggers="mouseenter:mouseleave"
+			class="stacked-bar"
+			[class.positive-bar]="receivedPercentage() > 0"
+			[value]="receivedPercentage()"
+			[height]="height"
+		></ngb-progressbar>
+		<ngb-progressbar
+			[ngbPopover]="'RM ' + data.dueAmount?.toLocaleString()"
+			[popoverTitle]="'Due Amount (' + duePercentage().toFixed(0) + '%)'"
+			triggers="mouseenter:mouseleave"
+			class="stacked-bar"
+			[class.negative-bar]="duePercentage() > 0"
+			[value]="duePercentage()"
+			[height]="height"
+		></ngb-progressbar>
+		<ngb-progressbar
+			[ngbPopover]="'RM ' + data.pendingAmount?.toLocaleString()"
+			[popoverTitle]="'Pending Amount (' + pendingPercentage().toFixed(0) + '%)'"
+			triggers="mouseenter:mouseleave"
+			class="stacked-bar"
+			[class.pending-bar]="pendingPercentage() > 0"
+			[value]="pendingPercentage()"
+			[height]="height"
+		></ngb-progressbar>
+	</ngb-progressbar-stacked>
+</div>

@@ -1,0 +1,86 @@
+.date-range-picker-padding-small {
+    padding: 0.5rem 0.75rem;
+}
+
+.date-range-picker-padding-medium {
+    padding: 0.75rem 1rem;
+}
+
+.date-range-picker-padding-large {
+    padding: 1rem 2rem;
+}
+
+// Datepicker
+ngb-datepicker {
+	border: none;
+}
+
+::ng-deep ngb-datepicker .ngb-dp-header,
+::ng-deep ngb-datepicker .ngb-dp-week,
+::ng-deep ngb-datepicker .form-select {
+	background-color: transparent !important;
+}
+
+::ng-deep ngb-datepicker .ngb-dp-weekday,
+::ng-deep ngb-datepicker .ngb-dp-navigation-chevron {
+	color: var(--color-text) !important;
+}
+
+::ng-deep ngb-datepicker .btn-link:hover .ngb-dp-navigation-chevron {
+	color: var(--color-primary) !important;
+}
+
+::ng-deep ngb-datepicker .ngb-dp-navigation-select {
+	gap: 0.5rem;
+}
+
+::ng-deep ngb-datepicker .form-select {
+	cursor: pointer;
+	border-color: var(--color-text) !important;
+	border-radius: 9999px !important;
+}
+
+::ng-deep ngb-datepicker .form-select:focus {
+	outline: none;
+	box-shadow: none;
+	border-color: var(--color-primary) !important;
+}
+
+.custom-day {
+	display: flex !important;
+    justify-content: center;
+    align-items: center;
+	padding: 0.25rem;
+	display: inline-block;
+	width: 100%;
+    aspect-ratio: 1;
+}
+
+.custom-day.focused {
+	background-color: var(--color-white);
+}
+
+.custom-day.range,
+.custom-day:hover {
+	background-color: var(--color-primary);
+	color: white;
+}
+
+.custom-day.first {
+	border-top-left-radius: 9999px;
+	border-bottom-left-radius: 9999px;
+}
+
+.custom-day.last {
+	border-top-right-radius: 9999px;
+	border-bottom-right-radius: 9999px;
+}
+
+.custom-day.faded {
+	background-color: var(--color-primary);
+    opacity: 0.5;
+}
+
+.custom-day.outside {
+	opacity: 0.3 !important;
+}

@@ -1,0 +1,218 @@
+<app-breadcrumb [items]="breadcrumbItems"></app-breadcrumb>
+<div class="default-container">
+	<form action="submit" [formGroup]="form">
+		<div class="grid grid-cols-2 gap-5 mb-6">
+			@if (projectId()) {
+			<app-form-input
+				[label]="'Project'"
+				[placeholder]="'Please select project'"
+				[type]="FormInputType.Display"
+				[displayValue]="project()?.projectCode || ''"
+			></app-form-input>
+			} @else {
+			<app-form-input
+				[label]="'Project'"
+				[placeholder]="'Please select project'"
+				[type]="FormInputType.Select"
+				[dropdownOptions]="projectDropdownOptions()"
+				[customFormControl]="getFormControlFromFormGroup(form, 'projectId')"
+				[customFormControlName]="'projectId'"
+				[showFormError]="showFormError"
+			></app-form-input>
+			}
+			<app-form-input
+				[label]="'Vendor'"
+				[placeholder]="'Please select vendor'"
+				[type]="FormInputType.Select"
+				[dropdownOptions]="vendorDropdownOptions()"
+				[customFormControl]="getFormControlFromFormGroup(form, 'vendorId')"
+				[customFormControlName]="'vendorId'"
+				[patchIndex]="vendorPatchIndex"
+				[withPlaceholder]="true"
+				[showFormError]="showFormError"
+			></app-form-input>
+		</div>
+		<div class="grid grid-cols-2 gap-5 mb-6">
+			<app-form-input
+				[label]="'Date Invoiced'"
+				[placeholder]="'Please select date'"
+				[type]="FormInputType.Date"
+				[customFormControl]="getFormControlFromFormGroup(form, 'dateInvoiced')"
+				[customFormControlName]="'dateInvoiced'"
+				[patchDate]="dateInvoicedPatchDate"
+				[showFormError]="showFormError"
+			></app-form-input>
+			<app-form-input
+				[label]="'Due Date'"
+				[placeholder]="'Please select date'"
+				[type]="FormInputType.Date"
+				[customFormControl]="getFormControlFromFormGroup(form, 'dueDate')"
+				[customFormControlName]="'dueDate'"
+				[patchDate]="dueDatePatchDate"
+				[showFormError]="showFormError"
+			></app-form-input>
+		</div>
+		<div class="grid grid-cols-2 gap-5 mb-6">
+			<app-form-input
+				[label]="'Scope of Work'"
+				[placeholder]="'Please select scope of work'"
+				[type]="FormInputType.Select"
+				[dropdownOptions]="categoryDropdownOptions()"
+				[customFormControl]="getFormControlFromFormGroup(form, 'categoryId')"
+				[customFormControlName]="'categoryId'"
+				[patchIndex]="categoryPatchIndex"
+				[withPlaceholder]="true"
+				[showFormError]="showFormError"
+			></app-form-input>
+		</div>
+		<div class="mb-6"></div>
+		<app-form-input
+			[label]="'Remarks'"
+			[placeholder]="'Please enter remarks'"
+			[type]="FormInputType.Long"
+			[customFormControl]="getFormControlFromFormGroup(form, 'remarks')"
+			[customFormControlName]="'remarks'"
+			[showFormError]="showFormError"
+		></app-form-input>
+		<div class="mb-6"></div>
+		<app-form-input
+			[label]="'Attach File(s) to Bill'"
+			[placeholder]="'Please upload'"
+			[type]="FormInputType.Upload"
+			[customFormControl]="getFormControlFromFormGroup(form, 'invoiceAttachment')"
+			[customFormControlName]="'invoiceAttachment'"
+			[showFormError]="showFormError"
+			[acceptedFileTypes]="acceptedFileTypes"
+			[multipleFile]="false"
+			[existingFiles]="existingFiles"
+		></app-form-input>
+		<div class="mb-6"></div>
+		<div class="q-form rounded-large mb-6">
+			<div
+				class="grid grid-rows-1 gap-3 py-3 px-3 z-30 top-0 sticky rounded-t-large border border-border bg-white"
+				[ngClass]="{
+                        'grid-cols-12': form.get('showDiscount').value && form.get('showTax').value,
+                        'grid-cols-11': (form.get('showDiscount').value && !form.get('showTax').value) || (!form.get('showDiscount').value && form.get('showTax').value),
+                        'grid-cols-10': !form.get('showDiscount').value && !form.get('showTax').value
+                    }"
+			>
+				<div>No</div>
+				<div class="col-span-6">Item Name</div>
+				<div>Qty</div>
+				<div>Rate</div>
+				@if (form.get('showDiscount').value) {
+				<div>Discount</div>
+				} @if (form.get('showTax').value) {
+				<div>Tax</div>
+				}
+				<div>Amount</div>
+			</div>
+			<div>
+				<app-quotation-accordion
+					#quotationAccordionComponent
+					[label]="'Items'"
+					[isExpanded]="isItemsExpanded()"
+					[rowsFormArray]="getRowsFormArray()"
+					[referenceIndex]="-1"
+					[showDiscount]="getFormControlFromFormGroup(form, 'showDiscount')"
+					[showTax]="getFormControlFromFormGroup(form, 'showTax')"
+					[startingItemIndex]="0"
+					[itemDropdownOptions]="itemDropdownOptions()"
+					[itemUnitDropdownOptions]="itemUnitDropdownOptions()"
+					[itemMap]="itemMap"
+					[isViewOnly]="false"
+					[isSubheadingAllowed]="false"
+					[isSubRowAllowed]="false"
+					[isComplimentaryGiftAllowed]="false"
+					[isItemRemarksAllowed]="false"
+					[isItemUnitAllowed]="false"
+					(referenceIndexPassed)="toggleItemsExpanded()"
+				></app-quotation-accordion>
+				<div class="border rounded-b-large border-border py-3 px-3 flex justify-end">
+					<table>
+						<tbody>
+							<tr>
+								<td class="text-sm text-text-lightest py-3 pr-1">SubTotal</td>
+								<td class="text-sm text-text-lightest py-3 text-right pl-1">
+									MYR {{ getSubTotalAmount()?.toLocaleString() }}
+								</td>
+							</tr>
+							<tr>
+								<td class="text-sm text-text-lightest py-3 pr-1">Lump Sum Discount</td>
+								<td class="text-sm text-text-lightest py-3 text-right pl-1">
+									<div class="grid grid-cols-3 gap-2">
+										<div class="col-span-2">
+											<app-form-input
+												[type]="FormInputType.Number"
+												[label]="'Lump Sum Discount'"
+												[placeholder]="'0'"
+												[customFormControl]="getFormControlFromFormGroup(form, 'totalDiscount')"
+												[customFormControlName]="'totalDiscount'"
+												[showFormError]="showFormError"
+												[withLabel]="false"
+											></app-form-input>
+										</div>
+										<div>
+											<app-form-input
+												[type]="FormInputType.Select"
+												[customFormControl]="getFormControlFromFormGroup(form, 'totalDiscountUnit')"
+												[customFormControlName]="'totalDiscountUnit'"
+												[showFormError]="showFormError"
+												[withLabel]="false"
+												[dropdownOptions]="unitDropdownOptions"
+												[patchIndex]="0"
+												[withPlaceholder]="false"
+											></app-form-input>
+										</div>
+									</div>
+								</td>
+							</tr>
+							<tr>
+								<td class="text-sm text-text-lightest py-3 pr-1">Total</td>
+								<td class="text-sm text-text-lightest py-3 text-right pl-1">
+									MYR {{ getFinalAmount()?.toLocaleString() }}
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</form>
+</div>
+<div class="absolute w-full left-0 bottom-0 bg-white z-40 p-5">
+	<div class="flex flex-row justify-end items-center gap-5 w-full">
+		<app-button
+			[label]="'Cancel'"
+			[type]="'button'"
+			[colorScheme]="'tertiary'"
+			(onClick)="onCancel()"
+		></app-button>
+		@if (isSaveAsDraftAllowed()) {
+		<app-button
+			[label]="'Save as Draft'"
+			[type]="'button'"
+			[colorScheme]="'primary'"
+			[loading]="isSaveAsDraftLoading"
+			(onClick)="onSaveAsDraft()"
+		></app-button>
+		} @if (isSaveAllowed()) {
+		<app-button
+			[label]="'Save'"
+			[type]="'button'"
+			[colorScheme]="'primary'"
+			[loading]="isSaveLoading"
+			(onClick)="onSave()"
+		></app-button>
+		} @if (isSubmitAllowed()) {
+		<app-button
+			[label]="'Submit'"
+			[type]="'button'"
+			[usage]="'add'"
+			[colorScheme]="'primary'"
+			[loading]="isSubmitLoading"
+			(onClick)="onSubmit()"
+		></app-button>
+		}
+	</div>
+</div>

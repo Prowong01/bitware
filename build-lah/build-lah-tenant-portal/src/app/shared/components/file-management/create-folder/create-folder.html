@@ -1,0 +1,17 @@
+<app-popup-header [title]="'Create Folder'"></app-popup-header>
+<div class="popup-content">
+	<form id="add-folder-form" action="submit" [formGroup]="form">
+		<app-form-input
+			[label]="'Folder Name'"
+			[placeholder]="'Enter folder name'"
+			[type]="FormInputType.Text"
+			[customFormControl]="getFormControlFromFormGroup(form, 'folderName')"
+			[showFormError]="showFormError"
+		></app-form-input>
+	</form>
+</div>
+<app-popup-footer
+	[type]="'create'"
+	[loading]="isLoading"
+	(createEmitter)="onCreate()"
+></app-popup-footer>

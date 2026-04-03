@@ -1,0 +1,1220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AUTHORIZATION_REQUIRED_INVALID_TOKEN" xml:space="preserve">
+    <value>Authorization Required. Invalid Token.</value>
+  </data>
+  <data name="ERR_ACCOUNT_BLOCKED" xml:space="preserve">
+    <value>Account is blocked. Please contact admin for further support.</value>
+  </data>
+  <data name="ERR_ACCOUNT_NOT_VERIFIED" xml:space="preserve">
+    <value>Please verify your account before you can login.</value>
+  </data>
+  <data name="ERR_CATEGORY_ID_IS_REQUIRED" xml:space="preserve">
+    <value>Category Id is required.</value>
+  </data>
+  <data name="ERR_CATEGORY_NAME_IS_REQUIRED" xml:space="preserve">
+    <value>Category name is required.</value>
+  </data>
+  <data name="ERR_CATEGORY_NOT_FOUND" xml:space="preserve">
+    <value>Category not found.</value>
+  </data>
+  <data name="ERR_DEVICENO_REQ" xml:space="preserve">
+    <value>Device number is required.</value>
+  </data>
+  <data name="ERR_DEVICE_NOT_FOUND" xml:space="preserve">
+    <value>Device not found.</value>
+  </data>
+  <data name="ERR_DEVICE_REQ" xml:space="preserve">
+    <value>Device is required.</value>
+  </data>
+  <data name="ERR_EMAIL_REQ" xml:space="preserve">
+    <value>Email is required.</value>
+  </data>
+  <data name="ERR_ENUM_IS_NOT_VALID" xml:space="preserve">
+    <value>Enum is not valid.</value>
+  </data>
+  <data name="ERR_INVALID_DEVICE_TYPE" xml:space="preserve">
+    <value>Invalid device type.</value>
+  </data>
+  <data name="ERR_INVALID_EMAIL_PASSWORD" xml:space="preserve">
+    <value>Invalid email or password.</value>
+  </data>
+  <data name="ERR_INVALID_REFRESH_TOKEN" xml:space="preserve">
+    <value>Invalid refresh token.</value>
+  </data>
+  <data name="ERR_INVALID_TENANT_ID" xml:space="preserve">
+    <value>Invalid tenant ID.</value>
+  </data>
+  <data name="ERR_INVALID_USER_ID" xml:space="preserve">
+    <value>Invalid user ID.</value>
+  </data>
+  <data name="ERR_ITEM_ID_IS_REQUIRED" xml:space="preserve">
+    <value>Item Id is required.</value>
+  </data>
+  <data name="ERR_ITEM_NOT_FOUND" xml:space="preserve">
+    <value>Item not found.</value>
+  </data>
+  <data name="ERR_PASSWORD_REQ" xml:space="preserve">
+    <value>Password is required.</value>
+  </data>
+  <data name="ERR_RESET_PASSWORD_TOKEN_EXPIRED" xml:space="preserve">
+    <value>Reset password token expired. Please request for a new reset password token.</value>
+  </data>
+  <data name="ERR_TENANT_NOT_FOUND" xml:space="preserve">
+    <value>Tenant not found.</value>
+  </data>
+  <data name="ERR_USER_NOT_FOUND" xml:space="preserve">
+    <value>User not found.</value>
+  </data>
+  <data name="ERR_USER_NOT_IN_ROLE" xml:space="preserve">
+    <value>User not in role.</value>
+  </data>
+  <data name="ERR_USER_PROFILE_NOT_COMPLETE" xml:space="preserve">
+    <value>User profile not complete. Please continue with the sign up process.</value>
+  </data>
+  <data name="ERR_VERIFY_EMAIL_TOKEN_EXPIRED" xml:space="preserve">
+    <value>Email verification token expired. Please request for a new email verification token.</value>
+  </data>
+  <data name="EXCEPTION" xml:space="preserve">
+    <value>Internal Server Error. Please contact the administrator.</value>
+  </data>
+  <data name="METHOD_NOT_IMPLEMENTED" xml:space="preserve">
+    <value>Not Implemented.</value>
+  </data>
+  <data name="TOKEN_EXPIRED_ERROR" xml:space="preserve">
+    <value>Token expired. Please request for a new token.</value>
+  </data>
+  <data name="TOO_MANY_REQUEST" xml:space="preserve">
+    <value>Too Many Request. Quota Exceed.</value>
+  </data>
+  <data name="ERR_CONTACTPERSON_MAXLENGTH" xml:space="preserve">
+    <value>Contact person exceeds maximum length.</value>
+  </data>
+  <data name="ERR_CONTACTPERSON_REQ" xml:space="preserve">
+    <value>Contact person is required.</value>
+  </data>
+  <data name="ERR_NAME_MAXLENGTH" xml:space="preserve">
+    <value>Name exceeds maximum length.</value>
+  </data>
+  <data name="ERR_NAME_REQ" xml:space="preserve">
+    <value>Name is required.</value>
+  </data>
+  <data name="ERR_THIRDPARTY_TYPE_REQ" xml:space="preserve">
+    <value>Third party type is required.</value>
+  </data>
+  <data name="ERR_COMPANYNAME_REQ" xml:space="preserve">
+    <value>Company name is required.</value>
+  </data>
+  <data name="ERR_COMPANYNAME_MAXLENGTH" xml:space="preserve">
+    <value>Company name exceeds maximum length.</value>
+  </data>
+  <data name="ERR_ADDRESSLINE1_REQ" xml:space="preserve">
+    <value>Address line 1 is required.</value>
+  </data>
+  <data name="ERR_ADDRESSLINE1_MAXLENGTH" xml:space="preserve">
+    <value>Address line 1 exceeds maximum length.</value>
+  </data>
+  <data name="ERR_ADDRESSLINE2_MAXLENGTH" xml:space="preserve">
+    <value>Address line 2 exceeds maximum length.</value>
+  </data>
+  <data name="ERR_POSTALCODE_REQ" xml:space="preserve">
+    <value>Postal code is required.</value>
+  </data>
+  <data name="ERR_POSTALCODE_MAXLENGTH" xml:space="preserve">
+    <value>Postal code exceeds maximum length.</value>
+  </data>
+  <data name="ERR_CITY_REQ" xml:space="preserve">
+    <value>City is required.</value>
+  </data>
+  <data name="ERR_CITY_MAXLENGTH" xml:space="preserve">
+    <value>City exceeds maximum length.</value>
+  </data>
+  <data name="ERR_STATE_REQ" xml:space="preserve">
+    <value>State is required.</value>
+  </data>
+  <data name="ERR_STATE_MAXLENGTH" xml:space="preserve">
+    <value>State exceeds maximum length.</value>
+  </data>
+  <data name="ERR_COUNTRY_REQ" xml:space="preserve">
+    <value>Country is required.</value>
+  </data>
+  <data name="ERR_COUNTRY_MAXLENGTH" xml:space="preserve">
+    <value>Country exceeds maximum length.</value>
+  </data>
+  <data name="ERR_BANK_REQ" xml:space="preserve">
+    <value>Bank is required.</value>
+  </data>
+  <data name="ERR_BANK_MAXLENGTH" xml:space="preserve">
+    <value>Bank exceeds maximum length.</value>
+  </data>
+  <data name="ERR_ACCOUNTNUMBER_REQ" xml:space="preserve">
+    <value>Account number is required.</value>
+  </data>
+  <data name="ERR_ACCOUNTNUMBER_MAXLENGTH" xml:space="preserve">
+    <value>Account number exceeds maximum length.</value>
+  </data>
+  <data name="ERR_ACCOUNTNAME_REQ" xml:space="preserve">
+    <value>Account name is required.</value>
+  </data>
+  <data name="ERR_ACCOUNTNAME_MAXLENGTH" xml:space="preserve">
+    <value>Account name exceeds maximum length.</value>
+  </data>
+  <data name="ERR_REMARKS_MAXLENGTH" xml:space="preserve">
+    <value>Remarks exceeds maximum length.</value>
+  </data>
+  <data name="ERR_CATEGORYIDS_REQ" xml:space="preserve">
+    <value>Category IDs are required.</value>
+  </data>
+  <data name="ERR_CATEGORYIDS_INVALID" xml:space="preserve">
+    <value>Category IDs are invalid.</value>
+  </data>
+  <data name="ERR_CATEGORYIDS_SELECTION_REQ" xml:space="preserve">
+    <value>Category ID selection is required.</value>
+  </data>
+  <data name="ERR_PAGESIZE_INVALID" xml:space="preserve">
+    <value>Page size is invalid.</value>
+  </data>
+  <data name="ERR_SKIP_INVALID" xml:space="preserve">
+    <value>Skip value is invalid.</value>
+  </data>
+  <data name="ERR_SEARCHTERM_MAXLENGTH" xml:space="preserve">
+    <value>Search term exceeds maximum length.</value>
+  </data>
+  <data name="ERR_VENDOR_SUPPLIER_NAME_EXISTS" xml:space="preserve">
+    <value>Vendor/Supplier with the same name already exists.</value>
+  </data>
+  <data name="ERR_VENDOR_SUPPLIER_NOT_FOUND" xml:space="preserve">
+    <value>Vendor/Supplier not found.</value>
+  </data>
+  <data name="ERR_CATEGORIES_NOT_FOUND" xml:space="preserve">
+    <value>One or more categories not found.</value>
+  </data>
+  <data name="ERR_FILE_REQ" xml:space="preserve">
+    <value>File is required.</value>
+  </data>
+  <data name="ERR_FILE_EMPTY" xml:space="preserve">
+    <value>File cannot be empty.</value>
+  </data>
+  <data name="ERR_FILE_SIZE_EXCEEDED" xml:space="preserve">
+    <value>File size exceeds maximum allowed limit.</value>
+  </data>
+  <data name="ERR_FILE_EXTENSION_INVALID" xml:space="preserve">
+    <value>File extension is not allowed.</value>
+  </data>
+  <data name="ERR_REFERENCE_ID_REQ" xml:space="preserve">
+    <value>Reference ID is required.</value>
+  </data>
+  <data name="ERR_MODULE_REQ" xml:space="preserve">
+    <value>Module is required.</value>
+  </data>
+  <data name="ERR_ATTACHMENT_NOT_FOUND" xml:space="preserve">
+    <value>Attachment not found.</value>
+  </data>
+  <data name="ERR_ATTACHMENT_UPLOAD_FAILED" xml:space="preserve">
+    <value>Attachment upload failed.</value>
+  </data>
+  <data name="ERR_ATTACHMENT_DELETE_FAILED" xml:space="preserve">
+    <value>Attachment deletion failed.</value>
+  </data>
+  <data name="ERR_LEAD_NOT_FOUND" xml:space="preserve">
+    <value>Lead not found.</value>
+  </data>
+  <data name="ERR_PAYMENT_TERM_NOT_FOUND" xml:space="preserve">
+    <value>Payment Term is not found.</value>
+  </data>
+  <data name="ERR_PAYMENT_TERM_NAME_REQUIRED" xml:space="preserve">
+    <value>Payment Term name is required.</value>
+  </data>
+  <data name="ERR_PAYMENT_TERM_NAME_TOO_LONG" xml:space="preserve">
+    <value>Payment Term name cannot exceed 255 characters.</value>
+  </data>
+  <data name="ERR_PAYMENT_TERM_NAME_ALREADY_EXISTS" xml:space="preserve">
+    <value>Payment Term with this name already exists.</value>
+  </data>
+  <data name="ERR_PAYMENT_TERM_STAGES_REQUIRED" xml:space="preserve">
+    <value>At least one stage is required for Payment Term.</value>
+  </data>
+  <data name="ERR_PAYMENT_TERM_STAGES_EXCEED_MAX" xml:space="preserve">
+    <value>Payment Term cannot have more than the maximum allowed stages.</value>
+  </data>
+  <data name="ERR_PAYMENT_TERM_STAGES_BELOW_MIN" xml:space="preserve">
+    <value>Payment Term must have at least one stage.</value>
+  </data>
+  <data name="ERR_PAYMENT_TERM_STAGE_MILESTONE_REQUIRED" xml:space="preserve">
+    <value>Milestone description is required for each stage.</value>
+  </data>
+  <data name="ERR_PAYMENT_TERM_STAGE_MILESTONE_TOO_LONG" xml:space="preserve">
+    <value>Milestone description cannot exceed the maximum allowed length.</value>
+  </data>
+  <data name="ERR_PAYMENT_TERM_STAGE_PERCENTAGE_REQUIRED" xml:space="preserve">
+    <value>Percentage is required for each stage.</value>
+  </data>
+  <data name="ERR_PAYMENT_TERM_STAGE_PERCENTAGE_INVALID" xml:space="preserve">
+    <value>Stage percentage must be between 0.01 and 100.</value>
+  </data>
+  <data name="ERR_PAYMENT_TERM_STAGES_TOTAL_NOT_100" xml:space="preserve">
+    <value>The total of all stage percentages must equal 100%.</value>
+  </data>
+  <data name="ERR_PAYMENT_TERM_HAS_ACTIVE_PROJECTS" xml:space="preserve">
+    <value>Cannot delete Payment Term as it is being used by active projects.</value>
+  </data>
+  <data name="ERR_PAYMENT_TERM_CANNOT_DELETE_DEFAULT" xml:space="preserve">
+    <value>Cannot delete the default Payment Term. Please set another Payment Term as default first.</value>
+  </data>
+  <data name="ERR_PAYMENT_TERM_INVALID_JSON" xml:space="preserve">
+    <value>Invalid stage data format.</value>
+  </data>
+  <data name="ERR_TEMPLATE_NAME_EXISTS" xml:space="preserve">
+    <value>Template name already exists.</value>
+  </data>
+  <data name="ERR_QUOTATION_NOT_FOUND" xml:space="preserve">
+    <value>Quotation is not found.</value>
+  </data>
+  <data name="ERR_TEMPLATE_NOT_FOUND" xml:space="preserve">
+    <value>Template not found.</value>
+  </data>
+  <data name="ERR_TEMPLATE_DESERIALIZATION_FAILED" xml:space="preserve">
+    <value>Template deserialization error.</value>
+  </data>
+  <data name="ERR_QUOTATION_NOT_EDITABLE" xml:space="preserve">
+    <value>Quotation is not editable.</value>
+  </data>
+  <!-- TEMPORARY: For testing only - remove after testing -->
+  <data name="ERR_QUOTATION_NOT_SUBMITTED" xml:space="preserve">
+    <value>Quotation must be submitted before converting to project.</value>
+  </data>
+  <data name="ERR_QUOTATION_PAYMENT_TERM_REQUIRED" xml:space="preserve">
+    <value>Quotation must have a payment term before converting to project.</value>
+  </data>
+  <data name="ERR_LEAD_NOT_FOUND" xml:space="preserve">
+    <value>Lead is not found.</value>
+  </data>
+  <data name="ERR_HANDLER_NOT_FOUND" xml:space="preserve">
+    <value>Handler not found or is not active.</value>
+  </data>
+  <data name="ERR_REGISTRATION_FAILED" xml:space="preserve">
+    <value>Registration failed.</value>
+    <comment>Registration failed.</comment>
+  </data>
+  <data name="ERR_PRE_SUBSCRIPTION_NOT_FOUND" xml:space="preserve">
+    <value>Pre subscription not found.</value>
+    <comment>Pre subscription not found.</comment>
+  </data>
+  <data name="ERR_ACCOUNT_EXISTS" xml:space="preserve">
+    <value>Account ady registered.</value>
+    <comment>Account ady registered.</comment>
+  </data>
+  <data name="ERR_SUBSCRIPTION_NOT_FOUND" xml:space="preserve">
+    <value>Subscription not found.</value>
+    <comment>Subscription not found.</comment>
+  </data>
+  <data name="ERR_OTP_ALREADY_SENT" xml:space="preserve">
+    <value>OTP already sent. Please request again after 5 minutes.</value>
+    <comment>OTP already sent. Please request again after 5 minutes.</comment>
+  </data>
+  <data name="ERR_EMAIL_NOT_FOUND" xml:space="preserve">
+    <value>Email not found.</value>
+    <comment>Email not found.</comment>
+  </data>
+  <data name="ERR_INVALID_OTP" xml:space="preserve">
+    <value>Invalid OTP.</value>
+    <comment>Invalid OTP.</comment>
+  </data>
+  <data name="ERR_QUOTATION_NOT_SUBMITTED" xml:space="preserve">
+    <value>Quotation is not submitted.</value>
+  </data>
+  <data name="ERR_PROJECT_NOT_FOUND" xml:space="preserve">
+    <value>Project not found.</value>
+  </data>
+  <data name="ERR_PROJECT_TIMELINE_NOT_FOUND" xml:space="preserve">
+    <value>Project timeline not found.</value>
+  </data>
+  <data name="ERR_PROJECT_COMMENT_NOT_FOUND" xml:space="preserve">
+    <value>Project comment not found.</value>
+  </data>
+  <data name="ERR_PROJECT_TASK_BOARD_NOT_FOUND" xml:space="preserve">
+    <value>Project task board not found.</value>
+  </data>
+  <data name="ERR_PROJECT_TASK_BOARD_ITEM_NOT_FOUND" xml:space="preserve">
+    <value>Project task board item not found.</value>
+  </data>
+  <data name="ERR_PROJECT_TASK_BOARD_NAME_REQUIRED" xml:space="preserve">
+    <value>Task board name is required.</value>
+  </data>
+  <data name="ERR_PROJECT_TASK_BOARD_NAME_TOO_LONG" xml:space="preserve">
+    <value>Task board name is too long. Maximum length is 255 characters.</value>
+  </data>
+  <data name="ERR_PROJECT_TASK_BOARD_DATA_INVALID" xml:space="preserve">
+    <value>Task board data is invalid. Please check the JSON format.</value>
+  </data>
+  <data name="ERR_PROJECT_CONSTRUCTION_PROGRESS_NOT_FOUND" xml:space="preserve">
+    <value>Project construction progress not found.</value>
+  </data>
+  <data name="ERR_PROJECT_CODE_DUPLICATE" xml:space="preserve">
+    <value>Failed to generate unique project code. A duplicate project code was detected. Please try again.</value>
+  </data>
+  <data name="ERR_HANDOVER_FORM_NOT_FOUND" xml:space="preserve">
+    <value>Handover form not found.</value>
+  </data>
+  <data name="ERR_HANDOVER_FORM_ALREADY_EXISTS" xml:space="preserve">
+    <value>A handover form already exists for this project.</value>
+  </data>
+  <data name="ERR_WARRANTY_FORM_NOT_FOUND" xml:space="preserve">
+    <value>Warranty form not found.</value>
+  </data>
+  <data name="ERR_WARRANTY_FORM_ALREADY_EXISTS" xml:space="preserve">
+    <value>A warranty form already exists for this project.</value>
+  </data>
+  <data name="ERR_SITE_UPDATE_FORM_NOT_FOUND" xml:space="preserve">
+    <value>Site update form not found.</value>
+  </data>
+  <data name="ERR_DEFECT_CHECKLIST_FORM_ALREADY_EXISTS" xml:space="preserve">
+    <value>A defect checklist form already exists for this project.</value>
+  </data>
+  <data name="ERR_DEFECT_CHECKLIST_FORM_NOT_FOUND" xml:space="preserve">
+    <value>Defect checklist form not found.</value>
+  </data>
+  <data name="ERR_TENANT_EXISTS" xml:space="preserve">
+    <value>Tenant is ady registered.</value>
+  </data>
+  <data name="ERR_REGISTRATION_IN_PROGRESS" xml:space="preserve">
+    <value>Registration in progress.</value>
+  </data>
+  <data name="ERR_PERSONAL_TASK_NOT_FOUND" xml:space="preserve">
+    <value>The specified personal task could not be found.</value>
+  </data>
+  <data name="ERR_PERSONAL_NOTE_NOT_FOUND" xml:space="preserve">
+    <value>The specified personal note could not be found.</value>
+  </data>
+  <data name="ERR_NOTIFICATION_NOT_FOUND" xml:space="preserve">
+    <value>The specified notification could not be found.</value>
+  </data>
+  <data name="ACCESS_DENIED" xml:space="preserve">
+    <value>Access denied. You do not have permission to access this resource.</value>
+  </data>
+  <data name="AUTHORIZATION_REQUIRED" xml:space="preserve">
+    <value>Authorization required. Please log in to continue.</value>
+  </data>
+  <data name="ERR_FORBIDDEN" xml:space="preserve">
+    <value>Forbidden. You are not allowed to perform this action.</value>
+  </data>
+  <data name="AUTHORIZATION_REQUIRED_BAN" xml:space="preserve">
+    <value>Your account has been banned. Please contact support for assistance.</value>
+  </data>
+  <data name="AUTHORIZATION_REQUIRED_NEW_DEVICE_LOGIN_DETECTED" xml:space="preserve">
+    <value>New device login detected. Please verify your identity to continue.</value>
+  </data>
+  <data name="ERR_ACCOUNT_DELETED" xml:space="preserve">
+    <value>This account has been deleted and is no longer accessible.</value>
+  </data>
+  <data name="ERR_ACCOUNT_LOCKED" xml:space="preserve">
+    <value>Your account has been locked due to multiple failed login attempts. Please try again later or contact support.</value>
+  </data>
+  <data name="ERR_ACCOUNT_NOT_ACTIVE" xml:space="preserve">
+    <value>Your account is not active. Please contact the administrator for assistance.</value>
+  </data>
+  <data name="ERR_ACCOUNT_PASSWORD_INCORRECT" xml:space="preserve">
+    <value>Incorrect password. Please try again.</value>
+  </data>
+  <data name="ERR_ACCOUNT_SAME_EMAIL_EXISTS" xml:space="preserve">
+    <value>An account with this email address already exists.</value>
+  </data>
+  <data name="ERR_AD_OAUTH_FAILED" xml:space="preserve">
+    <value>Azure AD authentication failed. Please try again.</value>
+  </data>
+  <data name="ERR_AD_OAUTH_INTEGRATION_ERROR" xml:space="preserve">
+    <value>Azure AD integration error. Please contact support.</value>
+  </data>
+  <data name="ERR_AD_OAUTH_INVALID_TOKEN" xml:space="preserve">
+    <value>Invalid Azure AD token. Please log in again.</value>
+  </data>
+  <data name="ERR_AD_OAUTH_TIMEOUT" xml:space="preserve">
+    <value>Azure AD authentication timeout. Please try again.</value>
+  </data>
+  <data name="ERR_APPLE_INFO_REQ" xml:space="preserve">
+    <value>Apple account information is required.</value>
+  </data>
+  <data name="ERR_APPLE_OAUTH_EMPTY_RESPONSE" xml:space="preserve">
+    <value>No response received from Apple. Please try again.</value>
+  </data>
+  <data name="ERR_APPLE_OAUTH_EMPTY_TOKEN_ID" xml:space="preserve">
+    <value>Apple token ID is missing. Please try again.</value>
+  </data>
+  <data name="ERR_APPLE_OAUTH_FAILED" xml:space="preserve">
+    <value>Sign in with Apple failed. Please try again.</value>
+  </data>
+  <data name="ERR_APPLE_OAUTH_INTEGRATION_ERROR" xml:space="preserve">
+    <value>Apple integration error. Please contact support.</value>
+  </data>
+  <data name="ERR_APPLE_OAUTH_TIMEOUT" xml:space="preserve">
+    <value>Apple authentication timeout. Please try again.</value>
+  </data>
+  <data name="ERR_APPLE_OAUTH_USER_ID_NOT_MATCH" xml:space="preserve">
+    <value>Apple user ID does not match. Please verify your Apple account.</value>
+  </data>
+  <data name="ERR_APPLE_OPTIONS_REQ" xml:space="preserve">
+    <value>Apple authentication options are required.</value>
+  </data>
+  <data name="ERR_EMAIL_INVALID_FORMAT" xml:space="preserve">
+    <value>Invalid email format. Please enter a valid email address.</value>
+  </data>
+  <data name="ERR_EMAIL_NOT_REGISTERED" xml:space="preserve">
+    <value>This email is not registered. Please sign up first.</value>
+  </data>
+  <data name="ERR_EMAIL_MAXLENGTH" xml:space="preserve">
+    <value>Email exceeds maximum length.</value>
+  </data>
+  <data name="ERR_EMAIL_EMPTY" xml:space="preserve">
+    <value>Email cannot be empty.</value>
+  </data>
+  <data name="ERR_FB_OAUTH_EMPTY_RESPONSE" xml:space="preserve">
+    <value>No response received from Facebook. Please try again.</value>
+  </data>
+  <data name="ERR_FB_OAUTH_FAILED" xml:space="preserve">
+    <value>Facebook login failed. Please try again.</value>
+  </data>
+  <data name="ERR_FB_OAUTH_INTEGRATION_ERROR" xml:space="preserve">
+    <value>Facebook integration error. Please contact support.</value>
+  </data>
+  <data name="ERR_FB_OAUTH_TIMEOUT" xml:space="preserve">
+    <value>Facebook authentication timeout. Please try again.</value>
+  </data>
+  <data name="ERR_FULLNAME_MAXLENGTH" xml:space="preserve">
+    <value>Full name exceeds maximum length.</value>
+  </data>
+  <data name="ERR_FULLNAME_REQ" xml:space="preserve">
+    <value>Full name is required.</value>
+  </data>
+  <data name="ERR_GOOGLE_OAUTH_AUTHENTICATION_FAILED" xml:space="preserve">
+    <value>Google authentication failed. Please try again.</value>
+  </data>
+  <data name="ERR_GOOGLE_OAUTH_TOKEN_EXPIRY" xml:space="preserve">
+    <value>Google token has expired. Please log in again.</value>
+  </data>
+  <data name="ERR_GOOGLE_OAUTH_TOKEN_INVALID" xml:space="preserve">
+    <value>Invalid Google token. Please log in again.</value>
+  </data>
+  <data name="ERR_ID_REQ" xml:space="preserve">
+    <value>ID is required.</value>
+  </data>
+  <data name="ERR_IDENTITYNO_INVALID" xml:space="preserve">
+    <value>Invalid identity number format.</value>
+  </data>
+  <data name="ERR_IDENTITYNO_MAXLENGTH" xml:space="preserve">
+    <value>Identity number exceeds maximum length.</value>
+  </data>
+  <data name="ERR_IDENTITYNO_REQ" xml:space="preserve">
+    <value>Identity number is required.</value>
+  </data>
+  <data name="ERR_INVALID_FIELD" xml:space="preserve">
+    <value>Invalid field value provided.</value>
+  </data>
+  <data name="ERR_INVALID_ORDER_BY_FIELD" xml:space="preserve">
+    <value>Invalid order by field. Please use a valid field name.</value>
+  </data>
+  <data name="ERR_OAUTH_INVALID_PROVIDER" xml:space="preserve">
+    <value>Invalid OAuth provider. Please select a valid login method.</value>
+  </data>
+  <data name="ERR_OAUTH_MISSING_EMAIL_APPLE" xml:space="preserve">
+    <value>Email not provided by Apple. Please allow email sharing to continue.</value>
+  </data>
+  <data name="ERR_OAUTH_MISSING_EMAIL_FACEBOOK" xml:space="preserve">
+    <value>Email not provided by Facebook. Please allow email permission to continue.</value>
+  </data>
+  <data name="ERR_OAUTH_MISSING_EMAIL_TWITTER" xml:space="preserve">
+    <value>Email not provided by Twitter. Please allow email permission to continue.</value>
+  </data>
+  <data name="ERR_OAUTH_TOKEN_REQ" xml:space="preserve">
+    <value>OAuth token is required.</value>
+  </data>
+  <data name="ERR_PASSWORD_LOW_STRENGTH" xml:space="preserve">
+    <value>Password strength is too low. Please use a stronger password with a mix of letters, numbers, and symbols.</value>
+  </data>
+  <data name="ERR_PASSWORD_RESET_FAIL" xml:space="preserve">
+    <value>Password reset failed. Please try again or contact support.</value>
+  </data>
+  <data name="ERR_COUNTRY_CODE_NOT_SUPPORTED" xml:space="preserve">
+    <value>Country code is not supported.</value>
+  </data>
+  <data name="ERR_PHONENUMBER_INVALID" xml:space="preserve">
+    <value>Invalid phone number format.</value>
+  </data>
+  <data name="ERR_PHONENUMBER_EXIST" xml:space="preserve">
+    <value>This phone number is already registered.</value>
+  </data>
+  <data name="ERR_PHONENUMBER_MAXLENGTH" xml:space="preserve">
+    <value>Phone number exceeds maximum length.</value>
+  </data>
+  <data name="ERR_PHONENUMBER_REQ" xml:space="preserve">
+    <value>Phone number is required.</value>
+  </data>
+  <data name="ERR_REQUEST_INCOMPLETE" xml:space="preserve">
+    <value>Request is incomplete. Please provide all required information.</value>
+  </data>
+  <data name="ERR_REQUEST_RECENTLY" xml:space="preserve">
+    <value>A similar request was made recently. Please wait before trying again.</value>
+  </data>
+  <data name="ERR_RESET_PASSWORD_INVALID_STATUS" xml:space="preserve">
+    <value>Invalid reset password request status.</value>
+  </data>
+  <data name="ERR_SEND_EMAIL_FAILED" xml:space="preserve">
+    <value>Failed to send email. Please try again or contact support.</value>
+  </data>
+  <data name="ERR_TWITTER_OAUTH_EMPTY_RESPONSE" xml:space="preserve">
+    <value>No response received from Twitter. Please try again.</value>
+  </data>
+  <data name="ERR_TWITTER_OAUTH_FAILED" xml:space="preserve">
+    <value>Twitter login failed. Please try again.</value>
+  </data>
+  <data name="ERR_TWITTER_OAUTH_INTEGRATION_ERROR" xml:space="preserve">
+    <value>Twitter integration error. Please contact support.</value>
+  </data>
+  <data name="ERR_TWITTER_OAUTH_TIMEOUT" xml:space="preserve">
+    <value>Twitter authentication timeout. Please try again.</value>
+  </data>
+  <data name="ERR_TWITTER_OAUTH_TOKEN_EXPIRY" xml:space="preserve">
+    <value>Twitter token has expired. Please log in again.</value>
+  </data>
+  <data name="ERR_TWITTER_OAUTH_TOKEN_SECRET_REQ" xml:space="preserve">
+    <value>Twitter token secret is required.</value>
+  </data>
+  <data name="ERR_USER_ALREADY_COMPLETE_EMAIL_VERIFY" xml:space="preserve">
+    <value>Email has already been verified.</value>
+  </data>
+  <data name="ERR_USER_UPDATE_INFO_REQ" xml:space="preserve">
+    <value>User update information is required.</value>
+  </data>
+  <data name="ERR_USERNAME_INVALID_FORMAT" xml:space="preserve">
+    <value>Invalid username format. Please use only letters, numbers, and underscores.</value>
+  </data>
+  <data name="ERR_USERNAME_MAXLENGTH" xml:space="preserve">
+    <value>Username exceeds maximum length.</value>
+  </data>
+  <data name="ERR_USERNAME_REQ" xml:space="preserve">
+    <value>Username is required.</value>
+  </data>
+  <data name="ERR_VERIFY_EMAIL_FAILED" xml:space="preserve">
+    <value>Email verification failed. Please try again.</value>
+  </data>
+  <data name="ERR_VERIFY_EMAIL_INVALID_STATUS" xml:space="preserve">
+    <value>Invalid email verification status.</value>
+  </data>
+  <data name="ERR_VERIFY_EMAIL_TOKEN_REQ" xml:space="preserve">
+    <value>Email verification token is required.</value>
+  </data>
+  <data name="ERR_INVALID_COUNTRY" xml:space="preserve">
+    <value>Invalid country selected.</value>
+  </data>
+  <data name="ERR_COUNTRYCODE_REQ" xml:space="preserve">
+    <value>Country code is required.</value>
+  </data>
+  <data name="ERR_INVALID_COUNTRYCODE" xml:space="preserve">
+    <value>Invalid country code.</value>
+  </data>
+  <data name="ERR_USERNAME_ALREADY_EXIST" xml:space="preserve">
+    <value>This username is already taken. Please choose another one.</value>
+  </data>
+  <data name="ERR_COMPANY_REGISTRATION_NUM_REQ" xml:space="preserve">
+    <value>Company registration number is required.</value>
+  </data>
+  <data name="ERR_COMPANY_REGISTRATION_NUM_EXISTS" xml:space="preserve">
+    <value>This company registration number already exists.</value>
+  </data>
+  <data name="ERR_REPORT_NOT_FOUND" xml:space="preserve">
+    <value>Report not found.</value>
+  </data>
+  <data name="ERR_REPORT_ALREADY_SUBMITTED" xml:space="preserve">
+    <value>Report has already been submitted.</value>
+  </data>
+  <data name="ERR_REPORT_INCOMPLETE" xml:space="preserve">
+    <value>Report is incomplete. Please fill in all required sections.</value>
+  </data>
+  <data name="ERR_REPORT_LIST_NOT_FOUND" xml:space="preserve">
+    <value>No reports found.</value>
+  </data>
+  <data name="ERR_REPORT_FILE_NOT_FOUND" xml:space="preserve">
+    <value>Report file not found.</value>
+  </data>
+  <data name="ERR_REPORT_FILE_LIST_NOT_FOUND" xml:space="preserve">
+    <value>No report files found.</value>
+  </data>
+  <data name="ERR_REPORT_COMMENTS_NOT_FOUND" xml:space="preserve">
+    <value>Report comments not found.</value>
+  </data>
+  <data name="ERR_REPORT_CREATION_FAILED" xml:space="preserve">
+    <value>Failed to create report. Please try again.</value>
+  </data>
+  <data name="ERR_PACKAGE_NOT_FOUND" xml:space="preserve">
+    <value>Package not found.</value>
+  </data>
+  <data name="ERR_PACKAGE_LIST_NOT_FOUND" xml:space="preserve">
+    <value>No packages found.</value>
+  </data>
+  <data name="ERR_ADD_ON_NOT_FOUND" xml:space="preserve">
+    <value>Add-on not found.</value>
+  </data>
+  <data name="ERR_LINK_USER_TO_PRODUCT" xml:space="preserve">
+    <value>Failed to link user to product. Please try again.</value>
+  </data>
+  <data name="ERR_USER_PACKAGE_NOT_FOUND" xml:space="preserve">
+    <value>User package not found.</value>
+  </data>
+  <data name="ERR_USER_ADD_ON_NOT_FOUND" xml:space="preserve">
+    <value>User add-on not found.</value>
+  </data>
+  <data name="ERR_ZERO_CREDIT_REMAINING" xml:space="preserve">
+    <value>No credits remaining. Please purchase more credits to continue.</value>
+  </data>
+  <data name="ERR_ADD_ON_ZERO_QUANTITY_REMAINING" xml:space="preserve">
+    <value>Add-on quantity has been exhausted. Please purchase more.</value>
+  </data>
+  <data name="ERR_GOVERNANCE_AND_PEOPLE_NOT_FOUND" xml:space="preserve">
+    <value>Governance and people information not found.</value>
+  </data>
+  <data name="ERR_GOVERNANCE_AWARD_NOT_FOUND" xml:space="preserve">
+    <value>Governance award information not found.</value>
+  </data>
+  <data name="ERR_APPLICATION_COMPANY_NOT_FOUND" xml:space="preserve">
+    <value>Application company information not found.</value>
+  </data>
+  <data name="ERR_FINANCIAL_DATA_NOT_FOUND" xml:space="preserve">
+    <value>Financial data not found.</value>
+  </data>
+  <data name="ERR_COST_DATA_NOT_FOUND" xml:space="preserve">
+    <value>Cost data not found.</value>
+  </data>
+  <data name="ERR_OLD_REPORT_FILE_NOT_FOUND" xml:space="preserve">
+    <value>Previous report file not found.</value>
+  </data>
+  <data name="ERR_COMPANY_OVERVIEW_NOT_FOUND" xml:space="preserve">
+    <value>Company overview information not found.</value>
+  </data>
+  <data name="ERR_COMPANY_KEY_INFO_NOT_FOUND" xml:space="preserve">
+    <value>Company key information not found.</value>
+  </data>
+  <data name="ERR_INTELECTUAL_PROPERTY_NOT_FOUND" xml:space="preserve">
+    <value>Intellectual property information not found.</value>
+  </data>
+  <data name="ERR_INVALID_CURRENCY_ID" xml:space="preserve">
+    <value>Invalid currency ID.</value>
+  </data>
+  <data name="ERR_CODE_ALREADY_EXIST" xml:space="preserve">
+    <value>This code already exists. Please use a different code.</value>
+  </data>
+  <data name="ERR_DISCOUNT_NOT_FOUND" xml:space="preserve">
+    <value>Discount not found.</value>
+  </data>
+  <data name="ERR_INVALID_DISCOUNT_ID" xml:space="preserve">
+    <value>Invalid discount ID.</value>
+  </data>
+  <data name="ERR_INVALID_DISCOUNT_CODE" xml:space="preserve">
+    <value>Invalid discount code. Please check and try again.</value>
+  </data>
+  <data name="ERR_FAILED_APPLY_DISCOUNT" xml:space="preserve">
+    <value>Failed to apply discount. Please try again.</value>
+  </data>
+  <data name="ERR_PAYMENT_NOT_FOUND" xml:space="preserve">
+    <value>Payment record not found.</value>
+  </data>
+  <data name="ERR_PAYMENT_PRODUCT_NOT_FOUND" xml:space="preserve">
+    <value>Payment product not found.</value>
+  </data>
+  <data name="ERR_BANK_INFO_LIST_NOT_FOUND" xml:space="preserve">
+    <value>Bank information list not found.</value>
+  </data>
+  <data name="ERR_ALREADY_SUBSCRIBED_PACKAGE" xml:space="preserve">
+    <value>You have already subscribed to this package.</value>
+  </data>
+  <data name="ERR_INCOMPLETE_COMPANY_DETAILS" xml:space="preserve">
+    <value>Company details are incomplete. Please complete all required fields.</value>
+  </data>
+  <data name="ERR_INCOMPLETE_FINANCIAL_DATA" xml:space="preserve">
+    <value>Financial data is incomplete. Please complete all required fields.</value>
+  </data>
+  <data name="ERR_INCOMPLETE_COMPANY_OVERVIEW" xml:space="preserve">
+    <value>Company overview is incomplete. Please complete all required fields.</value>
+  </data>
+  <data name="ERR_INCOMPLETE_GOVERNANCE_PEOPLE" xml:space="preserve">
+    <value>Governance and people information is incomplete. Please complete all required fields.</value>
+  </data>
+  <data name="ERR_INCOMPLETE_KEY_INFORMATION" xml:space="preserve">
+    <value>Key information is incomplete. Please complete all required fields.</value>
+  </data>
+  <data name="ERR_INCOMPLETE_INTELLECTUAL_PROPERTY" xml:space="preserve">
+    <value>Intellectual property information is incomplete. Please complete all required fields.</value>
+  </data>
+  <data name="ERR_INCOMPLETE_FINANCIAL_DATA_HISTORICAL" xml:space="preserve">
+    <value>Historical financial data is incomplete. Please complete all required fields.</value>
+  </data>
+  <data name="ERR_INCOMPLETE_AUDITED_FINANCIAL_DATA_FILE" xml:space="preserve">
+    <value>Audited financial data file is missing. Please upload the required file.</value>
+  </data>
+  <data name="ERR_INCOMPLETE_FINANCIAL_DATA_PROJECTION" xml:space="preserve">
+    <value>Financial data projection is incomplete. Please complete all required fields.</value>
+  </data>
+  <data name="ERR_INCOMPLETE_GROWTH_RATE_PROJECTION" xml:space="preserve">
+    <value>Growth rate projection is incomplete. Please complete all required fields.</value>
+  </data>
+  <data name="ERR_INCOMPLETE_MARKET_APPROACH" xml:space="preserve">
+    <value>Market approach information is incomplete. Please complete all required fields.</value>
+  </data>
+  <data name="ERR_NUMBER_OF_REPORTS_CANNOT_BE_ZERO" xml:space="preserve">
+    <value>Number of reports cannot be zero.</value>
+  </data>
+  <data name="ERR_DOCUMENT_NOT_APPROVED" xml:space="preserve">
+    <value>Document has not been approved yet.</value>
+  </data>
+  <data name="ERR_UPLOAD_FILE_FAILED" xml:space="preserve">
+    <value>File upload failed. Please try again.</value>
+  </data>
+  <data name="ERR_FILE_NOT_FOUND" xml:space="preserve">
+    <value>File not found.</value>
+  </data>
+  <data name="ERR_DISCOUNT_NOT_APPLICABLE" xml:space="preserve">
+    <value>Discount code is not applicable for this purchase.</value>
+  </data>
+  <data name="ERR_NO_PURCHASE_PRODUCT_FOUND" xml:space="preserve">
+    <value>No purchase products found.</value>
+  </data>
+  <data name="ERR_MULTIPLE_FINANCIAL_DATA_TYPE" xml:space="preserve">
+    <value>Multiple financial data types are not allowed. Please select only one type.</value>
+  </data>
+  <data name="ERR_PACKAGE_PAYMENT_PENDING" xml:space="preserve">
+    <value>Package payment is still pending. Please complete the payment to continue.</value>
+  </data>
+  <data name="ERR_INCOMPLETE_COMMENTS" xml:space="preserve">
+    <value>Comments section is incomplete. Please provide the required comments.</value>
+  </data>
+  <data name="ERR_INCOMPLETE_COMPETITOR" xml:space="preserve">
+    <value>Competitor information is incomplete. Please complete all required fields.</value>
+  </data>
+  <data name="ERR_INVALID_END_DATE" xml:space="preserve">
+    <value>Invalid end date. Please select a valid date.</value>
+  </data>
+  <data name="ERR_INVALID_QUANTITY" xml:space="preserve">
+    <value>Invalid quantity. Please enter a valid number.</value>
+  </data>
+  <data name="ERR_PRODUCT_PRICE_NOT_FOUND" xml:space="preserve">
+    <value>Product price not found.</value>
+  </data>
+  <data name="ERR_ACTION_NOT_PERMITTED" xml:space="preserve">
+    <value>You are not permitted to perform this action.</value>
+  </data>
+  <data name="ERR_DEDUCT_CREDIT_FAILED" xml:space="preserve">
+    <value>Failed to deduct credits. Please try again or contact support.</value>
+  </data>
+  <data name="ERR_FINANCIAL_DATA_ZERO" xml:space="preserve">
+    <value>Financial data cannot be zero. Please enter valid values.</value>
+  </data>
+  <data name="ERR_INVALID_USER_ID_CHARACTERS" xml:space="preserve">
+    <value>User ID contains invalid characters. Please use only valid characters.</value>
+  </data>
+  <data name="ERR_DUPLICATE_SUB_ITEMS" xml:space="preserve">
+    <value>Duplicate sub-items found. Please remove duplicates.</value>
+  </data>
+  <data name="ERR_INVALID_FINANCIAL_MONTH" xml:space="preserve">
+    <value>Invalid financial month. Please select a valid month.</value>
+  </data>
+  <data name="ERR_MISSING_TENANT_ID" xml:space="preserve">
+    <value>Tenant ID is missing. Please provide a valid tenant ID.</value>
+  </data>
+  <data name="ERR_VENDOR_SUPPLIER_ID_REQ" xml:space="preserve">
+    <value>Vendor/Supplier ID is required.</value>
+  </data>
+  <data name="ERR_CATALOGUE_NOT_FOUND" xml:space="preserve">
+    <value>Catalogue not found.</value>
+  </data>
+  <data name="ERR_CATALOGUE_NAME_REQ" xml:space="preserve">
+    <value>Catalogue name is required.</value>
+  </data>
+  <data name="ERR_CATALOGUE_NAME_MAXLENGTH" xml:space="preserve">
+    <value>Catalogue name exceeds maximum length.</value>
+  </data>
+  <data name="ERR_CATALOGUE_FILE_REQ" xml:space="preserve">
+    <value>Catalogue file is required.</value>
+  </data>
+  <data name="ERR_CATALOGUE_INVALID_FILE_TYPE" xml:space="preserve">
+    <value>Invalid catalogue file type. Please upload a valid file format.</value>
+  </data>
+  <data name="ERR_CATALOGUE_FILE_TOO_LARGE" xml:space="preserve">
+    <value>Catalogue file size is too large. Please upload a smaller file.</value>
+  </data>
+  <data name="ERR_CATALOGUE_IDS_REQ" xml:space="preserve">
+    <value>Please select at least one catalogue to delete.</value>
+  </data>
+  <data name="ERR_FEEDBACK_NOT_FOUND" xml:space="preserve">
+    <value>Feedback not found.</value>
+  </data>
+  <data name="ERR_FEEDBACK_COMMENT_REQ" xml:space="preserve">
+    <value>Feedback comment is required.</value>
+  </data>
+  <data name="ERR_FEEDBACK_COMMENT_MAXLENGTH" xml:space="preserve">
+    <value>Feedback comment exceeds maximum length.</value>
+  </data>
+  <data name="ERR_UNAUTHORIZED_ACTION" xml:space="preserve">
+    <value>Unauthorized action. You do not have permission to perform this action.</value>
+  </data>
+  <data name="ERR_LEAD_ACTIVITY_NOT_FOUND" xml:space="preserve">
+    <value>Lead activity not found.</value>
+  </data>
+  <data name="ERR_FOLDER_NOT_FOUND" xml:space="preserve">
+    <value>Folder not found.</value>
+  </data>
+  <data name="ERR_FOLDER_NAME_REQUIRED" xml:space="preserve">
+    <value>Folder name is required.</value>
+  </data>
+  <data name="ERR_FOLDER_NAME_INVALID" xml:space="preserve">
+    <value>Folder name contains invalid characters.</value>
+  </data>
+  <data name="ERR_FOLDER_NAME_TOO_LONG" xml:space="preserve">
+    <value>Folder name exceeds maximum length.</value>
+  </data>
+  <data name="ERR_FOLDER_MAX_DEPTH_EXCEEDED" xml:space="preserve">
+    <value>Maximum folder depth exceeded.</value>
+  </data>
+  <data name="ERR_FOLDER_CIRCULAR_REFERENCE" xml:space="preserve">
+    <value>Cannot move folder: circular reference detected.</value>
+  </data>
+  <data name="ERR_FOLDER_NOT_EMPTY" xml:space="preserve">
+    <value>This folder contains files or subfolders. Please tick the checkbox to permanently delete all contents, or uncheck it to move contents to the parent folder.</value>
+  </data>
+  <data name="ERR_FOLDER_PARENT_NOT_FOUND" xml:space="preserve">
+    <value>Parent folder not found.</value>
+  </data>
+  <data name="ERR_FOLDER_ALREADY_EXISTS" xml:space="preserve">
+    <value>A folder with this name already exists at this location.</value>
+  </data>
+  <data name="ERR_FOLDER_UNAUTHORIZED" xml:space="preserve">
+    <value>You do not have permission to access this folder.</value>
+  </data>
+  <data name="ERR_FOLDER_MOVE_TO_SELF" xml:space="preserve">
+    <value>Cannot move folder into itself.</value>
+  </data>
+  <data name="ERR_FOLDER_MOVE_TO_DESCENDANT" xml:space="preserve">
+    <value>Cannot move folder into its own descendant.</value>
+  </data>
+  <data name="ERR_FOLDER_COLOR_INVALID" xml:space="preserve">
+    <value>Invalid color format. Use hex format (e.g., #FF5733).</value>
+  </data>
+  <data name="ERR_FOLDER_UPDATE_NO_CHANGES" xml:space="preserve">
+    <value>No changes detected to update.</value>
+  </data>
+  <data name="ERR_FOLDER_BULK_LIMIT_EXCEEDED" xml:space="preserve">
+    <value>Bulk operation limit exceeded.</value>
+  </data>
+  <data name="ERR_ATTACHMENT_FOLDER_NOT_FOUND" xml:space="preserve">
+    <value>Target folder not found.</value>
+  </data>
+  <data name="ERR_ATTACHMENT_FOLDER_MISMATCH" xml:space="preserve">
+    <value>Folder does not belong to the same entity as the attachment.</value>
+  </data>
+  <data name="ERR_PROJECT_NOT_FOUND" xml:space="preserve">
+    <value>The specified project could not be found.</value>
+  </data>
+  <data name="ERR_NO_PAYMENT_TERM" xml:space="preserve">
+    <value>Project does not have a payment term assigned. Please assign a payment term before generating invoices.</value>
+  </data>
+  <data name="ERR_INVOICES_ALREADY_EXIST" xml:space="preserve">
+    <value>Invoices have already been generated for this project. Please void existing invoices before regenerating.</value>
+  </data>
+  <data name="ERR_INVOICE_NOT_FOUND" xml:space="preserve">
+    <value>The specified invoice could not be found.</value>
+  </data>
+  <data name="ERR_INVOICE_ALREADY_EXISTS" xml:space="preserve">
+    <value>An active invoice already exists for this stage. Please void the existing invoice first before regenerating.</value>
+  </data>
+  <data name="ERR_NO_REMAINING_PERCENTAGE" xml:space="preserve">
+    <value>No remaining percentage to allocate. All payment stages have been fully paid.</value>
+  </data>
+  <data name="ERR_STAGE_NOT_FOUND" xml:space="preserve">
+    <value>The specified payment stage could not be found in the project's payment term.</value>
+  </data>
+  <data name="ERR_CANNOT_UPDATE_NON_DRAFT" xml:space="preserve">
+    <value>Only draft invoices can be updated. This invoice has already been issued.</value>
+  </data>
+  <data name="ERR_INVOICE_ALREADY_ISSUED" xml:space="preserve">
+    <value>This invoice has already been issued and cannot be issued again.</value>
+  </data>
+  <data name="ERR_CANNOT_VOID_PAID_INVOICE" xml:space="preserve">
+    <value>Cannot void a fully paid invoice. Please contact support if you need to adjust a paid invoice.</value>
+  </data>
+  <data name="ERR_INVOICE_HAS_PAYMENTS" xml:space="preserve">
+    <value>Cannot void an invoice that has received payments. Please delete all payments first.</value>
+  </data>
+  <data name="ERR_PROJECT_ID_REQUIRED" xml:space="preserve">
+    <value>Project ID is required to generate invoices.</value>
+  </data>
+  <data name="ERR_INVOICE_ID_REQUIRED" xml:space="preserve">
+    <value>Invoice ID is required.</value>
+  </data>
+  <data name="ERR_CANNOT_PAY_DRAFT_INVOICE" xml:space="preserve">
+    <value>Cannot record payment for a draft invoice. Please issue the invoice first.</value>
+  </data>
+  <data name="ERR_CANNOT_PAY_VOID_INVOICE" xml:space="preserve">
+    <value>Cannot record payment for a voided invoice.</value>
+  </data>
+  <data name="ERR_PAYMENT_EXCEEDS_OUTSTANDING" xml:space="preserve">
+    <value>Payment amount exceeds the outstanding balance of the invoice.</value>
+  </data>
+  <data name="ERR_PAYMENT_AMOUNT_INVALID" xml:space="preserve">
+    <value>Payment amount must be greater than zero.</value>
+  </data>
+  <data name="ERR_CLIENT_PAYMENT_NOT_FOUND" xml:space="preserve">
+    <value>Payment record not found.</value>
+  </data>
+  <data name="ERR_INVOICE_STATUS_INVALID" xml:space="preserve">
+    <value>Invalid invoice status for this operation.</value>
+  </data>
+  <data name="ERR_STAGE_HAS_OUTSTANDING_AMOUNT" xml:space="preserve">
+    <value>Cannot create invoice for this stage. Earlier payment stage has outstanding amount that must be cleared first.</value>
+  </data>
+  <data name="ERR_ALL_STAGES_PAID" xml:space="preserve">
+    <value>All payment stages are fully paid. No further invoices can be created.</value>
+  </data>
+  <data name="ERR_NO_ACTIVE_INVOICE" xml:space="preserve">
+    <value>No active invoice found for this project. Please create and issue an invoice before accepting payments.</value>
+  </data>
+  <data name="ERR_CATEGORY_NOT_BELONG_TO_VENDOR" xml:space="preserve">
+    <value>The selected category does not belong to the vendor.</value>
+  </data>
+  <data name="ERR_VENDOR_NOT_FOUND" xml:space="preserve">
+    <value>Vendor not found.</value>
+  </data>
+  <data name="ERR_PAYMENT_STAGE_NOT_REACHED" xml:space="preserve">
+    <value>Cannot create invoice for this stage. The payment stage has not been reached yet (no due date set in project timeline).</value>
+  </data>
+  <data name="ERR_PROJECT_NOT_STARTED" xml:space="preserve">
+    <value>Cannot create vendor invoice. The project has not started yet (no payment stages have been reached in timeline).</value>
+  </data>
+  <data name="ERR_ITEM_PRICE_PER_UNIT_INVALID" xml:space="preserve">
+    <value>Price per unit must be greater than or equal to 0.</value>
+  </data>
+  <data name="ERR_ITEM_RATE_CHANGEABLE_REQUIRED" xml:space="preserve">
+    <value>Rate Changeable is required and must be true or false.</value>
+  </data>
+  <data name="ERR_ITEM_TAX_INVALID" xml:space="preserve">
+    <value>Tax must be true or false if provided.</value>
+  </data>
+  <data name="ERR_ITEM_COMPLIMENTARY_GIFT_INVALID" xml:space="preserve">
+    <value>Complimentary Gift must be true or false if provided.</value>
+  </data>
+  <data name="ERR_ITEM_UNIT_NOT_FOUND" xml:space="preserve">
+    <value>Item unit not found.</value>
+  </data>
+  <data name="ERR_PAYMENT_DATE_REQUIRED" xml:space="preserve">
+    <value>Payment date is required.</value>
+  </data>
+  <data name="ERR_PAYMENT_DATE_FUTURE" xml:space="preserve">
+    <value>Payment date cannot be in the future.</value>
+  </data>
+  <data name="ERR_PAYMENT_AMOUNT_REQUIRED" xml:space="preserve">
+    <value>Payment amount must be greater than zero.</value>
+  </data>
+  <data name="ERR_PAYMENT_METHOD_REQUIRED" xml:space="preserve">
+    <value>Invalid payment method.</value>
+  </data>
+  <data name="ERR_PAYMENT_REFERENCE_TOO_LONG" xml:space="preserve">
+    <value>Reference number cannot exceed {0} characters.</value>
+  </data>
+  <data name="ERR_PAYMENT_NOTES_TOO_LONG" xml:space="preserve">
+    <value>Notes cannot exceed {0} characters.</value>
+  </data>
+  <data name="ERR_PAYMENT_PAID_THROUGH_TOO_LONG" xml:space="preserve">
+    <value>Paid through cannot exceed {0} characters.</value>
+  </data>
+  <data name="ERR_PAYMENT_ATTACHMENT_REQUIRED" xml:space="preserve">
+    <value>Payment receipt attachment is required.</value>
+  </data>
+  <data name="ERR_VENDOR_ID_REQUIRED" xml:space="preserve">
+    <value>Vendor ID is required.</value>
+  </data>
+  <data name="ERR_VENDOR_INVOICE_DATE_REQUIRED" xml:space="preserve">
+    <value>Invoice date is required.</value>
+  </data>
+  <data name="ERR_VENDOR_INVOICE_DUE_DATE_INVALID" xml:space="preserve">
+    <value>Due date must be on or after invoice date.</value>
+  </data>
+  <data name="ERR_VENDOR_INVOICE_ROWS_REQUIRED" xml:space="preserve">
+    <value>At least one invoice row is required.</value>
+  </data>
+  <data name="ERR_VENDOR_INVOICE_NOTES_TOO_LONG" xml:space="preserve">
+    <value>Notes cannot exceed {0} characters.</value>
+  </data>
+  <data name="ERR_INVOICE_AMOUNT_INVALID" xml:space="preserve">
+    <value>Invoice amount is invalid.</value>
+  </data>
+  <data name="ERR_INVOICE_AMOUNT_REQUIRED" xml:space="preserve">
+    <value>Invoice amount is required and must be greater than 0.</value>
+  </data>
+  <data name="ERR_INVOICE_DUE_DATE_REQUIRED" xml:space="preserve">
+    <value>Invoice due date is required.</value>
+  </data>
+  <data name="ERR_INVOICE_REMARKS_TOO_LONG" xml:space="preserve">
+    <value>Invoice remarks cannot exceed 2000 characters.</value>
+  </data>
+  <data name="ERR_COMPANY_BANK_DETAILS_NOT_FOUND" xml:space="preserve">
+    <value>Company bank details not found.</value>
+  </data>
+  <data name="ERR_CANNOT_DELETE_DEFAULT_BANK_DETAILS" xml:space="preserve">
+    <value>Cannot delete default bank details. Please mark another bank account as default first.</value>
+  </data>
+  <data name="ERR_PIN_LIMIT_EXCEEDED" xml:space="preserve">
+    <value>Maximum of 10 items can be pinned at a time. Please unpin an item first.</value>
+  </data>
+  <data name="ERR_VARIANCE_PROJECT_ID_REQ" xml:space="preserve">
+    <value>Project ID is required.</value>
+  </data>
+  <data name="ERR_VARIANCE_DESCRIPTION_REQ" xml:space="preserve">
+    <value>Variance description is required.</value>
+  </data>
+  <data name="ERR_VARIANCE_DESCRIPTION_MAXLENGTH" xml:space="preserve">
+    <value>Variance description cannot exceed 500 characters.</value>
+  </data>
+  <data name="ERR_VARIANCE_REMARKS_MAXLENGTH" xml:space="preserve">
+    <value>Variance remarks cannot exceed 1000 characters.</value>
+  </data>
+  <data name="ERR_VARIANCE_DISCOUNT_PERCENTAGE_INVALID" xml:space="preserve">
+    <value>Discount percentage must be between 0 and 100.</value>
+  </data>
+  <data name="ERR_VARIANCE_DISCOUNT_AMOUNT_INVALID" xml:space="preserve">
+    <value>Discount amount must be greater than or equal to 0.</value>
+  </data>
+  <data name="ERR_VARIANCE_ROWS_REQ" xml:space="preserve">
+    <value>At least one row is required for variance order.</value>
+  </data>
+  <data name="ERR_VARIANCE_NOT_FOUND" xml:space="preserve">
+    <value>Variance order not found.</value>
+  </data>
+  <data name="ERR_VARIANCE_NOT_DRAFT_OR_REJECTED" xml:space="preserve">
+    <value>Only draft or rejected variance orders can be modified.</value>
+  </data>
+  <data name="ERR_VARIANCE_NOT_SUBMITTED" xml:space="preserve">
+    <value>Variance order must be in submitted status.</value>
+  </data>
+  <data name="ERR_VARIANCE_NOT_REJECTED" xml:space="preserve">
+    <value>Only rejected variance orders can be resubmitted.</value>
+  </data>
+  <data name="ERR_PREFIX_MAXLENGTH" xml:space="preserve">
+    <value>Prefix must not exceed 10 characters.</value>
+  </data>
+  <data name="ERR_PREFIX_INVALID_FORMAT" xml:space="preserve">
+    <value>Prefix can only contain uppercase letters, numbers, and hyphens.</value>
+  </data>
+</root>

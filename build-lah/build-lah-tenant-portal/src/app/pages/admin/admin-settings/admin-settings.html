@@ -1,0 +1,155 @@
+<h1 class="page-title">Admin Settings</h1>
+<div class="flex flex-col justify-start items-stretch p-5 w-full bg-white rounded-default mb-4">
+	<form [formGroup]="projectForm" (ngSubmit)="onProjectSave()">
+		<div class="w-full mb-6">
+			<app-form-input
+				[label]="'Project Prefix'"
+				[type]="FormInputType.Text"
+				[customFormControl]="getFormControlFromFormGroup(projectForm, 'projectPrefix')"
+				[customFormControlName]="'projectPrefix'"
+				[showFormError]="showProjectFormError"
+				[withLabel]="true"
+			></app-form-input>
+		</div>
+		<div class="w-full flex flex-row justify-end items-center gap-4">
+			<app-button
+				[label]="'Save Changes'"
+				[colorScheme]="'primary'"
+				type="submit"
+				[loading]="isProjectLoading()"
+			></app-button>
+		</div>
+	</form>
+</div>
+<div class="flex flex-col justify-start items-stretch p-5 w-full bg-white rounded-default mb-4">
+	<form [formGroup]="varianceOrderForm" (ngSubmit)="onVarianceOrderSave()">
+		<div class="w-full mb-6">
+			<app-form-input
+				[label]="'Variance Order Prefix'"
+				[type]="FormInputType.Text"
+				[customFormControl]="getFormControlFromFormGroup(varianceOrderForm, 'varianceOrderPrefix')"
+				[customFormControlName]="'varianceOrderPrefix'"
+				[showFormError]="showVarianceOrderFormError"
+				[withLabel]="true"
+			></app-form-input>
+		</div>
+		<div class="w-full flex flex-row justify-end items-center gap-4">
+			<app-button
+				[label]="'Save Changes'"
+				[colorScheme]="'primary'"
+				type="submit"
+				[loading]="isVarianceOrderLoading()"
+			></app-button>
+		</div>
+	</form>
+</div>
+<div class="flex flex-col justify-start items-stretch p-5 w-full bg-white rounded-default mb-4">
+	<form [formGroup]="quotationForm" (ngSubmit)="onQuotationSave()">
+		<div class="w-full mb-6">
+			<app-form-input
+				[label]="'Quotation Prefix'"
+				[type]="FormInputType.Text"
+				[customFormControl]="getFormControlFromFormGroup(quotationForm, 'quotationPrefix')"
+				[customFormControlName]="'quotationPrefix'"
+				[showFormError]="showQuotationFormError"
+				[withLabel]="true"
+			></app-form-input>
+		</div>
+		<div class="w-full flex flex-row justify-end items-center gap-4">
+			<app-button
+				[label]="'Save Changes'"
+				[colorScheme]="'primary'"
+				type="submit"
+				[loading]="isQuotationLoading()"
+			></app-button>
+		</div>
+	</form>
+</div>
+<div class="flex flex-col justify-start items-stretch p-5 w-full bg-white rounded-default mb-4">
+	<form [formGroup]="clientInvoiceForm" (ngSubmit)="onClientInvoiceSave()">
+		<div class="w-full mb-6">
+			<app-form-input
+				[label]="'Client Invoice Prefix'"
+				[type]="FormInputType.Text"
+				[customFormControl]="getFormControlFromFormGroup(clientInvoiceForm, 'clientInvoicePrefix')"
+				[customFormControlName]="'clientInvoicePrefix'"
+				[showFormError]="showClientInvoiceFormError"
+				[withLabel]="true"
+			></app-form-input>
+		</div>
+		<div class="w-full flex flex-row justify-end items-center gap-4">
+			<app-button
+				[label]="'Save Changes'"
+				[colorScheme]="'primary'"
+				type="submit"
+				[loading]="isClientInvoiceLoading()"
+			></app-button>
+		</div>
+	</form>
+</div>
+<div class="flex flex-col justify-start items-stretch p-5 w-full bg-white rounded-default mb-4">
+	<form [formGroup]="vendorInvoiceForm" (ngSubmit)="onVendorInvoiceSave()">
+		<div class="w-full mb-6">
+			<app-form-input
+				[label]="'Vendor Invoice Prefix'"
+				[type]="FormInputType.Text"
+				[customFormControl]="getFormControlFromFormGroup(vendorInvoiceForm, 'vendorInvoicePrefix')"
+				[customFormControlName]="'vendorInvoicePrefix'"
+				[showFormError]="showVendorInvoiceFormError"
+				[withLabel]="true"
+			></app-form-input>
+		</div>
+		<div class="w-full flex flex-row justify-end items-center gap-4">
+			<app-button
+				[label]="'Save Changes'"
+				[colorScheme]="'primary'"
+				type="submit"
+				[loading]="isVendorInvoiceLoading()"
+			></app-button>
+		</div>
+	</form>
+</div>
+<div class="flex flex-col justify-start items-stretch p-5 w-full bg-white rounded-default mb-4">
+	<form [formGroup]="clientPaymentForm" (ngSubmit)="onClientPaymentSave()">
+		<div class="w-full mb-6">
+			<app-form-input
+				[label]="'Client Payment Prefix'"
+				[type]="FormInputType.Text"
+				[customFormControl]="getFormControlFromFormGroup(clientPaymentForm, 'clientPaymentPrefix')"
+				[customFormControlName]="'clientPaymentPrefix'"
+				[showFormError]="showClientPaymentFormError"
+				[withLabel]="true"
+			></app-form-input>
+		</div>
+		<div class="w-full flex flex-row justify-end items-center gap-4">
+			<app-button
+				[label]="'Save Changes'"
+				[colorScheme]="'primary'"
+				type="submit"
+				[loading]="isClientPaymentLoading()"
+			></app-button>
+		</div>
+	</form>
+</div>
+<div class="flex flex-col justify-start items-stretch p-5 w-full bg-white rounded-default mb-4">
+	<form [formGroup]="vendorPaymentForm" (ngSubmit)="onVendorPaymentSave()">
+		<div class="w-full mb-6">
+			<app-form-input
+				[label]="'Vendor Payment Prefix'"
+				[type]="FormInputType.Text"
+				[customFormControl]="getFormControlFromFormGroup(vendorPaymentForm, 'vendorPaymentPrefix')"
+				[customFormControlName]="'vendorPaymentPrefix'"
+				[showFormError]="showVendorPaymentFormError"
+				[withLabel]="true"
+			></app-form-input>
+		</div>
+		<div class="w-full flex flex-row justify-end items-center gap-4">
+			<app-button
+				[label]="'Save Changes'"
+				[colorScheme]="'primary'"
+				type="submit"
+				[loading]="isVendorPaymentLoading()"
+			></app-button>
+		</div>
+	</form>
+</div>

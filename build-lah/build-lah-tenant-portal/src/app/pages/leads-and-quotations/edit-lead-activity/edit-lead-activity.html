@@ -1,0 +1,79 @@
+<app-popup-header [title]="'Edit Lead Activity'"></app-popup-header>
+<div class="popup-content">
+	<form [formGroup]="form">
+		<div class="grid grid-cols-2 gap-5 mb-6">
+			<app-form-input
+				[label]="'Activity Date'"
+				[type]="FormInputType.Date"
+				[customFormControl]="getFormControlFromFormGroup(form, 'activityDate')"
+				[customFormControlName]="'activityDate'"
+				[showFormError]="showFormError"
+				[placeholder]="'Select Activity Date'"
+				[patchDate]="activityDatePatchData"
+			></app-form-input>
+			<app-form-input
+				[label]="'Activity Time'"
+				[type]="FormInputType.Time"
+				[customFormControl]="getFormControlFromFormGroup(form, 'activityTime')"
+				[customFormControlName]="'activityTime'"
+				[showFormError]="showFormError"
+				[placeholder]="'Select Activity Time'"
+				[patchTime]="activityTimePatchData"
+			></app-form-input>
+		</div>
+		<div class="grid grid-cols-2 gap-5 mb-6">
+			<app-form-input
+				[label]="'Activity Name'"
+				[type]="FormInputType.Text"
+				[customFormControl]="getFormControlFromFormGroup(form, 'activityName')"
+				[customFormControlName]="'activityName'"
+				[showFormError]="showFormError"
+				[placeholder]="'Enter Activity Name'"
+			></app-form-input>
+			<app-form-input
+				[label]="'Activity Status'"
+				[type]="FormInputType.Select"
+				[customFormControl]="getFormControlFromFormGroup(form, 'status')"
+				[customFormControlName]="'status'"
+				[dropdownOptions]="activityStatusDropdownOptions"
+				[showFormError]="showFormError"
+				[placeholder]="'Select Activity Status'"
+				[patchIndex]="activityStatusPatchIndex"
+			></app-form-input>
+		</div>
+		<app-form-input
+			[label]="'Attendees'"
+			[placeholder]="'Select Attendees'"
+			[type]="FormInputType.MultiSelect"
+			[customFormControl]="getFormControlFromFormGroup(form, 'attendees')"
+			[customFormControlName]="'attendees'"
+			[dropdownOptions]="userDropdownOptions"
+			[showFormError]="showFormError"
+			[patchData]="attendeesPatchData"
+		></app-form-input>
+		<div class="mb-6"></div>
+		<app-form-input
+			[label]="'Activity Location'"
+			[placeholder]="'Enter Activity Location'"
+			[type]="FormInputType.Long"
+			[customFormControl]="getFormControlFromFormGroup(form, 'activityLocation')"
+			[customFormControlName]="'activityLocation'"
+			[showFormError]="showFormError"
+		></app-form-input>
+		<div class="mb-6"></div>
+		<app-form-input
+			[label]="'Activity Summary Log'"
+			[placeholder]="'Enter Activity Summary Log'"
+			[type]="FormInputType.Long"
+			[customFormControl]="getFormControlFromFormGroup(form, 'activitySummaryLog')"
+			[customFormControlName]="'activitySummaryLog'"
+			[showFormError]="showFormError"
+		></app-form-input>
+	</form>
+</div>
+<app-popup-footer
+	[type]="'edit'"
+	[loading]="isLoading"
+	(editEmitter)="onEdit()"
+	(openDeleteEmitter)="onOpenDelete()"
+></app-popup-footer>

@@ -1,0 +1,1 @@
+ALTER TABLE `clients` ADD `heard_about_us` varchar(255);

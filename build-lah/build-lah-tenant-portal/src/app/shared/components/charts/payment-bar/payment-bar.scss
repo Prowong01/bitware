@@ -1,0 +1,43 @@
+.dark-payment-bar .bar-title {
+    color: var(--color-text-lighter);
+}
+
+.dark-payment-bar .bar-total {
+    color: white;
+}
+
+.payment-bar {
+    background-color: var(--color-liquid-glass);
+    backdrop-filter: url(#glass-distortion) blur(3px);
+    --webkit-backdrop-filter: url(#glass-distortion) blur(3px);
+    border-radius: var(--border-radius-full);
+}
+
+.payment-bar:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px; 
+    border-radius: inherit;
+    -webkit-mask: 
+      linear-gradient(#fff 0 0) content-box, 
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    z-index: 4;
+    pointer-events: none; /* Prevent mouse events on the pseudo-element */
+    background: conic-gradient(from 300deg at 50% 50%, white 0%, #fcfcfc66 25%, #ffffff 50%, #fcfcfc66 75%, white 100%);
+}
+
+::ng-deep .payment-bar .progress-bar {
+    border-radius: var(--border-radius-full);
+    transition: all 0.3s ease-in-out;
+}
+
+::ng-deep .dark-bar .progress-bar {
+    background-color: var(--color-secondary);
+}
+
+::ng-deep .light-bar .progress-bar {
+    background-color: var(--color-text-green);
+}

@@ -1,0 +1,37 @@
+<table class="w-full">
+	<tbody>
+		@for (item of data; track $index) {
+		<tr>
+			<td class="text-sm text-text-lightest w-1/3 p-2">{{ item.label }}</td>
+			@if (item.value === null || item.value === undefined || item.value === '') {
+			<td class="text-sm font-medium w-2/3 p-2">-</td>
+			} @else {
+			<td class="text-sm font-medium w-2/3 p-2">
+				@if (item.type == TableColumnType.tag) {
+				<app-tag [text]="item.value" [color]="getTagColor(item.tags, item.value)"></app-tag>
+				} @else if (item.type == TableColumnType.enumTag) {
+				<app-tag
+					[text]="item.enumDescription[item.value]"
+					[color]="getTagColor(item.tags, item.enumDescription[item.value])"
+				></app-tag>
+				} @else if (item.type == TableColumnType.multiTag) {
+				<div class="flex flex-row flex-wrap gap-2 justify-start items-center">
+					@for (tagText of item.value; track tagText) {
+					<app-tag [text]="tagText" [color]="getTagColor(item.tags, tagText)"></app-tag>
+					}
+				</div>
+				} @else if (item.type == TableColumnType.enum) { {{ item.enumDescription[item.value] }} }
+				@else if (item.type == TableColumnType.boolean) {
+				<div class="flex">
+					<div class="checkbox-container cursor-default">
+						<input type="checkbox" [checked]="item.value" disabled />
+						<span class="checkmark"></span>
+					</div>
+				</div>
+				} @else { {{ formatTableData(item.type, item.value) }} }
+			</td>
+			}
+		</tr>
+		}
+	</tbody>
+</table>

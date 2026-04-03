@@ -1,0 +1,863 @@
+<div class="q-category border-x border-border">
+	<div
+		class="q-row border-t border-border flex flex-row justify-between items-center gap-3 py-3 px-3"
+	>
+		<button
+			(click)="referenceIndexPassed.emit(referenceIndex)"
+			class="flex justify-center items-center w-6 h-6"
+		>
+			@if (isExpanded) {
+			<svg
+				width="24"
+				height="24"
+				viewBox="0 0 24 24"
+				fill="none"
+				xmlns="http://www.w3.org/2000/svg"
+			>
+				<path
+					d="M12 2.25C10.0716 2.25 8.18657 2.82183 6.58319 3.89317C4.97982 4.96451 3.73013 6.48726 2.99218 8.26884C2.25422 10.0504 2.06114 12.0108 2.43735 13.9021C2.81355 15.7934 3.74215 17.5307 5.10571 18.8943C6.46928 20.2579 8.20656 21.1865 10.0979 21.5627C11.9892 21.9389 13.9496 21.7458 15.7312 21.0078C17.5127 20.2699 19.0355 19.0202 20.1068 17.4168C21.1782 15.8134 21.75 13.9284 21.75 12C21.7473 9.41498 20.7192 6.93661 18.8913 5.10872C17.0634 3.28084 14.585 2.25273 12 2.25ZM16.2806 14.0306C16.211 14.1004 16.1283 14.1557 16.0372 14.1934C15.9462 14.2312 15.8486 14.2506 15.75 14.2506C15.6514 14.2506 15.5538 14.2312 15.4628 14.1934C15.3718 14.1557 15.289 14.1004 15.2194 14.0306L12 10.8103L8.78063 14.0306C8.71095 14.1003 8.62822 14.1556 8.53718 14.1933C8.44613 14.231 8.34855 14.2504 8.25 14.2504C8.15146 14.2504 8.05388 14.231 7.96283 14.1933C7.87179 14.1556 7.78906 14.1003 7.71938 14.0306C7.6497 13.9609 7.59442 13.8782 7.55671 13.7872C7.519 13.6961 7.49959 13.5985 7.49959 13.5C7.49959 13.4015 7.519 13.3039 7.55671 13.2128C7.59442 13.1218 7.6497 13.0391 7.71938 12.9694L11.4694 9.21937C11.539 9.14964 11.6218 9.09432 11.7128 9.05658C11.8038 9.01884 11.9014 8.99941 12 8.99941C12.0986 8.99941 12.1962 9.01884 12.2872 9.05658C12.3783 9.09432 12.461 9.14964 12.5306 9.21937L16.2806 12.9694C16.3504 13.039 16.4057 13.1217 16.4434 13.2128C16.4812 13.3038 16.5006 13.4014 16.5006 13.5C16.5006 13.5986 16.4812 13.6962 16.4434 13.7872C16.4057 13.8783 16.3504 13.961 16.2806 14.0306Z"
+					fill="#000000"
+				/>
+			</svg>
+			} @else {
+			<svg
+				width="24"
+				height="24"
+				viewBox="0 0 24 24"
+				fill="none"
+				xmlns="http://www.w3.org/2000/svg"
+			>
+				<path
+					d="M12 21.75C10.0716 21.75 8.18657 21.1782 6.58319 20.1068C4.97982 19.0355 3.73013 17.5127 2.99218 15.7312C2.25422 13.9496 2.06114 11.9892 2.43735 10.0979C2.81355 8.20655 3.74215 6.46927 5.10571 5.10571C6.46928 3.74215 8.20656 2.81355 10.0979 2.43734C11.9892 2.06114 13.9496 2.25422 15.7312 2.99218C17.5127 3.73013 19.0355 4.97981 20.1068 6.58319C21.1782 8.18657 21.75 10.0716 21.75 12C21.7473 14.585 20.7192 17.0634 18.8913 18.8913C17.0634 20.7192 14.585 21.7473 12 21.75ZM16.2806 9.96937C16.211 9.89964 16.1283 9.84432 16.0372 9.80658C15.9462 9.76884 15.8486 9.74941 15.75 9.74941C15.6514 9.74941 15.5538 9.76884 15.4628 9.80658C15.3718 9.84432 15.289 9.89964 15.2194 9.96937L12 13.1897L8.78063 9.96937C8.71095 9.89969 8.62822 9.84442 8.53718 9.80671C8.44613 9.76899 8.34855 9.74958 8.25 9.74958C8.15146 9.74958 8.05388 9.76899 7.96283 9.80671C7.87179 9.84442 7.78906 9.89969 7.71938 9.96937C7.6497 10.0391 7.59442 10.1218 7.55671 10.2128C7.519 10.3039 7.49959 10.4015 7.49959 10.5C7.49959 10.5985 7.519 10.6961 7.55671 10.7872C7.59442 10.8782 7.6497 10.9609 7.71938 11.0306L11.4694 14.7806C11.539 14.8504 11.6218 14.9057 11.7128 14.9434C11.8038 14.9812 11.9014 15.0006 12 15.0006C12.0986 15.0006 12.1962 14.9812 12.2872 14.9434C12.3783 14.9057 12.461 14.8504 12.5306 14.7806L16.2806 11.0306C16.3504 10.961 16.4057 10.8783 16.4434 10.7872C16.4812 10.6962 16.5006 10.5986 16.5006 10.5C16.5006 10.4014 16.4812 10.3038 16.4434 10.2128C16.4057 10.1217 16.3504 10.039 16.2806 9.96937Z"
+					fill="#000000"
+				/>
+			</svg>
+			}
+		</button>
+		<div class="grow">{{ label }}</div>
+		@if (!isViewOnly) {
+		<div ngbDropdown #rowDrop="ngbDropdown" class="flex justify-end" container="body">
+			<button type="button" id="rowMenu" ngbDropdownToggle class="flex justify-end items-center">
+				<svg
+					class="cursor-pointer"
+					width="20"
+					height="20"
+					viewBox="0 0 20 20"
+					fill="none"
+					xmlns="http://www.w3.org/2000/svg"
+				>
+					<path
+						d="M10 1.875C8.39303 1.875 6.82214 2.35152 5.486 3.24431C4.14985 4.1371 3.10844 5.40605 2.49348 6.8907C1.87852 8.37535 1.71762 10.009 2.03112 11.5851C2.34463 13.1612 3.11846 14.6089 4.25476 15.7452C5.39106 16.8815 6.8388 17.6554 8.4149 17.9689C9.99099 18.2824 11.6247 18.1215 13.1093 17.5065C14.594 16.8916 15.8629 15.8502 16.7557 14.514C17.6485 13.1779 18.125 11.607 18.125 10C18.1227 7.84581 17.266 5.78051 15.7427 4.25727C14.2195 2.73403 12.1542 1.87727 10 1.875ZM10 16.875C8.64026 16.875 7.31105 16.4718 6.18046 15.7164C5.04987 14.9609 4.16868 13.8872 3.64833 12.6309C3.12798 11.3747 2.99183 9.99237 3.2571 8.65875C3.52238 7.32513 4.17716 6.10013 5.13864 5.13864C6.10013 4.17716 7.32514 3.52237 8.65876 3.2571C9.99238 2.99183 11.3747 3.12798 12.631 3.64833C13.8872 4.16868 14.9609 5.04987 15.7164 6.18045C16.4718 7.31104 16.875 8.64025 16.875 10C16.8729 11.8227 16.1479 13.5702 14.8591 14.8591C13.5702 16.1479 11.8227 16.8729 10 16.875ZM13.75 10C13.75 10.1658 13.6842 10.3247 13.5669 10.4419C13.4497 10.5592 13.2908 10.625 13.125 10.625H10.625V13.125C10.625 13.2908 10.5592 13.4497 10.4419 13.5669C10.3247 13.6842 10.1658 13.75 10 13.75C9.83424 13.75 9.67527 13.6842 9.55806 13.5669C9.44085 13.4497 9.375 13.2908 9.375 13.125V10.625H6.875C6.70924 10.625 6.55027 10.5592 6.43306 10.4419C6.31585 10.3247 6.25 10.1658 6.25 10C6.25 9.83424 6.31585 9.67527 6.43306 9.55806C6.55027 9.44085 6.70924 9.375 6.875 9.375H9.375V6.875C9.375 6.70924 9.44085 6.55027 9.55806 6.43306C9.67527 6.31585 9.83424 6.25 10 6.25C10.1658 6.25 10.3247 6.31585 10.4419 6.43306C10.5592 6.55027 10.625 6.70924 10.625 6.875V9.375H13.125C13.2908 9.375 13.4497 9.44085 13.5669 9.55806C13.6842 9.67527 13.75 9.83424 13.75 10Z"
+						fill="#393939"
+					/>
+				</svg>
+			</button>
+			<div ngbDropdownMenu [attr.aria-labelledby]="'rowMenu'" class="option-dropdown">
+				<button class="text-sm text-center" ngbDropdownItem (click)="addItem()">Add Item</button>
+				<button class="text-sm text-center" ngbDropdownItem (click)="addSubHeading()">
+					Add Sub-Heading
+				</button>
+			</div>
+		</div>
+		}
+	</div>
+</div>
+@if (isExpanded) {
+<div animate.enter="expand-animation" animate.leave="collapse-animation">
+	<div
+		cdkDropList
+		#rowList="cdkDropList"
+		[cdkDropListData]="rowsFormArray.controls"
+		(cdkDropListDropped)="drop($event)"
+	>
+		@for (subItem of rowsFormArray.controls; let i = $index; track $index) {
+		<div cdkDragLockAxis="y" cdkDrag>
+			@if (getFormControlFromFormGroup(convertToFormGroup(subItem), 'isSubHeading').value == true) {
+			<div
+				class="q-row w-full border-x border-t border-border gap-3 px-3 py-3 flex flex-row justify-betweem items-center"
+			>
+				@if (!isViewOnly) {
+				<svg
+					class="cursor-pointer"
+					width="24"
+					height="24"
+					viewBox="0 0 24 24"
+					fill="none"
+					xmlns="http://www.w3.org/2000/svg"
+					cdkDragHandle
+				>
+					<path
+						d="M9.75 5.625C9.75 5.8475 9.68402 6.06501 9.5604 6.25002C9.43679 6.43502 9.26109 6.57922 9.05552 6.66437C8.84995 6.74951 8.62375 6.77179 8.40552 6.72838C8.1873 6.68498 7.98684 6.57783 7.82951 6.4205C7.67217 6.26316 7.56503 6.06271 7.52162 5.84448C7.47821 5.62625 7.50049 5.40005 7.58564 5.19448C7.67078 4.98891 7.81498 4.81321 7.99998 4.6896C8.18499 4.56598 8.4025 4.5 8.625 4.5C8.92337 4.5 9.20952 4.61853 9.4205 4.82951C9.63147 5.04048 9.75 5.32663 9.75 5.625ZM15.375 6.75C15.5975 6.75 15.815 6.68402 16 6.5604C16.185 6.43679 16.3292 6.26109 16.4144 6.05552C16.4995 5.84995 16.5218 5.62375 16.4784 5.40552C16.435 5.1873 16.3278 4.98684 16.1705 4.82951C16.0132 4.67217 15.8127 4.56503 15.5945 4.52162C15.3762 4.47821 15.15 4.50049 14.9445 4.58564C14.7389 4.67078 14.5632 4.81498 14.4396 4.99998C14.316 5.18499 14.25 5.4025 14.25 5.625C14.25 5.92337 14.3685 6.20952 14.5795 6.4205C14.7905 6.63147 15.0766 6.75 15.375 6.75ZM8.625 10.875C8.4025 10.875 8.18499 10.941 7.99998 11.0646C7.81498 11.1882 7.67078 11.3639 7.58564 11.5695C7.50049 11.775 7.47821 12.0012 7.52162 12.2195C7.56503 12.4377 7.67217 12.6382 7.82951 12.7955C7.98684 12.9528 8.1873 13.06 8.40552 13.1034C8.62375 13.1468 8.84995 13.1245 9.05552 13.0394C9.26109 12.9542 9.43679 12.81 9.5604 12.625C9.68402 12.44 9.75 12.2225 9.75 12C9.75 11.7016 9.63147 11.4155 9.4205 11.2045C9.20952 10.9935 8.92337 10.875 8.625 10.875ZM15.375 10.875C15.1525 10.875 14.935 10.941 14.75 11.0646C14.565 11.1882 14.4208 11.3639 14.3356 11.5695C14.2505 11.775 14.2282 12.0012 14.2716 12.2195C14.315 12.4377 14.4222 12.6382 14.5795 12.7955C14.7368 12.9528 14.9373 13.06 15.1555 13.1034C15.3738 13.1468 15.6 13.1245 15.8055 13.0394C16.0111 12.9542 16.1868 12.81 16.3104 12.625C16.434 12.44 16.5 12.2225 16.5 12C16.5 11.7016 16.3815 11.4155 16.1705 11.2045C15.9595 10.9935 15.6734 10.875 15.375 10.875ZM8.625 17.25C8.4025 17.25 8.18499 17.316 7.99998 17.4396C7.81498 17.5632 7.67078 17.7389 7.58564 17.9445C7.50049 18.15 7.47821 18.3762 7.52162 18.5945C7.56503 18.8127 7.67217 19.0132 7.82951 19.1705C7.98684 19.3278 8.1873 19.435 8.40552 19.4784C8.62375 19.5218 8.84995 19.4995 9.05552 19.4144C9.26109 19.3292 9.43679 19.185 9.5604 19C9.68402 18.815 9.75 18.5975 9.75 18.375C9.75 18.0766 9.63147 17.7905 9.4205 17.5795C9.20952 17.3685 8.92337 17.25 8.625 17.25ZM15.375 17.25C15.1525 17.25 14.935 17.316 14.75 17.4396C14.565 17.5632 14.4208 17.7389 14.3356 17.9445C14.2505 18.15 14.2282 18.3762 14.2716 18.5945C14.315 18.8127 14.4222 19.0132 14.5795 19.1705C14.7368 19.3278 14.9373 19.435 15.1555 19.4784C15.3738 19.5218 15.6 19.4995 15.8055 19.4144C16.0111 19.3292 16.1868 19.185 16.3104 19C16.434 18.815 16.5 18.5975 16.5 18.375C16.5 18.0766 16.3815 17.7905 16.1705 17.5795C15.9595 17.3685 15.6734 17.25 15.375 17.25Z"
+						fill="#9C9C9C"
+					/>
+				</svg>
+				}
+				<div class="grow">
+					@if (isViewOnly) {
+					<app-form-input
+						[type]="FormInputType.Display"
+						[label]="'Sub Heading'"
+						[displayValue]="getFormControlFromFormGroup(convertToFormGroup(subItem), 'description').value"
+						[placeholder]="'Add Sub Heading'"
+						[withLabel]="false"
+					></app-form-input>
+					} @else {
+					<app-form-input
+						[type]="FormInputType.Text"
+						[label]="'Sub Heading'"
+						[customFormControlName]="'description'"
+						[customFormControl]="getFormControlFromFormGroup(convertToFormGroup(subItem), 'description')"
+						[placeholder]="'Add Sub Heading'"
+						[withLabel]="false"
+						[required]="true"
+						[showFormError]="showFormError"
+					></app-form-input>
+					}
+				</div>
+				@if (!isViewOnly) {
+				<div class="button-group">
+					<div ngbDropdown #rowDrop="ngbDropdown" class="flex justify-end" container="body">
+						<button
+							type="button"
+							id="rowMenu"
+							ngbDropdownToggle
+							class="flex justify-end items-center"
+						>
+							<svg
+								class="cursor-pointer"
+								width="20"
+								height="20"
+								viewBox="0 0 20 20"
+								fill="none"
+								xmlns="http://www.w3.org/2000/svg"
+							>
+								<path
+									d="M10 1.875C8.39303 1.875 6.82214 2.35152 5.486 3.24431C4.14985 4.1371 3.10844 5.40605 2.49348 6.8907C1.87852 8.37535 1.71762 10.009 2.03112 11.5851C2.34463 13.1612 3.11846 14.6089 4.25476 15.7452C5.39106 16.8815 6.8388 17.6554 8.4149 17.9689C9.99099 18.2824 11.6247 18.1215 13.1093 17.5065C14.594 16.8916 15.8629 15.8502 16.7557 14.514C17.6485 13.1779 18.125 11.607 18.125 10C18.1227 7.84581 17.266 5.78051 15.7427 4.25727C14.2195 2.73403 12.1542 1.87727 10 1.875ZM10 16.875C8.64026 16.875 7.31105 16.4718 6.18046 15.7164C5.04987 14.9609 4.16868 13.8872 3.64833 12.6309C3.12798 11.3747 2.99183 9.99237 3.2571 8.65875C3.52238 7.32513 4.17716 6.10013 5.13864 5.13864C6.10013 4.17716 7.32514 3.52237 8.65876 3.2571C9.99238 2.99183 11.3747 3.12798 12.631 3.64833C13.8872 4.16868 14.9609 5.04987 15.7164 6.18045C16.4718 7.31104 16.875 8.64025 16.875 10C16.8729 11.8227 16.1479 13.5702 14.8591 14.8591C13.5702 16.1479 11.8227 16.8729 10 16.875ZM13.75 10C13.75 10.1658 13.6842 10.3247 13.5669 10.4419C13.4497 10.5592 13.2908 10.625 13.125 10.625H10.625V13.125C10.625 13.2908 10.5592 13.4497 10.4419 13.5669C10.3247 13.6842 10.1658 13.75 10 13.75C9.83424 13.75 9.67527 13.6842 9.55806 13.5669C9.44085 13.4497 9.375 13.2908 9.375 13.125V10.625H6.875C6.70924 10.625 6.55027 10.5592 6.43306 10.4419C6.31585 10.3247 6.25 10.1658 6.25 10C6.25 9.83424 6.31585 9.67527 6.43306 9.55806C6.55027 9.44085 6.70924 9.375 6.875 9.375H9.375V6.875C9.375 6.70924 9.44085 6.55027 9.55806 6.43306C9.67527 6.31585 9.83424 6.25 10 6.25C10.1658 6.25 10.3247 6.31585 10.4419 6.43306C10.5592 6.55027 10.625 6.70924 10.625 6.875V9.375H13.125C13.2908 9.375 13.4497 9.44085 13.5669 9.55806C13.6842 9.67527 13.75 9.83424 13.75 10Z"
+									fill="#393939"
+								/>
+							</svg>
+						</button>
+						<div ngbDropdownMenu [attr.aria-labelledby]="'rowMenu'" class="option-dropdown">
+							<button class="text-sm text-center" ngbDropdownItem (click)="addItem(i)">
+								Add Item
+							</button>
+							<button class="text-sm text-center" ngbDropdownItem (click)="addSubHeading(i)">
+								Add Sub-Heading
+							</button>
+						</div>
+					</div>
+					<svg
+						(click)="removeSubHeading(i)"
+						class="cursor-pointer"
+						width="20"
+						height="20"
+						viewBox="0 0 20 20"
+						fill="none"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<path
+							d="M16.875 3.75H13.75V3.125C13.75 2.62772 13.5525 2.15081 13.2008 1.79917C12.8492 1.44754 12.3723 1.25 11.875 1.25H8.125C7.62772 1.25 7.15081 1.44754 6.79917 1.79917C6.44754 2.15081 6.25 2.62772 6.25 3.125V3.75H3.125C2.95924 3.75 2.80027 3.81585 2.68306 3.93306C2.56585 4.05027 2.5 4.20924 2.5 4.375C2.5 4.54076 2.56585 4.69973 2.68306 4.81694C2.80027 4.93415 2.95924 5 3.125 5H3.75V16.25C3.75 16.5815 3.8817 16.8995 4.11612 17.1339C4.35054 17.3683 4.66848 17.5 5 17.5H15C15.3315 17.5 15.6495 17.3683 15.8839 17.1339C16.1183 16.8995 16.25 16.5815 16.25 16.25V5H16.875C17.0408 5 17.1997 4.93415 17.3169 4.81694C17.4342 4.69973 17.5 4.54076 17.5 4.375C17.5 4.20924 17.4342 4.05027 17.3169 3.93306C17.1997 3.81585 17.0408 3.75 16.875 3.75ZM7.5 3.125C7.5 2.95924 7.56585 2.80027 7.68306 2.68306C7.80027 2.56585 7.95924 2.5 8.125 2.5H11.875C12.0408 2.5 12.1997 2.56585 12.3169 2.68306C12.4342 2.80027 12.5 2.95924 12.5 3.125V3.75H7.5V3.125ZM15 16.25H5V5H15V16.25ZM8.75 8.125V13.125C8.75 13.2908 8.68415 13.4497 8.56694 13.5669C8.44973 13.6842 8.29076 13.75 8.125 13.75C7.95924 13.75 7.80027 13.6842 7.68306 13.5669C7.56585 13.4497 7.5 13.2908 7.5 13.125V8.125C7.5 7.95924 7.56585 7.80027 7.68306 7.68306C7.80027 7.56585 7.95924 7.5 8.125 7.5C8.29076 7.5 8.44973 7.56585 8.56694 7.68306C8.68415 7.80027 8.75 7.95924 8.75 8.125ZM12.5 8.125V13.125C12.5 13.2908 12.4342 13.4497 12.3169 13.5669C12.1997 13.6842 12.0408 13.75 11.875 13.75C11.7092 13.75 11.5503 13.6842 11.4331 13.5669C11.3158 13.4497 11.25 13.2908 11.25 13.125V8.125C11.25 7.95924 11.3158 7.80027 11.4331 7.68306C11.5503 7.56585 11.7092 7.5 11.875 7.5C12.0408 7.5 12.1997 7.56585 12.3169 7.68306C12.4342 7.80027 12.5 7.95924 12.5 8.125Z"
+							fill="#CF1322"
+						/>
+					</svg>
+				</div>
+				}
+			</div>
+			} @else {
+			<div
+				class="q-row border-x border-t border-border grid grid-rows-1 gap-3 py-3 px-3"
+				[ngClass]="{
+                                                        'grid-cols-12': showDiscount.value && showTax.value,
+                                                        'grid-cols-11': (showDiscount.value && !showTax) || (!showDiscount.value && showTax),
+                                                        'grid-cols-10': !showDiscount.value && !showTax
+                                                    }"
+			>
+				<div class="flex flex-row justify-start items-start gap-2">
+					@if (!isViewOnly) {
+					<svg
+						class="cursor-pointer"
+						width="24"
+						height="24"
+						viewBox="0 0 24 24"
+						fill="none"
+						xmlns="http://www.w3.org/2000/svg"
+						cdkDragHandle
+					>
+						<path
+							d="M9.75 5.625C9.75 5.8475 9.68402 6.06501 9.5604 6.25002C9.43679 6.43502 9.26109 6.57922 9.05552 6.66437C8.84995 6.74951 8.62375 6.77179 8.40552 6.72838C8.1873 6.68498 7.98684 6.57783 7.82951 6.4205C7.67217 6.26316 7.56503 6.06271 7.52162 5.84448C7.47821 5.62625 7.50049 5.40005 7.58564 5.19448C7.67078 4.98891 7.81498 4.81321 7.99998 4.6896C8.18499 4.56598 8.4025 4.5 8.625 4.5C8.92337 4.5 9.20952 4.61853 9.4205 4.82951C9.63147 5.04048 9.75 5.32663 9.75 5.625ZM15.375 6.75C15.5975 6.75 15.815 6.68402 16 6.5604C16.185 6.43679 16.3292 6.26109 16.4144 6.05552C16.4995 5.84995 16.5218 5.62375 16.4784 5.40552C16.435 5.1873 16.3278 4.98684 16.1705 4.82951C16.0132 4.67217 15.8127 4.56503 15.5945 4.52162C15.3762 4.47821 15.15 4.50049 14.9445 4.58564C14.7389 4.67078 14.5632 4.81498 14.4396 4.99998C14.316 5.18499 14.25 5.4025 14.25 5.625C14.25 5.92337 14.3685 6.20952 14.5795 6.4205C14.7905 6.63147 15.0766 6.75 15.375 6.75ZM8.625 10.875C8.4025 10.875 8.18499 10.941 7.99998 11.0646C7.81498 11.1882 7.67078 11.3639 7.58564 11.5695C7.50049 11.775 7.47821 12.0012 7.52162 12.2195C7.56503 12.4377 7.67217 12.6382 7.82951 12.7955C7.98684 12.9528 8.1873 13.06 8.40552 13.1034C8.62375 13.1468 8.84995 13.1245 9.05552 13.0394C9.26109 12.9542 9.43679 12.81 9.5604 12.625C9.68402 12.44 9.75 12.2225 9.75 12C9.75 11.7016 9.63147 11.4155 9.4205 11.2045C9.20952 10.9935 8.92337 10.875 8.625 10.875ZM15.375 10.875C15.1525 10.875 14.935 10.941 14.75 11.0646C14.565 11.1882 14.4208 11.3639 14.3356 11.5695C14.2505 11.775 14.2282 12.0012 14.2716 12.2195C14.315 12.4377 14.4222 12.6382 14.5795 12.7955C14.7368 12.9528 14.9373 13.06 15.1555 13.1034C15.3738 13.1468 15.6 13.1245 15.8055 13.0394C16.0111 12.9542 16.1868 12.81 16.3104 12.625C16.434 12.44 16.5 12.2225 16.5 12C16.5 11.7016 16.3815 11.4155 16.1705 11.2045C15.9595 10.9935 15.6734 10.875 15.375 10.875ZM8.625 17.25C8.4025 17.25 8.18499 17.316 7.99998 17.4396C7.81498 17.5632 7.67078 17.7389 7.58564 17.9445C7.50049 18.15 7.47821 18.3762 7.52162 18.5945C7.56503 18.8127 7.67217 19.0132 7.82951 19.1705C7.98684 19.3278 8.1873 19.435 8.40552 19.4784C8.62375 19.5218 8.84995 19.4995 9.05552 19.4144C9.26109 19.3292 9.43679 19.185 9.5604 19C9.68402 18.815 9.75 18.5975 9.75 18.375C9.75 18.0766 9.63147 17.7905 9.4205 17.5795C9.20952 17.3685 8.92337 17.25 8.625 17.25ZM15.375 17.25C15.1525 17.25 14.935 17.316 14.75 17.4396C14.565 17.5632 14.4208 17.7389 14.3356 17.9445C14.2505 18.15 14.2282 18.3762 14.2716 18.5945C14.315 18.8127 14.4222 19.0132 14.5795 19.1705C14.7368 19.3278 14.9373 19.435 15.1555 19.4784C15.3738 19.5218 15.6 19.4995 15.8055 19.4144C16.0111 19.3292 16.1868 19.185 16.3104 19C16.434 18.815 16.5 18.5975 16.5 18.375C16.5 18.0766 16.3815 17.7905 16.1705 17.5795C15.9595 17.3685 15.6734 17.25 15.375 17.25Z"
+							fill="#9C9C9C"
+						/>
+					</svg>
+					}
+					<div class="flex flex-col items-center gap-1">
+						<span class="mb-1">{{ getIndex(i) }}</span>
+						@if (!isViewOnly) {
+						<div ngbDropdown #rowDrop="ngbDropdown" class="flex justify-end" container="body">
+							<button
+								type="button"
+								id="rowMenu"
+								ngbDropdownToggle
+								class="flex justify-end items-center"
+							>
+								<svg
+									class="cursor-pointer"
+									width="16"
+									height="16"
+									viewBox="0 0 16 16"
+									fill="none"
+									xmlns="http://www.w3.org/2000/svg"
+								>
+									<path
+										d="M8 1.5C6.71442 1.5 5.45772 1.88122 4.3888 2.59545C3.31988 3.30968 2.48676 4.32484 1.99479 5.51256C1.50282 6.70028 1.37409 8.00721 1.6249 9.26809C1.8757 10.529 2.49477 11.6872 3.40381 12.5962C4.31285 13.5052 5.47104 14.1243 6.73192 14.3751C7.99279 14.6259 9.29973 14.4972 10.4874 14.0052C11.6752 13.5132 12.6903 12.6801 13.4046 11.6112C14.1188 10.5423 14.5 9.28558 14.5 8C14.4982 6.27665 13.8128 4.62441 12.5942 3.40582C11.3756 2.18722 9.72335 1.50182 8 1.5ZM8 13.5C6.91221 13.5 5.84884 13.1774 4.94437 12.5731C4.0399 11.9687 3.33495 11.1098 2.91867 10.1048C2.50238 9.09977 2.39347 7.9939 2.60568 6.927C2.8179 5.86011 3.34173 4.8801 4.11092 4.11091C4.8801 3.34172 5.86011 2.8179 6.92701 2.60568C7.9939 2.39346 9.09977 2.50238 10.1048 2.91866C11.1098 3.33494 11.9687 4.03989 12.5731 4.94436C13.1774 5.84883 13.5 6.9122 13.5 8C13.4983 9.45818 12.9184 10.8562 11.8873 11.8873C10.8562 12.9184 9.45819 13.4983 8 13.5ZM11 8C11 8.13261 10.9473 8.25979 10.8536 8.35355C10.7598 8.44732 10.6326 8.5 10.5 8.5H8.5V10.5C8.5 10.6326 8.44732 10.7598 8.35356 10.8536C8.25979 10.9473 8.13261 11 8 11C7.86739 11 7.74022 10.9473 7.64645 10.8536C7.55268 10.7598 7.5 10.6326 7.5 10.5V8.5H5.5C5.36739 8.5 5.24022 8.44732 5.14645 8.35355C5.05268 8.25979 5 8.13261 5 8C5 7.86739 5.05268 7.74021 5.14645 7.64645C5.24022 7.55268 5.36739 7.5 5.5 7.5H7.5V5.5C7.5 5.36739 7.55268 5.24021 7.64645 5.14645C7.74022 5.05268 7.86739 5 8 5C8.13261 5 8.25979 5.05268 8.35356 5.14645C8.44732 5.24021 8.5 5.36739 8.5 5.5V7.5H10.5C10.6326 7.5 10.7598 7.55268 10.8536 7.64645C10.9473 7.74021 11 7.86739 11 8Z"
+										fill="#000000"
+									/>
+								</svg>
+							</button>
+							<div ngbDropdownMenu [attr.aria-labelledby]="'rowMenu'" class="option-dropdown">
+								<button class="text-sm text-center" ngbDropdownItem (click)="addItem(i)">
+									Add Item
+								</button>
+								<button class="text-sm text-center" ngbDropdownItem (click)="addSubHeading(i)">
+									Add Sub-Heading
+								</button>
+							</div>
+						</div>
+						<svg
+							(click)="duplicateItem(i)"
+							class="cursor-pointer"
+							width="16"
+							height="16"
+							viewBox="0 0 16 16"
+							fill="none"
+							xmlns="http://www.w3.org/2000/svg"
+						>
+							<path
+								d="M13.5 2H5.5C5.36739 2 5.24021 2.05268 5.14645 2.14645C5.05268 2.24021 5 2.36739 5 2.5V5H2.5C2.36739 5 2.24021 5.05268 2.14645 5.14645C2.05268 5.24021 2 5.36739 2 5.5V13.5C2 13.6326 2.05268 13.7598 2.14645 13.8536C2.24021 13.9473 2.36739 14 2.5 14H10.5C10.6326 14 10.7598 13.9473 10.8536 13.8536C10.9473 13.7598 11 13.6326 11 13.5V11H13.5C13.6326 11 13.7598 10.9473 13.8536 10.8536C13.9473 10.7598 14 10.6326 14 10.5V2.5C14 2.36739 13.9473 2.24021 13.8536 2.14645C13.7598 2.05268 13.6326 2 13.5 2ZM10 13H3V6H10V13ZM13 10H11V5.5C11 5.36739 10.9473 5.24021 10.8536 5.14645C10.7598 5.05268 10.6326 5 10.5 5H6V3H13V10Z"
+								fill="#000000"
+							/>
+						</svg>
+						<svg
+							(click)="removeItem(i)"
+							class="cursor-pointer"
+							width="16"
+							height="16"
+							viewBox="0 0 16 16"
+							fill="none"
+							xmlns="http://www.w3.org/2000/svg"
+						>
+							<path
+								d="M13.5 3H11V2.5C11 2.10218 10.842 1.72064 10.5607 1.43934C10.2794 1.15804 9.89782 1 9.5 1H6.5C6.10218 1 5.72064 1.15804 5.43934 1.43934C5.15804 1.72064 5 2.10218 5 2.5V3H2.5C2.36739 3 2.24021 3.05268 2.14645 3.14645C2.05268 3.24021 2 3.36739 2 3.5C2 3.63261 2.05268 3.75979 2.14645 3.85355C2.24021 3.94732 2.36739 4 2.5 4H3V13C3 13.2652 3.10536 13.5196 3.29289 13.7071C3.48043 13.8946 3.73478 14 4 14H12C12.2652 14 12.5196 13.8946 12.7071 13.7071C12.8946 13.5196 13 13.2652 13 13V4H13.5C13.6326 4 13.7598 3.94732 13.8536 3.85355C13.9473 3.75979 14 3.63261 14 3.5C14 3.36739 13.9473 3.24021 13.8536 3.14645C13.7598 3.05268 13.6326 3 13.5 3ZM6 2.5C6 2.36739 6.05268 2.24021 6.14645 2.14645C6.24021 2.05268 6.36739 2 6.5 2H9.5C9.63261 2 9.75979 2.05268 9.85355 2.14645C9.94732 2.24021 10 2.36739 10 2.5V3H6V2.5ZM12 13H4V4H12V13ZM7 6.5V10.5C7 10.6326 6.94732 10.7598 6.85355 10.8536C6.75979 10.9473 6.63261 11 6.5 11C6.36739 11 6.24021 10.9473 6.14645 10.8536C6.05268 10.7598 6 10.6326 6 10.5V6.5C6 6.36739 6.05268 6.24021 6.14645 6.14645C6.24021 6.05268 6.36739 6 6.5 6C6.63261 6 6.75979 6.05268 6.85355 6.14645C6.94732 6.24021 7 6.36739 7 6.5ZM10 6.5V10.5C10 10.6326 9.94732 10.7598 9.85355 10.8536C9.75979 10.9473 9.63261 11 9.5 11C9.36739 11 9.24021 10.9473 9.14645 10.8536C9.05268 10.7598 9 10.6326 9 10.5V6.5C9 6.36739 9.05268 6.24021 9.14645 6.14645C9.24021 6.05268 9.36739 6 9.5 6C9.63261 6 9.75979 6.05268 9.85355 6.14645C9.94732 6.24021 10 6.36739 10 6.5Z"
+								fill="#CF1322"
+							/>
+						</svg>
+						<div>
+							<div ngbDropdown #itemDrop="ngbDropdown" container="body">
+								<button
+									type="button"
+									id="itemMenu"
+									ngbDropdownToggle
+									class="flex justify-end items-center"
+								>
+									<svg
+										width="16"
+										height="16"
+										viewBox="0 0 16 16"
+										fill="none"
+										xmlns="http://www.w3.org/2000/svg"
+									>
+										<path
+											d="M8 1.5C6.71442 1.5 5.45772 1.88122 4.3888 2.59545C3.31988 3.30968 2.48676 4.32484 1.99479 5.51256C1.50282 6.70028 1.37409 8.00721 1.6249 9.26809C1.8757 10.529 2.49477 11.6872 3.40381 12.5962C4.31285 13.5052 5.47104 14.1243 6.73192 14.3751C7.99279 14.6259 9.29973 14.4972 10.4874 14.0052C11.6752 13.5132 12.6903 12.6801 13.4046 11.6112C14.1188 10.5423 14.5 9.28558 14.5 8C14.4982 6.27665 13.8128 4.62441 12.5942 3.40582C11.3756 2.18722 9.72335 1.50182 8 1.5ZM8 13.5C6.91221 13.5 5.84884 13.1774 4.94437 12.5731C4.0399 11.9687 3.33495 11.1098 2.91867 10.1048C2.50238 9.09977 2.39347 7.9939 2.60568 6.927C2.8179 5.86011 3.34173 4.8801 4.11092 4.11091C4.8801 3.34172 5.86011 2.8179 6.92701 2.60568C7.9939 2.39346 9.09977 2.50238 10.1048 2.91866C11.1098 3.33494 11.9687 4.03989 12.5731 4.94436C13.1774 5.84883 13.5 6.9122 13.5 8C13.4983 9.45818 12.9184 10.8562 11.8873 11.8873C10.8562 12.9184 9.45819 13.4983 8 13.5ZM8.75 8C8.75 8.14834 8.70602 8.29334 8.6236 8.41668C8.54119 8.54001 8.42406 8.63614 8.28701 8.69291C8.14997 8.74967 7.99917 8.76453 7.85368 8.73559C7.7082 8.70665 7.57456 8.63522 7.46967 8.53033C7.36478 8.42544 7.29335 8.2918 7.26441 8.14632C7.23548 8.00083 7.25033 7.85003 7.30709 7.71299C7.36386 7.57594 7.45999 7.45881 7.58333 7.3764C7.70666 7.29399 7.85167 7.25 8 7.25C8.19892 7.25 8.38968 7.32902 8.53033 7.46967C8.67098 7.61032 8.75 7.80109 8.75 8ZM11.5 8C11.5 8.14834 11.456 8.29334 11.3736 8.41668C11.2912 8.54001 11.1741 8.63614 11.037 8.69291C10.9 8.74967 10.7492 8.76453 10.6037 8.73559C10.4582 8.70665 10.3246 8.63522 10.2197 8.53033C10.1148 8.42544 10.0434 8.2918 10.0144 8.14632C9.98547 8.00083 10.0003 7.85003 10.0571 7.71299C10.1139 7.57594 10.21 7.45881 10.3333 7.3764C10.4567 7.29399 10.6017 7.25 10.75 7.25C10.9489 7.25 11.1397 7.32902 11.2803 7.46967C11.421 7.61032 11.5 7.80109 11.5 8ZM6 8C6 8.14834 5.95602 8.29334 5.87361 8.41668C5.79119 8.54001 5.67406 8.63614 5.53702 8.69291C5.39997 8.74967 5.24917 8.76453 5.10368 8.73559C4.9582 8.70665 4.82456 8.63522 4.71967 8.53033C4.61478 8.42544 4.54335 8.2918 4.51441 8.14632C4.48547 8.00083 4.50033 7.85003 4.55709 7.71299C4.61386 7.57594 4.70999 7.45881 4.83333 7.3764C4.95666 7.29399 5.10167 7.25 5.25 7.25C5.44892 7.25 5.63968 7.32902 5.78033 7.46967C5.92099 7.61032 6 7.80109 6 8Z"
+											fill="#000000"
+										/>
+									</svg>
+								</button>
+								<div ngbDropdownMenu [attr.aria-labelledby]="'itemMenu'" class="option-dropdown">
+									<button class="text-sm text-center" ngbDropdownItem (click)="addSubItem(i)">
+										Add Sub Item
+									</button>
+									<button class="text-sm text-center" ngbDropdownItem (click)="toggleRemark(i)">
+										{{ subItem.get('isRemarkRequired').value == true ? 'Hide Remark' : 'Show Remark'
+										}}
+									</button>
+								</div>
+							</div>
+						</div>
+						}
+					</div>
+				</div>
+				<div class="flex flex-col gap-3 justify-start items-stretch col-span-5">
+					@if (isViewOnly) {
+					<app-form-input
+						[type]="FormInputType.Display"
+						[label]="'Item Name'"
+						[placeholder]="'Enter item name'"
+						[displayValue]="getFormControlFromFormGroup(convertToFormGroup(subItem), 'itemName').value"
+						[withLabel]="false"
+					></app-form-input>
+					} @else {
+					<app-form-input
+						[type]="FormInputType.InputSelect"
+						[label]="'Item Name'"
+						[placeholder]="'Enter item name'"
+						[customFormControl]="getFormControlFromFormGroup(convertToFormGroup(subItem), 'itemName')"
+						[customFormControlName]="'itemName'"
+						[showFormError]="showFormError"
+						[withLabel]="false"
+						[dropdownOptions]="itemDropdownOptions"
+						[isPassValue]="false"
+						(select)="populateRowItem($event, i)"
+					></app-form-input>
+					} @if (isViewOnly) {
+					<app-form-input
+						[type]="FormInputType.Display"
+						[label]="'Description'"
+						[placeholder]="'Enter description'"
+						[displayValue]="getFormControlFromFormGroup(convertToFormGroup(subItem), 'description').value"
+						[withLabel]="false"
+					></app-form-input>
+					} @else {
+					<app-form-input
+						[type]="FormInputType.Long"
+						[label]="'Description'"
+						[placeholder]="'Enter description'"
+						[customFormControl]="getFormControlFromFormGroup(convertToFormGroup(subItem), 'description')"
+						[customFormControlName]="'description'"
+						[showFormError]="showFormError"
+						[withLabel]="false"
+					></app-form-input>
+					} @if (subItem.get('isRemarkRequired').value == true) { @if (isViewOnly) {
+					<app-form-input
+						[type]="FormInputType.Display"
+						[label]="'Remarks (Optional)'"
+						[placeholder]="'Enter remarks'"
+						[displayValue]="getFormControlFromFormGroup(convertToFormGroup(subItem), 'remarks').value"
+						[withLabel]="true"
+					></app-form-input>
+					} @else {
+					<app-form-input
+						[type]="FormInputType.Long"
+						[label]="'Remarks (Optional)'"
+						[placeholder]="'Enter remarks'"
+						[customFormControl]="getFormControlFromFormGroup(convertToFormGroup(subItem), 'remarks')"
+						[customFormControlName]="'remarks'"
+						[showFormError]="showFormError"
+						[withLabel]="true"
+					></app-form-input>
+					} }
+					<app-form-input
+						[type]="FormInputType.Checkbox"
+						[label]="'Is Omission?'"
+						[customFormControl]="getFormControlFromFormGroup(convertToFormGroup(subItem), 'isOmission')"
+						[customFormControlName]="'isOmission'"
+						[showFormError]="showFormError"
+						[withLabel]="true"
+					></app-form-input>
+					@if (subItem.get('isComplimentaryGiftAllowed').value === true &&
+					isComplimentaryGiftAllowed) {
+					<app-form-input
+						[type]="FormInputType.Checkbox"
+						[label]="'Complimentary Gift?'"
+						[customFormControl]="getFormControlFromFormGroup(convertToFormGroup(subItem), 'isComplimentaryGift')"
+						[customFormControlName]="'isComplimentaryGift'"
+						[showFormError]="showFormError"
+						[withLabel]="true"
+					></app-form-input>
+					}
+				</div>
+				<div>
+					@if (isViewOnly) {
+					<app-form-input
+						[type]="FormInputType.Display"
+						[label]="'Quantity'"
+						[placeholder]="'0'"
+						[displayValue]="getFormControlFromFormGroup(convertToFormGroup(subItem), 'quantity').value"
+						[withLabel]="false"
+					></app-form-input>
+					} @else {
+					<app-form-input
+						[type]="FormInputType.Number"
+						[label]="'Quantity'"
+						[placeholder]="'0'"
+						[customFormControl]="getFormControlFromFormGroup(convertToFormGroup(subItem), 'quantity')"
+						[customFormControlName]="'quantity'"
+						[showFormError]="showFormError"
+						[withLabel]="false"
+					></app-form-input>
+					}
+				</div>
+				<div>
+					@if (isViewOnly) {
+					<app-form-input
+						[type]="FormInputType.Display"
+						[label]="'Unit'"
+						[placeholder]="'Select Unit'"
+						[displayValue]="getFormControlFromFormGroup(convertToFormGroup(subItem), 'unit').value"
+						[withLabel]="false"
+					></app-form-input>
+					} @else {
+					<app-form-input
+						[type]="FormInputType.InputSelect"
+						[label]="'Unit'"
+						[placeholder]="'Select Unit'"
+						[customFormControl]="getFormControlFromFormGroup(convertToFormGroup(subItem), 'unit')"
+						[customFormControlName]="'unit'"
+						[showFormError]="showFormError"
+						[withLabel]="false"
+						[dropdownOptions]="itemUnitDropdownOptions"
+						[isPassValue]="true"
+						(select)="populateRowUnit($event, i)"
+					></app-form-input>
+					}
+				</div>
+				<div>
+					@if (isViewOnly) {
+					<app-form-input
+						[type]="FormInputType.Display"
+						[label]="'Rate'"
+						[placeholder]="'0.00'"
+						[displayValue]="getFormControlFromFormGroup(convertToFormGroup(subItem), 'rate').value"
+						[withLabel]="false"
+					></app-form-input>
+					} @else {
+					<app-form-input
+						[type]="FormInputType.Number"
+						[label]="'Rate'"
+						[placeholder]="'0.00'"
+						[customFormControl]="getFormControlFromFormGroup(convertToFormGroup(subItem), 'rate')"
+						[customFormControlName]="'rate'"
+						[showFormError]="showFormError"
+						[withLabel]="false"
+					></app-form-input>
+					}
+				</div>
+				@if (showDiscount.value) {
+				<div class="flex flex-col gap-2">
+					<div>
+						@if (isViewOnly) {
+						<app-form-input
+							[type]="FormInputType.Display"
+							[displayValue]="getFormControlFromFormGroup(convertToFormGroup(subItem), 'discountUnit').value"
+							[withLabel]="false"
+							[withPlaceholder]="false"
+						></app-form-input>
+						} @else {
+						<app-form-input
+							[type]="FormInputType.Select"
+							[customFormControl]="getFormControlFromFormGroup(convertToFormGroup(subItem), 'discountUnit')"
+							[customFormControlName]="'discountUnit'"
+							[showFormError]="showFormError"
+							[withLabel]="false"
+							[dropdownOptions]="unitDropdownOptions"
+							[patchIndex]="getDiscountUnitPatchIndex(getFormControlFromFormGroup(convertToFormGroup(subItem), 'discountUnit').value)"
+							[withPlaceholder]="false"
+						></app-form-input>
+						}
+					</div>
+					<div>
+						@if (isViewOnly) {
+						<app-form-input
+							[type]="FormInputType.Display"
+							[label]="'discount'"
+							[placeholder]="'0'"
+							[displayValue]="getFormControlFromFormGroup(convertToFormGroup(subItem), 'discount').value"
+							[withLabel]="false"
+						></app-form-input>
+						} @else {
+						<app-form-input
+							[type]="FormInputType.Number"
+							[label]="'discount'"
+							[placeholder]="'0'"
+							[customFormControl]="getFormControlFromFormGroup(convertToFormGroup(subItem), 'discount')"
+							[customFormControlName]="'discount'"
+							[showFormError]="showFormError"
+							[withLabel]="false"
+						></app-form-input>
+						}
+					</div>
+				</div>
+				} @if (showTax) {
+				<div class="flex flex-col gap-2">
+					<div>
+						@if (isViewOnly) {
+						<app-form-input
+							[type]="FormInputType.Display"
+							[label]="'Tax (%)'"
+							[placeholder]="'0'"
+							[displayValue]="getFormControlFromFormGroup(convertToFormGroup(subItem), 'tax').value"
+							[withLabel]="false"
+						></app-form-input>
+						} @else {
+						<app-form-input
+							[type]="FormInputType.Number"
+							[label]="'Tax (%)'"
+							[placeholder]="'0'"
+							[customFormControl]="getFormControlFromFormGroup(convertToFormGroup(subItem), 'tax')"
+							[customFormControlName]="'tax'"
+							[showFormError]="showFormError"
+							[withLabel]="false"
+						></app-form-input>
+						}
+					</div>
+				</div>
+				} @if (convertToFormGroup(subItem).get('isOmission').value === true) {
+				<div
+					class="flex w-full justify-end text-right items-start px-3.5 py-3 text-sm font-semibold"
+				>
+					({{ getItemTotalAmount(convertToFormGroup(subItem))?.toLocaleString() }})
+				</div>
+				} @else {
+				<div class="flex w-full justify-end text-right items-start px-3.5 py-3 text-sm">
+					{{ getItemTotalAmount(convertToFormGroup(subItem))?.toLocaleString() }}
+				</div>
+				}
+			</div>
+			<div
+				cdkDropList
+				#subRowList="cdkDropList"
+				[cdkDropListData]="getSubRowsFormArray(i).controls"
+				(cdkDropListDropped)="drop($event)"
+			>
+				@for (subSubItem of getSubRowsFormArray(i).controls; let j = $index; track $index) {
+				<div cdkDragLockAxis="y" cdkDrag>
+					<div
+						class="q-subrow border-x border-t border-border grid grid-rows-1 gap-3 py-3 px-3"
+						[ngClass]="{
+                                                                    'grid-cols-12': showDiscount.value && showTax,
+                                                                    'grid-cols-11': (showDiscount.value && !showTax) || (!showDiscount.value && showTax),
+                                                                    'grid-cols-10': !showDiscount.value && !showTax
+                                                                }"
+					>
+						<div class="flex flex-row justify-between items-start gap-2">
+							<svg
+								class="cursor-pointer"
+								width="24"
+								height="24"
+								viewBox="0 0 24 24"
+								fill="none"
+								xmlns="http://www.w3.org/2000/svg"
+								cdkDragHandle
+							>
+								<path
+									d="M9.75 5.625C9.75 5.8475 9.68402 6.06501 9.5604 6.25002C9.43679 6.43502 9.26109 6.57922 9.05552 6.66437C8.84995 6.74951 8.62375 6.77179 8.40552 6.72838C8.1873 6.68498 7.98684 6.57783 7.82951 6.4205C7.67217 6.26316 7.56503 6.06271 7.52162 5.84448C7.47821 5.62625 7.50049 5.40005 7.58564 5.19448C7.67078 4.98891 7.81498 4.81321 7.99998 4.6896C8.18499 4.56598 8.4025 4.5 8.625 4.5C8.92337 4.5 9.20952 4.61853 9.4205 4.82951C9.63147 5.04048 9.75 5.32663 9.75 5.625ZM15.375 6.75C15.5975 6.75 15.815 6.68402 16 6.5604C16.185 6.43679 16.3292 6.26109 16.4144 6.05552C16.4995 5.84995 16.5218 5.62375 16.4784 5.40552C16.435 5.1873 16.3278 4.98684 16.1705 4.82951C16.0132 4.67217 15.8127 4.56503 15.5945 4.52162C15.3762 4.47821 15.15 4.50049 14.9445 4.58564C14.7389 4.67078 14.5632 4.81498 14.4396 4.99998C14.316 5.18499 14.25 5.4025 14.25 5.625C14.25 5.92337 14.3685 6.20952 14.5795 6.4205C14.7905 6.63147 15.0766 6.75 15.375 6.75ZM8.625 10.875C8.4025 10.875 8.18499 10.941 7.99998 11.0646C7.81498 11.1882 7.67078 11.3639 7.58564 11.5695C7.50049 11.775 7.47821 12.0012 7.52162 12.2195C7.56503 12.4377 7.67217 12.6382 7.82951 12.7955C7.98684 12.9528 8.1873 13.06 8.40552 13.1034C8.62375 13.1468 8.84995 13.1245 9.05552 13.0394C9.26109 12.9542 9.43679 12.81 9.5604 12.625C9.68402 12.44 9.75 12.2225 9.75 12C9.75 11.7016 9.63147 11.4155 9.4205 11.2045C9.20952 10.9935 8.92337 10.875 8.625 10.875ZM15.375 10.875C15.1525 10.875 14.935 10.941 14.75 11.0646C14.565 11.1882 14.4208 11.3639 14.3356 11.5695C14.2505 11.775 14.2282 12.0012 14.2716 12.2195C14.315 12.4377 14.4222 12.6382 14.5795 12.7955C14.7368 12.9528 14.9373 13.06 15.1555 13.1034C15.3738 13.1468 15.6 13.1245 15.8055 13.0394C16.0111 12.9542 16.1868 12.81 16.3104 12.625C16.434 12.44 16.5 12.2225 16.5 12C16.5 11.7016 16.3815 11.4155 16.1705 11.2045C15.9595 10.9935 15.6734 10.875 15.375 10.875ZM8.625 17.25C8.4025 17.25 8.18499 17.316 7.99998 17.4396C7.81498 17.5632 7.67078 17.7389 7.58564 17.9445C7.50049 18.15 7.47821 18.3762 7.52162 18.5945C7.56503 18.8127 7.67217 19.0132 7.82951 19.1705C7.98684 19.3278 8.1873 19.435 8.40552 19.4784C8.62375 19.5218 8.84995 19.4995 9.05552 19.4144C9.26109 19.3292 9.43679 19.185 9.5604 19C9.68402 18.815 9.75 18.5975 9.75 18.375C9.75 18.0766 9.63147 17.7905 9.4205 17.5795C9.20952 17.3685 8.92337 17.25 8.625 17.25ZM15.375 17.25C15.1525 17.25 14.935 17.316 14.75 17.4396C14.565 17.5632 14.4208 17.7389 14.3356 17.9445C14.2505 18.15 14.2282 18.3762 14.2716 18.5945C14.315 18.8127 14.4222 19.0132 14.5795 19.1705C14.7368 19.3278 14.9373 19.435 15.1555 19.4784C15.3738 19.5218 15.6 19.4995 15.8055 19.4144C16.0111 19.3292 16.1868 19.185 16.3104 19C16.434 18.815 16.5 18.5975 16.5 18.375C16.5 18.0766 16.3815 17.7905 16.1705 17.5795C15.9595 17.3685 15.6734 17.25 15.375 17.25Z"
+									fill="#9C9C9C"
+								/>
+							</svg>
+							<div class="flex flex-col items-center gap-1">
+								<span class="mb-1">{{ getIndex(i) + "." + getSubIndex(i, j) }}</span>
+								<svg
+									(click)="addSubItem(i, j)"
+									class="cursor-pointer"
+									width="16"
+									height="16"
+									viewBox="0 0 16 16"
+									fill="none"
+									xmlns="http://www.w3.org/2000/svg"
+								>
+									<path
+										d="M8 1.5C6.71442 1.5 5.45772 1.88122 4.3888 2.59545C3.31988 3.30968 2.48676 4.32484 1.99479 5.51256C1.50282 6.70028 1.37409 8.00721 1.6249 9.26809C1.8757 10.529 2.49477 11.6872 3.40381 12.5962C4.31285 13.5052 5.47104 14.1243 6.73192 14.3751C7.99279 14.6259 9.29973 14.4972 10.4874 14.0052C11.6752 13.5132 12.6903 12.6801 13.4046 11.6112C14.1188 10.5423 14.5 9.28558 14.5 8C14.4982 6.27665 13.8128 4.62441 12.5942 3.40582C11.3756 2.18722 9.72335 1.50182 8 1.5ZM8 13.5C6.91221 13.5 5.84884 13.1774 4.94437 12.5731C4.0399 11.9687 3.33495 11.1098 2.91867 10.1048C2.50238 9.09977 2.39347 7.9939 2.60568 6.927C2.8179 5.86011 3.34173 4.8801 4.11092 4.11091C4.8801 3.34172 5.86011 2.8179 6.92701 2.60568C7.9939 2.39346 9.09977 2.50238 10.1048 2.91866C11.1098 3.33494 11.9687 4.03989 12.5731 4.94436C13.1774 5.84883 13.5 6.9122 13.5 8C13.4983 9.45818 12.9184 10.8562 11.8873 11.8873C10.8562 12.9184 9.45819 13.4983 8 13.5ZM11 8C11 8.13261 10.9473 8.25979 10.8536 8.35355C10.7598 8.44732 10.6326 8.5 10.5 8.5H8.5V10.5C8.5 10.6326 8.44732 10.7598 8.35356 10.8536C8.25979 10.9473 8.13261 11 8 11C7.86739 11 7.74022 10.9473 7.64645 10.8536C7.55268 10.7598 7.5 10.6326 7.5 10.5V8.5H5.5C5.36739 8.5 5.24022 8.44732 5.14645 8.35355C5.05268 8.25979 5 8.13261 5 8C5 7.86739 5.05268 7.74021 5.14645 7.64645C5.24022 7.55268 5.36739 7.5 5.5 7.5H7.5V5.5C7.5 5.36739 7.55268 5.24021 7.64645 5.14645C7.74022 5.05268 7.86739 5 8 5C8.13261 5 8.25979 5.05268 8.35356 5.14645C8.44732 5.24021 8.5 5.36739 8.5 5.5V7.5H10.5C10.6326 7.5 10.7598 7.55268 10.8536 7.64645C10.9473 7.74021 11 7.86739 11 8Z"
+										fill="#000000"
+									/>
+								</svg>
+								<svg
+									(click)="duplicateSubItem(i, j)"
+									class="cursor-pointer"
+									width="16"
+									height="16"
+									viewBox="0 0 16 16"
+									fill="none"
+									xmlns="http://www.w3.org/2000/svg"
+								>
+									<path
+										d="M13.5 2H5.5C5.36739 2 5.24021 2.05268 5.14645 2.14645C5.05268 2.24021 5 2.36739 5 2.5V5H2.5C2.36739 5 2.24021 5.05268 2.14645 5.14645C2.05268 5.24021 2 5.36739 2 5.5V13.5C2 13.6326 2.05268 13.7598 2.14645 13.8536C2.24021 13.9473 2.36739 14 2.5 14H10.5C10.6326 14 10.7598 13.9473 10.8536 13.8536C10.9473 13.7598 11 13.6326 11 13.5V11H13.5C13.6326 11 13.7598 10.9473 13.8536 10.8536C13.9473 10.7598 14 10.6326 14 10.5V2.5C14 2.36739 13.9473 2.24021 13.8536 2.14645C13.7598 2.05268 13.6326 2 13.5 2ZM10 13H3V6H10V13ZM13 10H11V5.5C11 5.36739 10.9473 5.24021 10.8536 5.14645C10.7598 5.05268 10.6326 5 10.5 5H6V3H13V10Z"
+										fill="#000000"
+									/>
+								</svg>
+								<svg
+									(click)="removeSubItem(i, j)"
+									class="cursor-pointer"
+									width="16"
+									height="16"
+									viewBox="0 0 16 16"
+									fill="none"
+									xmlns="http://www.w3.org/2000/svg"
+								>
+									<path
+										d="M13.5 3H11V2.5C11 2.10218 10.842 1.72064 10.5607 1.43934C10.2794 1.15804 9.89782 1 9.5 1H6.5C6.10218 1 5.72064 1.15804 5.43934 1.43934C5.15804 1.72064 5 2.10218 5 2.5V3H2.5C2.36739 3 2.24021 3.05268 2.14645 3.14645C2.05268 3.24021 2 3.36739 2 3.5C2 3.63261 2.05268 3.75979 2.14645 3.85355C2.24021 3.94732 2.36739 4 2.5 4H3V13C3 13.2652 3.10536 13.5196 3.29289 13.7071C3.48043 13.8946 3.73478 14 4 14H12C12.2652 14 12.5196 13.8946 12.7071 13.7071C12.8946 13.5196 13 13.2652 13 13V4H13.5C13.6326 4 13.7598 3.94732 13.8536 3.85355C13.9473 3.75979 14 3.63261 14 3.5C14 3.36739 13.9473 3.24021 13.8536 3.14645C13.7598 3.05268 13.6326 3 13.5 3ZM6 2.5C6 2.36739 6.05268 2.24021 6.14645 2.14645C6.24021 2.05268 6.36739 2 6.5 2H9.5C9.63261 2 9.75979 2.05268 9.85355 2.14645C9.94732 2.24021 10 2.36739 10 2.5V3H6V2.5ZM12 13H4V4H12V13ZM7 6.5V10.5C7 10.6326 6.94732 10.7598 6.85355 10.8536C6.75979 10.9473 6.63261 11 6.5 11C6.36739 11 6.24021 10.9473 6.14645 10.8536C6.05268 10.7598 6 10.6326 6 10.5V6.5C6 6.36739 6.05268 6.24021 6.14645 6.14645C6.24021 6.05268 6.36739 6 6.5 6C6.63261 6 6.75979 6.05268 6.85355 6.14645C6.94732 6.24021 7 6.36739 7 6.5ZM10 6.5V10.5C10 10.6326 9.94732 10.7598 9.85355 10.8536C9.75979 10.9473 9.63261 11 9.5 11C9.36739 11 9.24021 10.9473 9.14645 10.8536C9.05268 10.7598 9 10.6326 9 10.5V6.5C9 6.36739 9.05268 6.24021 9.14645 6.14645C9.24021 6.05268 9.36739 6 9.5 6C9.63261 6 9.75979 6.05268 9.85355 6.14645C9.94732 6.24021 10 6.36739 10 6.5Z"
+										fill="#CF1322"
+									/>
+								</svg>
+								<div>
+									<div ngbDropdown #itemDrop="ngbDropdown" container="body">
+										<button
+											type="button"
+											id="itemMenu"
+											ngbDropdownToggle
+											class="flex justify-end items-center"
+										>
+											<svg
+												width="16"
+												height="16"
+												viewBox="0 0 16 16"
+												fill="none"
+												xmlns="http://www.w3.org/2000/svg"
+											>
+												<path
+													d="M8 1.5C6.71442 1.5 5.45772 1.88122 4.3888 2.59545C3.31988 3.30968 2.48676 4.32484 1.99479 5.51256C1.50282 6.70028 1.37409 8.00721 1.6249 9.26809C1.8757 10.529 2.49477 11.6872 3.40381 12.5962C4.31285 13.5052 5.47104 14.1243 6.73192 14.3751C7.99279 14.6259 9.29973 14.4972 10.4874 14.0052C11.6752 13.5132 12.6903 12.6801 13.4046 11.6112C14.1188 10.5423 14.5 9.28558 14.5 8C14.4982 6.27665 13.8128 4.62441 12.5942 3.40582C11.3756 2.18722 9.72335 1.50182 8 1.5ZM8 13.5C6.91221 13.5 5.84884 13.1774 4.94437 12.5731C4.0399 11.9687 3.33495 11.1098 2.91867 10.1048C2.50238 9.09977 2.39347 7.9939 2.60568 6.927C2.8179 5.86011 3.34173 4.8801 4.11092 4.11091C4.8801 3.34172 5.86011 2.8179 6.92701 2.60568C7.9939 2.39346 9.09977 2.50238 10.1048 2.91866C11.1098 3.33494 11.9687 4.03989 12.5731 4.94436C13.1774 5.84883 13.5 6.9122 13.5 8C13.4983 9.45818 12.9184 10.8562 11.8873 11.8873C10.8562 12.9184 9.45819 13.4983 8 13.5ZM8.75 8C8.75 8.14834 8.70602 8.29334 8.6236 8.41668C8.54119 8.54001 8.42406 8.63614 8.28701 8.69291C8.14997 8.74967 7.99917 8.76453 7.85368 8.73559C7.7082 8.70665 7.57456 8.63522 7.46967 8.53033C7.36478 8.42544 7.29335 8.2918 7.26441 8.14632C7.23548 8.00083 7.25033 7.85003 7.30709 7.71299C7.36386 7.57594 7.45999 7.45881 7.58333 7.3764C7.70666 7.29399 7.85167 7.25 8 7.25C8.19892 7.25 8.38968 7.32902 8.53033 7.46967C8.67098 7.61032 8.75 7.80109 8.75 8ZM11.5 8C11.5 8.14834 11.456 8.29334 11.3736 8.41668C11.2912 8.54001 11.1741 8.63614 11.037 8.69291C10.9 8.74967 10.7492 8.76453 10.6037 8.73559C10.4582 8.70665 10.3246 8.63522 10.2197 8.53033C10.1148 8.42544 10.0434 8.2918 10.0144 8.14632C9.98547 8.00083 10.0003 7.85003 10.0571 7.71299C10.1139 7.57594 10.21 7.45881 10.3333 7.3764C10.4567 7.29399 10.6017 7.25 10.75 7.25C10.9489 7.25 11.1397 7.32902 11.2803 7.46967C11.421 7.61032 11.5 7.80109 11.5 8ZM6 8C6 8.14834 5.95602 8.29334 5.87361 8.41668C5.79119 8.54001 5.67406 8.63614 5.53702 8.69291C5.39997 8.74967 5.24917 8.76453 5.10368 8.73559C4.9582 8.70665 4.82456 8.63522 4.71967 8.53033C4.61478 8.42544 4.54335 8.2918 4.51441 8.14632C4.48547 8.00083 4.50033 7.85003 4.55709 7.71299C4.61386 7.57594 4.70999 7.45881 4.83333 7.3764C4.95666 7.29399 5.10167 7.25 5.25 7.25C5.44892 7.25 5.63968 7.32902 5.78033 7.46967C5.92099 7.61032 6 7.80109 6 8Z"
+													fill="#000000"
+												/>
+											</svg>
+										</button>
+										<div
+											ngbDropdownMenu
+											[attr.aria-labelledby]="'itemMenu'"
+											class="option-dropdown"
+										>
+											<button
+												class="text-sm text-center"
+												ngbDropdownItem
+												(click)="toggleSubRemark(i, j)"
+											>
+												{{ subItem.get('isRemarkRequired').value == true ? 'Hide Remark' : 'Show
+												Remark' }}
+											</button>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="col-span-5 flex flex-row items-start gap-3">
+							<div class="grow flex flex-col gap-3 justify-start items-stretch">
+								@if (isViewOnly) {
+								<app-form-input
+									[type]="FormInputType.Display"
+									[label]="'Item Name'"
+									[placeholder]="'Enter item name'"
+									[displayValue]="getFormControlFromFormGroup(convertToFormGroup(subSubItem), 'itemName').value"
+									[withLabel]="false"
+								></app-form-input>
+								} @else {
+								<app-form-input
+									[type]="FormInputType.InputSelect"
+									[label]="'Item Name'"
+									[placeholder]="'Enter item name'"
+									[customFormControl]="getFormControlFromFormGroup(convertToFormGroup(subSubItem), 'itemName')"
+									[customFormControlName]="'itemName'"
+									[showFormError]="showFormError"
+									[withLabel]="false"
+									[dropdownOptions]="itemDropdownOptions"
+									[isPassValue]="false"
+									(select)="populateSubRowItem($event, i, j)"
+								></app-form-input>
+								} @if (isViewOnly) {
+								<app-form-input
+									[type]="FormInputType.Display"
+									[label]="'Description'"
+									[placeholder]="'Enter description'"
+									[displayValue]="getFormControlFromFormGroup(convertToFormGroup(subSubItem), 'description').value"
+									[withLabel]="false"
+								></app-form-input>
+								} @else {
+								<app-form-input
+									[type]="FormInputType.Long"
+									[label]="'Description'"
+									[placeholder]="'Enter description'"
+									[customFormControl]="getFormControlFromFormGroup(convertToFormGroup(subSubItem), 'description')"
+									[customFormControlName]="'description'"
+									[showFormError]="showFormError"
+									[withLabel]="false"
+								></app-form-input>
+								} @if (subSubItem.get('isRemarkRequired').value == true) { @if (isViewOnly) {
+								<app-form-input
+									[type]="FormInputType.Display"
+									[label]="'Remarks (Optional)'"
+									[placeholder]="'Enter remarks'"
+									[displayValue]="getFormControlFromFormGroup(convertToFormGroup(subSubItem), 'remarks').value"
+									[withLabel]="true"
+								></app-form-input>
+								} @else {
+								<app-form-input
+									[type]="FormInputType.Long"
+									[label]="'Remarks (Optional)'"
+									[placeholder]="'Enter remarks'"
+									[customFormControl]="getFormControlFromFormGroup(convertToFormGroup(subSubItem), 'remarks')"
+									[customFormControlName]="'remarks'"
+									[showFormError]="showFormError"
+									[withLabel]="true"
+								></app-form-input>
+								} }
+								<app-form-input
+									[type]="FormInputType.Checkbox"
+									[label]="'Is Omission?'"
+									[customFormControl]="getFormControlFromFormGroup(convertToFormGroup(subSubItem), 'isOmission')"
+									[customFormControlName]="'isOmission'"
+									[showFormError]="showFormError"
+									[withLabel]="true"
+								></app-form-input>
+								@if (subSubItem.get('isComplimentaryGiftAllowed').value === true &&
+								isComplimentaryGiftAllowed) {
+								<app-form-input
+									[type]="FormInputType.Checkbox"
+									[label]="'Complimentary Gift?'"
+									[customFormControl]="getFormControlFromFormGroup(convertToFormGroup(subSubItem), 'isComplimentaryGift')"
+									[customFormControlName]="'isComplimentaryGift'"
+									[showFormError]="showFormError"
+									[withLabel]="true"
+								></app-form-input>
+								}
+							</div>
+						</div>
+						<div>
+							@if (isViewOnly) {
+							<app-form-input
+								[type]="FormInputType.Display"
+								[label]="'Quantity'"
+								[placeholder]="'0'"
+								[displayValue]="getFormControlFromFormGroup(convertToFormGroup(subSubItem), 'quantity').value"
+								[withLabel]="false"
+							></app-form-input>
+							} @else {
+							<app-form-input
+								[type]="FormInputType.Number"
+								[label]="'Quantity'"
+								[placeholder]="'0'"
+								[customFormControl]="getFormControlFromFormGroup(convertToFormGroup(subSubItem), 'quantity')"
+								[customFormControlName]="'quantity'"
+								[showFormError]="showFormError"
+								[withLabel]="false"
+							></app-form-input>
+							}
+						</div>
+						<div>
+							@if (isViewOnly) {
+							<app-form-input
+								[type]="FormInputType.Display"
+								[label]="'Unit'"
+								[placeholder]="'Select Unit'"
+								[displayValue]="getFormControlFromFormGroup(convertToFormGroup(subSubItem), 'unit').value"
+								[withLabel]="false"
+							></app-form-input>
+							} @else {
+							<app-form-input
+								[type]="FormInputType.InputSelect"
+								[label]="'Unit'"
+								[placeholder]="'Select Unit'"
+								[customFormControl]="getFormControlFromFormGroup(convertToFormGroup(subSubItem), 'unit')"
+								[customFormControlName]="'unit'"
+								[showFormError]="showFormError"
+								[withLabel]="false"
+								[dropdownOptions]="itemUnitDropdownOptions"
+								[isPassValue]="true"
+								(select)="populateSubRowUnit($event, i, j)"
+							></app-form-input>
+							}
+						</div>
+						<div>
+							@if (isViewOnly) {
+							<app-form-input
+								[type]="FormInputType.Display"
+								[label]="'Rate'"
+								[placeholder]="'0.00'"
+								[displayValue]="getFormControlFromFormGroup(convertToFormGroup(subSubItem), 'rate').value"
+								[withLabel]="false"
+							></app-form-input>
+							} @else {
+							<app-form-input
+								[type]="FormInputType.Number"
+								[label]="'Rate'"
+								[placeholder]="'0.00'"
+								[customFormControl]="getFormControlFromFormGroup(convertToFormGroup(subSubItem), 'rate')"
+								[customFormControlName]="'rate'"
+								[showFormError]="showFormError"
+								[withLabel]="false"
+							></app-form-input>
+							}
+						</div>
+						@if (showDiscount.value) {
+						<div class="flex flex-col gap-2">
+							<div>
+								@if (isViewOnly) {
+								<app-form-input
+									[type]="FormInputType.Display"
+									[displayValue]="getFormControlFromFormGroup(convertToFormGroup(subSubItem), 'discountUnit').value"
+									[withLabel]="false"
+								></app-form-input>
+								} @else {
+								<app-form-input
+									[type]="FormInputType.Select"
+									[customFormControl]="getFormControlFromFormGroup(convertToFormGroup(subSubItem), 'discountUnit')"
+									[customFormControlName]="'discountUnit'"
+									[showFormError]="showFormError"
+									[withLabel]="false"
+									[dropdownOptions]="unitDropdownOptions"
+									[patchIndex]="getDiscountUnitPatchIndex(getFormControlFromFormGroup(convertToFormGroup(subItem), 'discountUnit').value)"
+									[withPlaceholder]="false"
+								></app-form-input>
+								}
+							</div>
+							<div>
+								@if (isViewOnly) {
+								<app-form-input
+									[type]="FormInputType.Display"
+									[label]="'discount'"
+									[placeholder]="'0'"
+									[displayValue]="getFormControlFromFormGroup(convertToFormGroup(subSubItem), 'discount').value"
+									[withLabel]="false"
+								></app-form-input>
+								} @else {
+								<app-form-input
+									[type]="FormInputType.Number"
+									[label]="'discount'"
+									[placeholder]="'0'"
+									[customFormControl]="getFormControlFromFormGroup(convertToFormGroup(subSubItem), 'discount')"
+									[customFormControlName]="'discount'"
+									[showFormError]="showFormError"
+									[withLabel]="false"
+								></app-form-input>
+								}
+							</div>
+						</div>
+						} @if (showTax) {
+						<div class="flex flex-col gap-2">
+							<div>
+								@if (isViewOnly) {
+								<app-form-input
+									[type]="FormInputType.Display"
+									[label]="'Tax (%)'"
+									[placeholder]="'0'"
+									[displayValue]="getFormControlFromFormGroup(convertToFormGroup(subSubItem), 'tax').value"
+									[withLabel]="false"
+								></app-form-input>
+								} @else {
+								<app-form-input
+									[type]="FormInputType.Number"
+									[label]="'Tax (%)'"
+									[placeholder]="'0'"
+									[customFormControl]="getFormControlFromFormGroup(convertToFormGroup(subSubItem), 'tax')"
+									[customFormControlName]="'tax'"
+									[showFormError]="showFormError"
+									[withLabel]="false"
+								></app-form-input>
+								}
+							</div>
+						</div>
+						} @if (convertToFormGroup(subSubItem).get('isOmission').value === true) {
+						<div
+							class="flex w-full justify-end text-right items-start px-3.5 py-3 text-sm font-semibold"
+						>
+							({{ getItemTotalAmount(convertToFormGroup(subSubItem))?.toLocaleString() }})
+						</div>
+						} @else {
+						<div class="flex w-full justify-end text-right items-start px-3.5 py-3 text-sm">
+							{{ getItemTotalAmount(convertToFormGroup(subSubItem))?.toLocaleString() }}
+						</div>
+						}
+					</div>
+				</div>
+				}
+			</div>
+			}
+		</div>
+		}
+	</div>
+</div>
+}

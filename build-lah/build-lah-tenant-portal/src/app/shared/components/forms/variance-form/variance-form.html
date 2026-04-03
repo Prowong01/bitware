@@ -1,0 +1,246 @@
+<div class="flex justify-between items-center gap-5 mb-6">
+	<h1 class="text-xl font-semibold">{{ title }}</h1>
+	<div class="button-group">
+		<div class="flex items-center gap-2 p-3 border border-border rounded-default">
+			<div class="checkbox-container">
+				<input type="checkbox" [formControl]="getFormControlFromFormGroup(form, 'showDiscount')" />
+				<span class="checkmark"></span>
+			</div>
+			<span class="text-sm">Show Discount</span>
+		</div>
+		<div class="flex items-center gap-2 p-3 border border-border rounded-default">
+			<div class="checkbox-container">
+				<input type="checkbox" [formControl]="getFormControlFromFormGroup(form, 'showTax')" />
+				<span class="checkmark"></span>
+			</div>
+			<span class="text-sm">Show Tax</span>
+		</div>
+	</div>
+</div>
+<div class="w-full no-scrollbar relative">
+	<div class="q-form rounded-large">
+		<div
+			class="grid grid-rows-1 gap-3 py-3 px-3 bg-white border border-border rounded-t-large sticky top-0 z-10"
+			[ngClass]="{
+                        'grid-cols-12': form.get('showDiscount').value && form.get('showTax').value,
+                        'grid-cols-11': (form.get('showDiscount').value && !form.get('showTax').value) || (!form.get('showDiscount').value && form.get('showTax').value),
+                        'grid-cols-10': !form.get('showDiscount').value && !form.get('showTax').value
+                    }"
+		>
+			<div>No</div>
+			<div class="col-span-5">Item Name</div>
+			<div>Qty</div>
+			<div>Unit</div>
+			<div>Rate</div>
+			@if (form.get('showDiscount').value) {
+			<div>Discount</div>
+			} @if (form.get('showTax').value) {
+			<div>Tax (%)</div>
+			}
+			<div>Amount</div>
+		</div>
+		@for (category of categoriesList(); let i = $index; track $index) {
+		<app-variance-accordion
+			[label]="category.label"
+			[isExpanded]="category.isExpanded"
+			[rowsFormArray]="getRowsFormArray(i)"
+			[referenceIndex]="i"
+			[showDiscount]="getFormControlFromFormGroup(form, 'showDiscount')"
+			[showTax]="getFormControlFromFormGroup(form, 'showTax')"
+			[startingItemIndex]=""
+			[itemDropdownOptions]="itemDropdownOptions()"
+			[itemUnitDropdownOptions]="itemUnitDropdownOptions()"
+			[itemMap]="itemMap"
+			[isViewOnly]="isViewOnly"
+			(referenceIndexPassed)="toggleCategory($event)"
+		></app-variance-accordion>
+		}
+		<div
+			class="border rounded-b-large border-border py-3 px-3 flex justify-end relative z-20 bg-white"
+		>
+			<table>
+				<tbody>
+					<tr>
+						<td class="text-sm text-text-lightest py-3 pr-1">Total Amount</td>
+						<td class="text-sm text-text-lightest py-3 text-right pl-1">
+							MYR {{ getTotalAmount()?.toLocaleString() }}
+						</td>
+					</tr>
+					@if (form.get('showTax').value) {
+					<tr>
+						<td class="text-sm text-text-lightest py-3 pr-1">Total Tax</td>
+						<td class="text-sm text-text-lightest py-3 text-right pl-1">
+							MYR {{ getTotalTaxAmount()?.toLocaleString() }}
+						</td>
+					</tr>
+					} @if (form.get('showDiscount').value) {
+					<tr>
+						<td class="text-sm text-text-lightest py-3 pr-1">Total Discount</td>
+						<td class="text-sm text-text-lightest py-3 text-right pl-1">
+							MYR {{ getTotalDiscountAmount()?.toLocaleString() }}
+						</td>
+					</tr>
+					}
+					<tr>
+						<td class="text-sm text-text-lightest py-3 pr-1">Total Complimentary Amount</td>
+						<td class="text-sm text-text-lightest py-3 text-right pl-1">
+							MYR {{ getTotalComplimentaryAmount()?.toLocaleString() }}
+						</td>
+					</tr>
+					<tr>
+						<td class="text-sm text-text-lightest py-3 pr-1">Lump Sum Discount</td>
+						<td class="text-sm text-text-lightest py-3 text-right pl-1">
+							<div class="grid grid-cols-3 gap-2">
+								<div class="col-span-2">
+									@if (isViewOnly) {
+									<app-form-input
+										[type]="FormInputType.Display"
+										[label]="'Lump Sum Discount'"
+										[placeholder]="'0'"
+										[displayValue]="getFormControlFromFormGroup(form, 'totalDiscount').value"
+										[withLabel]="false"
+									></app-form-input>
+									} @else {
+									<app-form-input
+										[type]="FormInputType.Number"
+										[label]="'Lump Sum Discount'"
+										[placeholder]="'0'"
+										[customFormControl]="getFormControlFromFormGroup(form, 'totalDiscount')"
+										[customFormControlName]="'totalDiscount'"
+										[showFormError]="showFormError"
+										[withLabel]="false"
+									></app-form-input>
+									}
+								</div>
+								<div>
+									@if (isViewOnly) {
+									<app-form-input
+										[type]="FormInputType.Display"
+										[displayValue]="getFormControlFromFormGroup(form, 'totalDiscountUnit').value"
+										[withLabel]="false"
+										[patchIndex]="0"
+										[withPlaceholder]="false"
+									></app-form-input>
+									} @else {
+									<app-form-input
+										[type]="FormInputType.Select"
+										[customFormControl]="getFormControlFromFormGroup(form, 'totalDiscountUnit')"
+										[customFormControlName]="'totalDiscountUnit'"
+										[showFormError]="showFormError"
+										[withLabel]="false"
+										[dropdownOptions]="unitDropdownOptions"
+										[patchIndex]="0"
+										[withPlaceholder]="false"
+									></app-form-input>
+									}
+								</div>
+							</div>
+						</td>
+					</tr>
+					<tr>
+						<td class="text-sm text-blue py-3 pr-1">Final Amount</td>
+						<td class="text-sm text-blue text-right py-3 pl-1">
+							MYR {{ getFinalAmount()?.toLocaleString() }}
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
+<div class="flex items-center gap-2 mt-4 mb-6">
+	<div class="checkbox-container">
+		<input type="checkbox" [formControl]="getFormControlFromFormGroup(form, 'showOptional')" />
+		<span class="checkmark"></span>
+	</div>
+	<span class="text-sm">Optional Items</span>
+</div>
+@if (form.get('showOptional').value) {
+<div class="q-form rounded-large mb-6">
+	<div
+		class="grid grid-rows-1 gap-3 py-3 px-3 z-30 top-0 sticky rounded-t-large border border-border bg-white"
+		[ngClass]="{
+                        'grid-cols-12': form.get('showDiscount').value && form.get('showTax').value,
+                        'grid-cols-11': (form.get('showDiscount').value && !form.get('showTax').value) || (!form.get('showDiscount').value && form.get('showTax').value),
+                        'grid-cols-10': !form.get('showDiscount').value && !form.get('showTax').value
+                    }"
+	>
+		<div>No</div>
+		<div class="col-span-5">Item Name</div>
+		<div>Qty</div>
+		<div>Unit</div>
+		<div>Rate</div>
+		@if (form.get('showDiscount').value) {
+		<div>Discount</div>
+		} @if (form.get('showTax').value) {
+		<div>Tax</div>
+		}
+		<div>Amount</div>
+	</div>
+	<div class="q-optional">
+		<app-variance-accordion
+			[label]="'Optional Items'"
+			[isExpanded]="isOptionalExpanded()"
+			[rowsFormArray]="getOptionalRowsFormArray()"
+			[referenceIndex]="-1"
+			[showDiscount]="getFormControlFromFormGroup(form, 'showDiscount')"
+			[showTax]="getFormControlFromFormGroup(form, 'showTax')"
+			[startingItemIndex]="0"
+			[itemDropdownOptions]="itemDropdownOptions()"
+			[itemUnitDropdownOptions]="itemUnitDropdownOptions()"
+			[itemMap]="itemMap"
+			[isViewOnly]="isViewOnly"
+			(referenceIndexPassed)="toggleOptional()"
+		></app-variance-accordion>
+		<div class="border rounded-b-large border-border py-3 px-3 flex justify-end">
+			<table>
+				<tbody>
+					<tr>
+						<td class="text-sm text-text-lightest py-3 pr-1">Final Optional Amount</td>
+						<td class="text-sm text-text-lightest py-3 text-right pl-1">
+							MYR {{ getFinalOptionalAmount()?.toLocaleString() }}
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
+} @if (isViewOnly) {
+<app-form-input
+	[label]="'Remarks'"
+	[type]="FormInputType.Display"
+	[placeholder]="'Enter remarks'"
+	[displayValue]="getFormControlFromFormGroup(form, 'remarks').value"
+	[withLabel]="true"
+></app-form-input>
+<div class="mb-6"></div>
+<app-form-input
+	[label]="'Variance Order Description'"
+	[placeholder]="'Enter description'"
+	[type]="FormInputType.Display"
+	[customFormControl]="getFormControlFromFormGroup(form, 'description')"
+	[customFormControlName]="'description'"
+	[showFormError]="showFormError"
+></app-form-input>
+
+} @else {
+<app-form-input
+	[label]="'Remarks'"
+	[type]="FormInputType.Long"
+	[placeholder]="'Enter remarks'"
+	[customFormControl]="getFormControlFromFormGroup(form, 'remarks')"
+	[customFormControlName]="'remarks'"
+	[showFormError]="showFormError"
+	[withLabel]="true"
+></app-form-input>
+<div class="mb-6"></div>
+<app-form-input
+	[label]="'Variance Order Description'"
+	[placeholder]="'Enter description'"
+	[type]="FormInputType.Long"
+	[customFormControl]="getFormControlFromFormGroup(form, 'description')"
+	[customFormControlName]="'description'"
+	[showFormError]="showFormError"
+></app-form-input>
+}

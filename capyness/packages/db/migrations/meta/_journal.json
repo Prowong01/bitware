@@ -1,0 +1,125 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1751271964681,
+      "tag": "0000_initial",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1751289531002,
+      "tag": "0001_nullable_ic",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1751532110113,
+      "tag": "0002_add-is-deleted-to-therapist-block",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1751632582707,
+      "tag": "0003_package_original_price",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1751956522897,
+      "tag": "0004_AddIsPurchaseableToSessionType",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1752810689640,
+      "tag": "0005_AddRemarkToBooking",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1754108771581,
+      "tag": "0006_addSessionCountToPackages",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "5",
+      "when": 1758726573994,
+      "tag": "0007_AddIsSubUserAndParentIdToUser",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "5",
+      "when": 1763118165196,
+      "tag": "0008_add_verification_reset_fields_and_payment_links",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "5",
+      "when": 1763290667673,
+      "tag": "0009_add_is_mental_health_screening",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "5",
+      "when": 1763355613868,
+      "tag": "0010_add_heard_about_us_client",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "5",
+      "when": 1763375846437,
+      "tag": "0011_change_therapist_details",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "5",
+      "when": 1763378167764,
+      "tag": "0012_change_introduction1_type",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "5",
+      "when": 1764847685599,
+      "tag": "0013_organic_shadowcat",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "5",
+      "when": 1765263409355,
+      "tag": "0014_overrated_deathbird",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "5",
+      "when": 1765350085254,
+      "tag": "0015_late_typhoid_mary",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "5",
+      "when": 1769496480528,
+      "tag": "0016_add_package_display_fields",
+      "breakpoints": true
+    }
+  ]
+}

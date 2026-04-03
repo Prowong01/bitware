@@ -1,0 +1,23 @@
+<app-breadcrumb [items]="breadcrumbItems()"></app-breadcrumb>
+<div class="default-container">
+	<div class="mb-6 flex flex-row justify-between items-center">
+		<app-tab
+			[tabNames]="tabNames"
+			[activeTabIndex]="selectedTab()"
+			(tabSelected)="onTabChange($event)"
+		></app-tab>
+		@if (selectedTab() == 0) {
+		<app-button
+			[label]="'Add'"
+			[usage]="'add'"
+			[colorScheme]="'primary'"
+			(onClick)="addProjectTimeline()"
+		></app-button>
+		}
+	</div>
+	@if (selectedTab() == 0) {
+	<app-edit-project-timeline #projectTimeline [projectId]="projectId()"></app-edit-project-timeline>
+	} @else if (selectedTab() == 1) {
+	<app-edit-payment-timeline [projectId]="projectId()"></app-edit-payment-timeline>
+	}
+</div>

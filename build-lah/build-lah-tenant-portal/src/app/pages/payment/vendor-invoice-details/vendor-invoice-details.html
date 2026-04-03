@@ -1,0 +1,167 @@
+<app-breadcrumb [items]="breadcrumbItems"></app-breadcrumb>
+<div class="default-container mb-6">
+	<div class="flex items-center gap-2 mb-6">
+		<h1>{{ projectCode() }}</h1>
+		<app-tag
+			[text]="InvoiceStatusDescription[data()?.status]"
+			[color]="getStatusTagColor(data()?.status)"
+		></app-tag>
+	</div>
+	<div class="grid grid-cols-2">
+		<app-meta-data [data]="metaDataCol1"></app-meta-data>
+		<app-meta-data [data]="metaDataCol2"></app-meta-data>
+	</div>
+</div>
+<div class="default-container mb-6">
+	<div>
+		<div
+			class="grid grid-rows-1 gap-3 py-3 px-3 z-30 top-0 sticky rounded-t-large border border-border bg-white"
+			[ngClass]="{
+                        'grid-cols-12': showDiscount.value && showTax.value,
+                        'grid-cols-11': (showDiscount.value && !showTax.value) || (!showDiscount.value && showTax.value),
+                        'grid-cols-10': !showDiscount.value && !showTax.value
+                    }"
+		>
+			<div>No</div>
+			<div class="col-span-6">Item Name</div>
+			<div>Qty</div>
+			<div>Rate</div>
+			@if (showDiscount.value) {
+			<div>Discount</div>
+			} @if (showTax.value) {
+			<div>Tax</div>
+			}
+			<div>Amount</div>
+		</div>
+		<app-quotation-accordion
+			#quotationAccordionComponent
+			[label]="'Items'"
+			[isExpanded]="isItemsExpanded()"
+			[rowsFormArray]="rows"
+			[referenceIndex]="-1"
+			[showDiscount]="showDiscount"
+			[showTax]="showTax"
+			[startingItemIndex]="0"
+			[isViewOnly]="false"
+			[isSubheadingAllowed]="false"
+			[isSubRowAllowed]="false"
+			[isComplimentaryGiftAllowed]="false"
+			[isItemRemarksAllowed]="false"
+			[isItemUnitAllowed]="false"
+			[isViewOnly]="true"
+			(referenceIndexPassed)="toggleItemsExpanded()"
+		></app-quotation-accordion>
+		<div class="border rounded-b-large border-border py-3 px-3 flex justify-end">
+			<table>
+				<tbody>
+					<tr>
+						<td class="text-sm text-text-lightest py-3 pr-1">SubTotal</td>
+						<td class="text-sm text-text-lightest py-3 text-right pl-1">
+							MYR {{ data()?.subTotal }}
+						</td>
+					</tr>
+					<tr>
+						<td class="text-sm text-text-lightest py-3 pr-1">Lump Sum Discount</td>
+						<td class="text-sm text-text-lightest py-3 text-right pl-1">
+							{{ data()?.discountPercentage ? (data().discountPercentage) + ' %' : 'MYR ' +
+							(data()?.discountAmount) }}
+						</td>
+					</tr>
+					<tr>
+						<td class="text-sm text-text-lightest py-3 pr-1">Total</td>
+						<td class="text-sm text-text-lightest py-3 text-right pl-1">
+							MYR {{ data()?.totalAmount }}
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
+<div class="default-container">
+	<div class="flex flex-row justify-between items-center mb-6">
+		<h2>Record Payment Listing</h2>
+		<app-button
+			[label]="'Filter'"
+			[colorScheme]="'tertiary'"
+			[usage]="'filter'"
+			(onClick)="toggleFilter()"
+		></app-button>
+	</div>
+	@if (showFilter()) {
+	<div
+		class="w-full filter-group mb-6"
+		animate.enter="expand-animation"
+		animate.leave="collapse-animation"
+	>
+		<div class="grow">
+			<app-form-input
+				[label]="'Search Contact Name'"
+				[placeholder]="'Search Contact Name'"
+				[type]="FormInputType.Text"
+				[withLabel]="false"
+				[isRoundedFull]="true"
+				[customFormControl]="searchTerm"
+			></app-form-input>
+		</div>
+		<div>
+			<app-date-range-picker
+				#rangeDatepicker
+				[label]="'Select Date'"
+				[isRoundedFull]="true"
+				(select)="onDateRangeSelect($event)"
+			></app-date-range-picker>
+		</div>
+		<div>
+			<app-button
+				[label]="'Clear Filter'"
+				[colorScheme]="'tertiary'"
+				[type]="'button'"
+				[paddingSize]="'full'"
+				(onClick)="clearFilters()"
+			></app-button>
+		</div>
+	</div>
+	}
+	<app-table
+		[headers]="headers"
+		[withMultipleSelection]="false"
+		[withNumbering]="true"
+		[data]="payments"
+		[currentPage]="currentPage()"
+		[totalItems]="totalItems()"
+		[pageSize]="itemsPerPage()"
+		[actions]="actions"
+		(pageChangeEmitter)="onPageChange($event)"
+		(pageSizeChangeEmitter)="onPageSizeChange($event)"
+		(sortChangeEmitter)="onSortChange($event)"
+	></app-table>
+</div>
+<div class="absolute w-full left-0 bottom-0 bg-white z-40 p-5">
+	<div class="flex flex-row justify-end items-center gap-5 w-full">
+		<app-button
+			[label]="'Cancel'"
+			[type]="'button'"
+			[colorScheme]="'tertiary'"
+			(onClick)="onCancel()"
+		></app-button>
+		@if (isVoidAllowed()) {
+		<app-button
+			[label]="'Void'"
+			[type]="'button'"
+			[customBackground]="'transparent'"
+			[customTextColor]="'var(--color-text-red)'"
+			[customBorder]="'solid 1px var(--color-text-red)'"
+			(onClick)="onVoid()"
+		></app-button>
+		} @if (isCreatePaymentAllowed()) {
+		<app-button
+			[label]="'Record Payment'"
+			[usage]="'add'"
+			[type]="'button'"
+			[colorScheme]="'primary'"
+			(onClick)="onCreatePayment()"
+		></app-button>
+		}
+	</div>
+</div>

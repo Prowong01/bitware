@@ -1,0 +1,37 @@
+<app-popup-header [title]="'Edit Company Bank'"></app-popup-header>
+<div class="popup-content">
+	<app-form-input
+		[label]="'Bank Name'"
+		[placeholder]="'Select Bank'"
+		[type]="FormInputType.Select"
+		[customFormControl]="getFormControlFromFormGroup(form, 'bankName')"
+		[customFormControlName]="'bankName'"
+		[showFormError]="showFormError"
+		[dropdownOptions]="bankDropdownOptions"
+		[patchIndex]="patchIndex"
+	></app-form-input>
+	<div class="mb-6"></div>
+	<app-form-input
+		[label]="'Account Name'"
+		[placeholder]="'Enter Account Name'"
+		[type]="FormInputType.Text"
+		[customFormControl]="getFormControlFromFormGroup(form, 'accountName')"
+		[customFormControlName]="'accountName'"
+		[showFormError]="showFormError"
+	></app-form-input>
+	<div class="mb-6"></div>
+	<app-form-input
+		[label]="'Account Number'"
+		[placeholder]="'Enter Account Number'"
+		[type]="FormInputType.Text"
+		[customFormControl]="getFormControlFromFormGroup(form, 'accountNumber')"
+		[customFormControlName]="'accountNumber'"
+		[showFormError]="showFormError"
+	></app-form-input>
+</div>
+<app-popup-footer
+	[type]="'edit'"
+	[loading]="isLoading"
+	(editEmitter)="onEdit()"
+	(openDeleteEmitter)="onOpenDelete()"
+></app-popup-footer>

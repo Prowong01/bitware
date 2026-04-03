@@ -1,0 +1,60 @@
+@if (showFilter) {
+<div
+	class="w-full filter-group mb-6"
+	animate.enter="expand-animation"
+	animate.leave="collapse-animation"
+>
+	<div class="grow">
+		<app-form-input
+			[label]="'Search Variance Code'"
+			[placeholder]="'Search Variance Code'"
+			[type]="FormInputType.Text"
+			[withLabel]="false"
+			[isRoundedFull]="true"
+			[customFormControl]="searchTerm"
+		></app-form-input>
+	</div>
+	<div>
+		<app-date-range-picker
+			#rangeDatepicker
+			[label]="'Select Date'"
+			[isRoundedFull]="true"
+			(select)="onDateRangeSelect($event)"
+		></app-date-range-picker>
+	</div>
+	<div>
+		<app-dropdown-menu
+			#statusDropdown
+			[label]="'Select Status'"
+			[options]="invoiceStatusesDropdownOptions()"
+			[paddingSize]="'full'"
+			[fullWidth]="true"
+			[isRoundedFull]="true"
+			(select)="onStatusSelected($event)"
+		></app-dropdown-menu>
+	</div>
+	<div>
+		<app-button
+			[label]="'Clear Filter'"
+			[colorScheme]="'tertiary'"
+			[type]="'button'"
+			[paddingSize]="'full'"
+			(onClick)="clearFilters()"
+		></app-button>
+	</div>
+</div>
+}
+<app-table
+	[headers]="headers"
+	[withMultipleSelection]="true"
+	[actions]="actions"
+	[data]="data()"
+	[currentPage]="currentPage()"
+	[totalItems]="totalItems()"
+	[pageSize]="itemsPerPage()"
+	[onRowClick]="onTableRowClick"
+	[isRowClickable]="true"
+	(pageChangeEmitter)="onPageChange($event)"
+	(pageSizeChangeEmitter)="onPageSizeChange($event)"
+	(sortChangeEmitter)="onSortChange($event)"
+></app-table>

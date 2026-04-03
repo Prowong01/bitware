@@ -1,0 +1,15 @@
+<div #tabContainer class="grid gap-0 relative rounded-full border border-border p-1 min-w-max w-fit">
+    @for (tab of tabNames; track tab; let i = $index) {
+        <div class="min-w-fit px-5 py-1 z-10 cursor-pointer relative" [ngClass]="{'selected-tab': isActiveTab(i)}" (click)="selectTab(i)">
+            <p class="text-sm tab-text-color absolute inset-0 flex justify-center items-center">{{ tab }}</p>
+            <!-- To avoid layout shift -->
+            <p class="text-center text-sm font-bold opacity-0">{{ tab }}</p>
+        </div>
+    }
+    <div class="absolute inset-0 w-full h-full bg-white rounded-full p-1">
+        <div class="w-full h-full relative"> 
+            <div #tabBg class="tab-bg absolute inset-0 rounded-full transition-transform"></div>
+        </div>
+    </div>
+</div>
+

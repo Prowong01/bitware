@@ -1,0 +1,18 @@
+<app-popup-header [title]="'Edit Folder'"></app-popup-header>
+<div class="popup-content">
+	<form id="add-catalogue-form" action="submit" [formGroup]="form()">
+		<app-form-input
+			[label]="'Folder Name'"
+			[placeholder]="'Enter folder name'"
+			[type]="FormInputType.Text"
+			[customFormControl]="getFormControlFromFormGroup(form(), 'folderName')"
+			[showFormError]="showFormError"
+		></app-form-input>
+	</form>
+</div>
+<app-popup-footer
+	[type]="'edit'"
+	[loading]="isLoading"
+	(openDeleteEmitter)="onOpenDelete()"
+	(editEmitter)="onEdit()"
+></app-popup-footer>

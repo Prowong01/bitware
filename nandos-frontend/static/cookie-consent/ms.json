@@ -1,0 +1,63 @@
+{
+    "consentModal": {
+        "title": "Pilihan Kuki",
+        "description": "Kami menggunakan kuki untuk meningkatkan pengalaman anda, menganalisis trafik laman web dan menyampaikan kandungan yang diperibadikan.",
+        "acceptAllBtn": "Terima semua",
+        "acceptNecessaryBtn": "Tolak semua",
+        "showPreferencesBtn": "Urus pilihan"
+    },
+    "preferencesModal": {
+        "title": "Pilihan Kuki",
+        "acceptAllBtn": "Terima semua",
+        "acceptNecessaryBtn": "Tolak semua",
+        "savePreferencesBtn": "Simpan pilihan",
+        "closeIconLabel": "Tutup",
+        "sections": [
+            {
+                "title": "Penggunaan Kuki",
+                "description": "Kami menggunakan kuki untuk memastikan fungsi asas laman web dan meningkatkan pengalaman dalam talian anda ..."
+            },
+            {
+                "title": "Kuki yang sangat diperlukan",
+                "description": "Kuki ini penting untuk fungsi laman web yang betul. Tanpa kuki ini, laman web tidak akan berfungsi dengan baik",
+                "linkedCategory": "necessary"
+            },
+            {
+                "title": "Kuki Prestasi dan Analitik",
+                "description": "Kuki ini membolehkan laman web mengingati pilihan yang anda telah buat sebelum ini",
+                "linkedCategory": "analytics",
+                "cookieTable": {
+                    "headers": {
+                        "name": "Nama",
+                        "domain": "Perkhidmatan",
+                        "description": "Penerangan",
+                        "expiration": "Tempoh luput"
+                    },
+                    "body": [
+                        {
+                            "name": "_ga",
+                            "domain": "Google Analytics",
+                            "description": "Kuki ditetapkan oleh <a href=\"#das\">Google Analytics</a>.",
+                            "expiration": "Tamat selepas 12 hari"
+                        },
+                        {
+                            "name": "_gid",
+                            "domain": "Google Analytics",
+                            "description": "Kuki ditetapkan oleh <a href=\"#das\">Google Analytics</a>",
+                            "expiration": "Sesi"
+                        }
+                    ]
+                }
+            },
+            {
+                "title": "Kuki Pemasaran",
+                "description": "Kuki ini digunakan untuk pengiklanan dan penjejakan.",
+                "linkedCategory": "marketing"
+            },
+            {
+                "title": "Maklumat lanjut",
+                "description": "Untuk sebarang pertanyaan berkaitan polisi kuki kami dan pilihan anda, sila <a class=\"cc-link\" href=\"#yourdomain.com\">hubungi kami</a>."
+            }
+        ]
+    }
+}

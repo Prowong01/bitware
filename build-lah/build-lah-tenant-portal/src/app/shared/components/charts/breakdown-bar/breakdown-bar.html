@@ -1,0 +1,53 @@
+<div class="text-sm" [class.text-white]="colorScheme === 'dark'" [class.text-text]="colorScheme === 'light'">
+    <div class="flex flex-row justify-between items-stretch gap-5 mb-6">
+        <div>
+            <h3 class="font-medium mb-2">{{ totalTitle }}</h3>
+            <div class="flex flex-row justify-start items-center gap-2">
+                <span class="text-xl font-bold">{{ totalAmount }}</span>
+                <div class="stats-percentage-change !text-primary flex flex-row justify-center items-center gap-1" [class.text-text-green]="percentageChange > 0" [class.text-text-red]="percentageChange < 0">
+                    @if (svgMarkup()) {
+                        <div [innerHTML]="svgMarkup()" class="h-3.5 w-3.5"></div>
+                    }
+                    <span class="text-xl font-bold">{{ percentageChange | percentage }}</span>
+                </div>
+            </div>
+        </div>
+        <h3 class="font-medium">{{ title }}</h3>
+    </div>
+    <div class="flex mb-6">
+        @for (item of breakdownItems; let i = $index; track $index) {
+            <div [style.width]="(item.amount / totalAmount) * 100 + '%'" class="h-3 px-0.5">
+                <div class="h-full rounded-full" [ngClass]="{
+                    'bg-red': item.color === TagColor.red,
+                    'bg-blue': item.color === TagColor.blue,
+                    'bg-tiffany': item.color === TagColor.tiffany,
+                    'bg-green': item.color === TagColor.green,
+                    'bg-orange': item.color === TagColor.orange,
+                    'bg-purple': item.color === TagColor.purple,
+                    'bg-grey': item.color === TagColor.grey,
+                }"></div>
+            </div>
+        }
+    </div>
+    <div class="grid grid-cols-3 gap-x-5 gap-y-2">
+        @for (item of breakdownItems; let i = $index; track $index) {
+            <div class="flex gap-2 items-center">
+                <div class="h-2 w-2 rounded-full" [ngClass]="{
+                    'bg-red': item.color === TagColor.red,
+                    'bg-blue': item.color === TagColor.blue,
+                    'bg-tiffany': item.color === TagColor.tiffany,
+                    'bg-green': item.color === TagColor.green,
+                    'bg-orange': item.color === TagColor.orange,
+                    'bg-purple': item.color === TagColor.purple,
+                    'bg-grey': item.color === TagColor.grey,
+                }">
+                    
+                </div>
+                <div class="flex gap-2">
+                    <span class="font-medium">{{ item.label }}</span>
+                    <span class="font-medium">{{ item.amount }}</span>
+                </div>
+            </div>
+        }
+    </div>
+</div>

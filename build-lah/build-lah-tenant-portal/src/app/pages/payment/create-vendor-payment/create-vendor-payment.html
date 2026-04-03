@@ -1,0 +1,123 @@
+<app-breadcrumb [items]="breadcrumbItems"></app-breadcrumb>
+<div class="default-container">
+	<h2 class="mb-6">Record Payment</h2>
+	<form [formGroup]="form">
+		<div class="grid grid-cols-2 gap-5 mb-6">
+			@if (projectId()) {
+			<app-form-input
+				[label]="'Project'"
+				[type]="FormInputType.Display"
+				[displayValue]="project()?.projectCode"
+			></app-form-input>
+			} @else {
+			<app-form-input
+				[label]="'Project'"
+				[type]="FormInputType.Select"
+				[placeholder]="'Please select'"
+				[dropdownOptions]="projectDropdownOptions"
+				[customFormControl]="getFormControlFromFormGroup(form, 'projectId')"
+				[customFormControlName]="'projectId'"
+				[showFormError]="showFormError"
+			></app-form-input>
+			}
+			<app-form-input
+				[label]="'Invoice Number'"
+				[type]="FormInputType.Display"
+				[displayValue]="invoice()?.vendorInvoiceNumber"
+			></app-form-input>
+		</div>
+		<div class="grid grid-cols-2 gap-5 mb-6">
+			<div>
+				<app-form-input
+					[label]="'Amount Paid'"
+					[placeholder]="'Enter amount paid'"
+					[type]="FormInputType.Number"
+					[customFormControl]="getFormControlFromFormGroup(form, 'amountPaid')"
+					[customFormControlName]="'amountPaid'"
+					[showFormError]="showFormError"
+				></app-form-input>
+				<div class="flex items-center gap-2 mt-2">
+					<div class="checkbox-container">
+						<input
+							#fillAmountReceivedCheckbox
+							type="checkbox"
+							id="fillAmountReceived"
+							name="fillAmountReceived"
+							[formControl]="getFormControlFromFormGroup(form, 'isFillAmountReceivedChecked')"
+						/>
+						<span class="checkmark"></span>
+					</div>
+					<label class="text-sm mb-0" for="fillAmountReceived"
+						>Outstanding Amount (RM {{ outstandingAmount() }})</label
+					>
+				</div>
+			</div>
+			<app-form-input
+				[label]="'Payment Date'"
+				[placeholder]="'Please select'"
+				[type]="FormInputType.Date"
+				[customFormControl]="getFormControlFromFormGroup(form, 'paymentDate')"
+				[customFormControlName]="'paymentDate'"
+				[showFormError]="showFormError"
+			></app-form-input>
+		</div>
+		<div class="grid grid-cols-2 gap-5 mb-6">
+			<app-form-input
+				[label]="'Payment Method'"
+				[type]="FormInputType.Select"
+				[dropdownOptions]="paymentMethodDropdownOptions"
+				[customFormControl]="getFormControlFromFormGroup(form, 'paymentMethod')"
+				[customFormControlName]="'paymentMethod'"
+				[showFormError]="showFormError"
+			></app-form-input>
+			<app-form-input
+				[label]="'Reference'"
+				[placeholder]="'Enter reference'"
+				[type]="FormInputType.Text"
+				[customFormControl]="getFormControlFromFormGroup(form, 'transactionNumber')"
+				[customFormControlName]="'transactionNumber'"
+				[showFormError]="showFormError"
+			></app-form-input>
+		</div>
+		<div class="mb-6"></div>
+		<app-form-input
+			[label]="'Internal Remarks'"
+			[placeholder]="'Enter remarks'"
+			[type]="FormInputType.Long"
+			[customFormControl]="getFormControlFromFormGroup(form, 'remarks')"
+			[customFormControlName]="'remarks'"
+			[showFormError]="showFormError"
+		></app-form-input>
+		<div class="mb-6"></div>
+		<app-form-input
+			[label]="'Attachments'"
+			[placeholder]="'Select attachment'"
+			[type]="FormInputType.Upload"
+			[customFormControl]="getFormControlFromFormGroup(form, 'paymentAttachment')"
+			[customFormControlName]="'paymentAttachment'"
+			[multipleFile]="false"
+			[acceptedFileTypes]="acceptedFileTypes"
+			[showFormError]="showFormError"
+		></app-form-input>
+	</form>
+</div>
+<div class="absolute w-full left-0 bottom-0 bg-white z-40 p-5">
+	<div class="flex flex-row justify-end items-center gap-5 w-full">
+		<app-button
+			[label]="'Cancel'"
+			[type]="'button'"
+			[colorScheme]="'tertiary'"
+			(onClick)="onCancel()"
+		></app-button>
+		@if (isSubmitAllowed()) {
+		<app-button
+			[label]="'Submit'"
+			[type]="'button'"
+			[usage]="'add'"
+			[colorScheme]="'primary'"
+			[loading]="isLoading"
+			(onClick)="onCreate()"
+		></app-button>
+		}
+	</div>
+</div>

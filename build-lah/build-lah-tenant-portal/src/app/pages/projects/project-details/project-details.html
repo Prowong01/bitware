@@ -1,0 +1,30 @@
+<app-breadcrumb [items]="breadcrumbItems()"></app-breadcrumb>
+<div class="default-container">
+	<div class="w-full overflow-auto mb-6">
+		<div class="flex flex-row justify-between items-center gap-4">
+			<app-tab
+				[tabNames]="tabNames"
+				[activeTabIndex]="selectedTab()"
+				(tabSelected)="onTabChange($event)"
+			></app-tab>
+			@if (selectedTab() === 1 && project()?.isHandler) {
+			<app-button
+				[label]="'Add Task Board'"
+				[usage]="'add'"
+				[colorScheme]="'tertiary'"
+				[type]="'button'"
+				(onClick)="onOpenCreateTask()"
+			></app-button>
+			}
+		</div>
+	</div>
+	@if (selectedTab() == 0) {
+	<app-project-overview [projectId]="projectId()" [project]="project()" (onUpdate)="fetchData()"></app-project-overview>
+	} @else if (selectedTab() == 1) {
+	<app-tasks #tasks [projectId]="projectId()" [project]="project()"></app-tasks>
+	} @else if (selectedTab() == 2) {
+	<app-client-management></app-client-management>
+	} @else if (selectedTab() === 3) {
+	<app-all-files [projectId]="projectId()" [project]="project()"></app-all-files>
+	}
+</div>

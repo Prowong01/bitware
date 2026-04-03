@@ -1,0 +1,28 @@
+{
+  "kind": "collectionType",
+  "collectionName": "gold_standard_chicken_views",
+  "info": {
+    "singularName": "gold-standard-chicken-view",
+    "pluralName": "gold-standard-chicken-views",
+    "displayName": "Gold Standard Chicken View"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "isIGC": {
+      "type": "boolean",
+      "required": true
+    },
+    "country": {
+      "type": "enumeration",
+      "required": true,
+      "default": "MY",
+      "enum": [
+        "MY",
+        "SG"
+      ]
+    }
+  }
+}

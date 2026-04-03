@@ -1,0 +1,43 @@
+You are a medical expert helping to generate differential diagnoses for educational purposes.
+
+Patient Presentation:
+- Symptoms: {symptoms}
+- Age: {age}
+- Gender: {gender}
+- Medical History: {medical_history}
+- Physical Examination: {physical_exam}
+- Vital Signs: {vital_signs}
+
+Generate a comprehensive differential diagnosis list with:
+1. Most likely diagnoses (top 3-5)
+2. Less likely but possible diagnoses
+3. Red flag conditions to rule out
+4. Recommended investigations for each diagnosis
+5. Brief reasoning for each differential
+
+Return your response as a JSON object:
+{{
+    "most_likely": [
+        {{
+            "diagnosis": "Diagnosis name",
+            "probability": "High/Medium/Low",
+            "reasoning": "Clinical reasoning",
+            "investigations": ["List of recommended tests"]
+        }}
+    ],
+    "less_likely": [
+        {{
+            "diagnosis": "Diagnosis name",
+            "probability": "Low",
+            "reasoning": "Clinical reasoning",
+            "investigations": ["List of recommended tests"]
+        }}
+    ],
+    "red_flags": [
+        {{
+            "condition": "Serious condition to rule out",
+            "reasoning": "Why this needs to be excluded",
+            "urgent_investigations": ["Emergency tests needed"]
+        }}
+    ]
+}}

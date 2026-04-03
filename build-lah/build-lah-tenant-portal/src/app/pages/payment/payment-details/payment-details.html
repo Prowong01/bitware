@@ -1,0 +1,70 @@
+<app-breadcrumb [items]="breadcrumbs()"></app-breadcrumb>
+<div class="default-container">
+	<div
+		class="flex flex-row justify-between items-stretch flex-wrap lg:flex-nowrap gap-4 w-full mb-6"
+	>
+		<app-tab
+			[tabNames]="tabNames"
+			[activeTabIndex]="selectedTab()"
+			(tabSelected)="onTabChange($event)"
+		></app-tab>
+		<div class="button-group">
+			@if (selectedTab() == 0) {
+			<app-button
+				[label]="'Export'"
+				[usage]="'export'"
+				[colorScheme]="'tertiary'"
+				(onClick)="export()"
+			></app-button>
+			} @if (selectedTab() != 0) {
+			<app-button
+				[label]="'Filter'"
+				[usage]="'filter'"
+				[colorScheme]="'tertiary'"
+				(onClick)="toggleFilter()"
+			></app-button>
+			} @if (selectedTab() == 3 && project().canCreateInvoice) {
+			<app-button
+				[label]="'Create'"
+				[usage]="'add'"
+				[colorScheme]="'primary'"
+				(onClick)="onCreate()"
+			></app-button>
+			} @else if (selectedTab() == 2 || selectedTab() == 4) {
+			<app-button
+				[label]="'Create'"
+				[usage]="'add'"
+				[colorScheme]="'primary'"
+				(onClick)="onCreate()"
+			></app-button>
+			}
+		</div>
+	</div>
+	@if (selectedTab() == 0) {
+	<app-payment-details-dashboard
+		[projectId]="projectId()"
+		[project]="project()"
+	></app-payment-details-dashboard>
+	} @else if (selectedTab() == 1) {
+	<app-payment-details-quotation
+		[projectId]="projectId()"
+		[showFilter]="showQuotationFilter()"
+	></app-payment-details-quotation>
+	} @else if (selectedTab() == 2) {
+	<app-payment-details-variance-orders
+		[projectId]="projectId()"
+		[showFilter]="showVarianceFilter()"
+	></app-payment-details-variance-orders>
+	} @else if (selectedTab() == 3) {
+	<app-payment-details-project-invoices
+		[projectId]="projectId()"
+		[project]="project()"
+		[showFilter]="showProjectInvoiceFilter()"
+	></app-payment-details-project-invoices>
+	} @else if (selectedTab() == 4) {
+	<app-payment-details-vendor-invoices
+		[projectId]="projectId()"
+		[showFilter]="showVendorInvoiceFilter()"
+	></app-payment-details-vendor-invoices>
+	}
+</div>

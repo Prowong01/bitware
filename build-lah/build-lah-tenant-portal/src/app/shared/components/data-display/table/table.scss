@@ -1,0 +1,29 @@
+th {
+    background-color: var(--color-background);
+    text-align: left;
+}
+
+td {
+    background-color: var(--color-lightgrey);
+    text-align: left;
+}
+
+th:first-of-type {
+    @apply rounded-tl-large;
+}
+
+th:last-of-type {
+    @apply rounded-tr-large;
+}
+
+tbody tr td {
+    border-bottom: 1px solid var(--color-border);
+}
+
+tbody tr:last-of-type td {
+    border-bottom: none;
+}
+
+.row-hover:hover td {
+    background-color: var(--color-background);
+}

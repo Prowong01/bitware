@@ -1,0 +1,21 @@
+<div class="flex flex-row justify-between items-center text-sm gap-5 mb-4" [ngClass]="{'dark-payment-bar': colorScheme === 'dark', 'light-payment-bar': colorScheme === 'light'}">
+    <span class="bar-title font-bold">{{ title }}</span>
+    <span class="bar-total font-bold">{{ totalAmount | currency }}</span>
+</div>
+<div>
+    <div class="mb-1">
+        <span #percentage class="text-sm font-medium" [class.text-green]="colorScheme === 'dark'" [class.text-text-green]="colorScheme === 'light'">{{ getPercentage() | percentage }}</span>
+    </div>
+    <div class="mb-2">
+        <ngb-progressbar
+            class="payment-bar"
+            [class.dark-bar]="colorScheme === 'dark'"
+            [class.light-bar]="colorScheme === 'light'"
+            [value]="getValue()"
+        ></ngb-progressbar>
+    </div>
+    <div class="flex flex-row justify-between items-start gap-5">
+        <span class="text-sm font-medium" [class.text-green]="colorScheme === 'dark'" [class.text-text-green]="colorScheme === 'light'">{{ currentAmount | currency:'RM ' }}</span>
+        <span class="text-text-lighter text-xs font-medium">{{ (totalAmount - currentAmount) | currency:'RM ' }} more to go</span>
+    </div>
+</div>

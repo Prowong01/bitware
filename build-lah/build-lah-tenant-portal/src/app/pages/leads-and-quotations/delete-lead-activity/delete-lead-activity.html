@@ -1,0 +1,5 @@
+<app-popup-header [title]="'Delete Lead Activity'"></app-popup-header>
+<div class="popup-content">
+    Are you sure you want to delete this lead activity? This action can't be undone.
+</div>
+<app-popup-footer [type]="'delete'" [loading]="isLoading" [deleteLabel]="deleteLabel" [cancelLabel]="cancelLabel" (deleteEmitter)="onDelete()"></app-popup-footer>

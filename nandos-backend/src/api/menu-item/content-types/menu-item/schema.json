@@ -1,0 +1,83 @@
+{
+  "kind": "collectionType",
+  "collectionName": "menu_items",
+  "info": {
+    "singularName": "menu-item",
+    "pluralName": "menu-items",
+    "displayName": "Menu Item"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "productCode": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "productName": {
+      "type": "string",
+      "required": true
+    },
+    "productDescription": {
+      "type": "text"
+    },
+    "productGroup": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "Snacks",
+        "PeriPeri Wings",
+        "PeriPeri Bowls",
+        "PeriPeri Chicken",
+        "Burgers and Wraps",
+        "Sides",
+        "Seasonal Sides",
+        "Add-ons",
+        "Designer Drinks",
+        "Bottomless Drinks",
+        "More Drinks",
+        "Desserts",
+        "Nandinos (Kids Meal)"
+      ]
+    },
+    "isNew": {
+      "type": "boolean",
+      "required": true,
+      "default": false
+    },
+    "isV": {
+      "type": "boolean",
+      "required": true,
+      "default": false
+    },
+    "isM": {
+      "type": "boolean",
+      "required": true,
+      "default": false
+    },
+    "isP": {
+      "type": "boolean",
+      "required": true,
+      "default": false
+    },
+    "imageUrl": {
+      "type": "string",
+      "required": true
+    },
+    "country": {
+      "type": "enumeration",
+      "enum": [
+        "MY",
+        "SG"
+      ]
+    },
+    "priceGroup": {
+      "type": "json"
+    },
+    "isSharing": {
+      "type": "boolean"
+    }
+  }
+}

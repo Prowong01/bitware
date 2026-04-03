@@ -1,0 +1,65 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>BuildLah.API</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AspNetCoreRateLimit" Version="5.0.0" />
+    <PackageReference Include="AutoMapper" Version="14.0.0" />
+    <PackageReference Include="FluentValidation" Version="12.0.0" />
+    <PackageReference Include="Hangfire" Version="1.8.20" />
+    <PackageReference Include="Hangfire.AspNetCore" Version="1.8.20" />
+    <PackageReference Include="Hangfire.Core" Version="1.8.20" />
+    <PackageReference Include="Hangfire.SqlServer" Version="1.8.20" />
+    <PackageReference Include="Microsoft.AspNet.Mvc" Version="5.3.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.5" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="9.0.5" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.5" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.5" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.5">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.5" />
+    <PackageReference Include="NLog" Version="6.0.4" />
+    <PackageReference Include="NLog.Appsettings.Standard" Version="2.1.0" />
+    <PackageReference Include="NLog.Extensions.AzureDataTables" Version="4.6.0" />
+    <PackageReference Include="NLog.MailKit" Version="6.0.3" />
+    <PackageReference Include="NLog.Web.AspNetCore" Version="6.0.4" />
+    <PackageReference Include="SendGrid.Extensions.DependencyInjection" Version="1.0.1" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="8.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Controllers\Master\v1\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\BaseModules\BuildLah.AzureDatabaseService\BuildLah.AzureDatabaseService.csproj" />
+    <ProjectReference Include="..\..\BaseModules\BuildLah.CacheServices\BuildLah.CacheServices.csproj" />
+    <ProjectReference Include="..\..\BaseModules\BuildLah.EmailServices\BuildLah.EmailServices.csproj" />
+    <ProjectReference Include="..\..\BaseModules\BuildLah.Jwt\BuildLah.Jwt.csproj" />
+    <ProjectReference Include="..\..\BaseModules\BuildLah.StorageServices\BuildLah.StorageServices.csproj" />
+    <ProjectReference Include="..\..\BaseModules\BuildLah.Library\BuildLah.Library.csproj" />
+    <ProjectReference Include="..\..\Commons\BuildLah.Commons\BuildLah.Commons.csproj" />
+    <ProjectReference Include="..\..\Databases\BuildLah.EfCore\BuildLah.EfCore.csproj" />
+    <ProjectReference Include="..\..\Modules\Admin\BuildLah.MasterLog\BuildLah.MasterLog.csproj" />
+    <ProjectReference Include="..\..\Modules\Admin\BuildLah.Product\BuildLah.Product.csproj" />
+    <ProjectReference Include="..\..\Modules\Admin\BuildLah.Subscription\BuildLah.Subscription.csproj" />
+    <ProjectReference Include="..\..\Modules\BuildLah.Authentication\BuildLah.Authentication.csproj" />
+	  <ProjectReference Include="..\..\Modules\BuildLah.Attachment\BuildLah.Attachment.csproj" />
+    <ProjectReference Include="..\..\Modules\Tenant\BuildLah.Dashboard\BuildLah.Dashboard.csproj" />
+    <ProjectReference Include="..\..\Modules\Tenant\BuildLah.Inventory\BuildLah.Inventory.csproj" />
+    <ProjectReference Include="..\..\Modules\Tenant\BuildLah.Notification\BuildLah.Notification.csproj" />
+    <ProjectReference Include="..\..\Modules\Tenant\BuildLah.Payment\BuildLah.Payment.csproj" />
+    <ProjectReference Include="..\..\Modules\Tenant\BuildLah.Project\BuildLah.Project.csproj" />
+    <ProjectReference Include="..\..\Modules\Tenant\BuildLah.Quotation\BuildLah.Lead.csproj" />
+    <ProjectReference Include="..\..\Modules\Tenant\BuildLah.TenantLog\BuildLah.TenantLog.csproj" />
+    <ProjectReference Include="..\..\Modules\BuildLah.Document\BuildLah.Document.csproj" />
+  </ItemGroup>
+
+</Project>

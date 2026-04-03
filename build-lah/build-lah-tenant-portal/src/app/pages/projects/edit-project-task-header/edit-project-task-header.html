@@ -1,0 +1,19 @@
+<app-popup-header [title]="'Rename Task Header'"></app-popup-header>
+<div class="popup-content">
+	<form [formGroup]="form" (ngSubmit)="onSave()">
+		<app-form-input
+			[type]="FormInputType.Text"
+			[label]="'Task Header'"
+			[placeholder]="'Enter Task Header'"
+			[customFormControl]="getFormControlFromFormGroup(form, 'headerText')"
+			[customFormControlName]="'headerText'"
+			[showFormError]="showFormError"
+		></app-form-input>
+	</form>
+</div>
+<app-popup-footer
+	[type]="'edit'"
+	[loading]="isLoading"
+	(editEmitter)="onSave()"
+	(openDeleteEmitter)="onOpenDelete()"
+></app-popup-footer>

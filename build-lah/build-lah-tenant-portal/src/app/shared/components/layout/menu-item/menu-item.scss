@@ -1,0 +1,15 @@
+.menu {
+    padding: .5rem;
+    cursor: pointer;
+    border-radius: 9999px;
+    font-weight: 500;
+    flex-grow: 1;
+}
+
+.is-menu-active {
+    background-color: white;
+}
+
+.is-menu-active span {
+    color: var(--color-primary);
+}

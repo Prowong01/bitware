@@ -1,0 +1,23 @@
+@import '../../../styles/variables';
+@import '../../../styles/mixins';
+@import '../../../styles/utilities';
+
+mat-sidenav-container {
+    height: 100%;
+    background-color: var(--color-background);
+}
+
+mat-sidenav {
+    // background-color: #FFFFFF33 !important;
+    background-color: var(--color-background) !important;
+    border-radius: 0;
+    width: 240px;
+}
+
+#main-content {
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+}

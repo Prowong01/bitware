@@ -1,0 +1,436 @@
+<div class="grid grid-cols-6 gap-0 md:gap-5">
+	<div class="col-span-6 md:col-span-4">
+		<div class="custom-box-dark p-5 mb-4">
+			<div class="flex justify-between items-center gap-5 mb-4">
+				<h2 class="font-bold text-2xl text-text-white">Project Timeline</h2>
+				@if (project?.isHandler) {
+				<app-button
+					[label]="'Edit Project'"
+					[colorScheme]="'secondary'"
+					[customTextColor]="'black'"
+					(onClick)="redirectToEditProject()"
+				></app-button>
+				}
+			</div>
+			<div class="mb-4">
+				<app-progress-bar
+					[value]="project?.projectProgress"
+					[max]="100"
+					[type]="'two'"
+					[showPercentage]="true"
+					[height]="'1.5rem'"
+				></app-progress-bar>
+			</div>
+			<div class="grid grid-cols-3 gap-5">
+				<div class="flex flex-col items-center">
+					<svg
+						class="mb-2"
+						width="24"
+						height="24"
+						viewBox="0 0 24 24"
+						fill="none"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<rect width="24" height="24" rx="12" fill="#E4FB96" />
+						<path
+							d="M10 7V8.5"
+							stroke="#393939"
+							stroke-miterlimit="10"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						/>
+						<path
+							d="M14 7V8.5"
+							stroke="#393939"
+							stroke-miterlimit="10"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						/>
+						<path
+							d="M7.75 10.5449H16.25"
+							stroke="#393939"
+							stroke-miterlimit="10"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						/>
+						<path
+							d="M16.5 10.25V14.5C16.5 16 15.75 17 14 17H10C8.25 17 7.5 16 7.5 14.5V10.25C7.5 8.75 8.25 7.75 10 7.75H14C15.75 7.75 16.5 8.75 16.5 10.25Z"
+							stroke="#393939"
+							stroke-miterlimit="10"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						/>
+						<path
+							d="M13.8469 12.8496H13.8514"
+							stroke="#393939"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						/>
+						<path
+							d="M13.8469 14.3496H13.8514"
+							stroke="#393939"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						/>
+						<path
+							d="M11.9973 12.8496H12.0017"
+							stroke="#393939"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						/>
+						<path
+							d="M11.9973 14.3496H12.0017"
+							stroke="#393939"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						/>
+						<path
+							d="M10.1476 12.8496H10.1521"
+							stroke="#393939"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						/>
+						<path
+							d="M10.1476 14.3496H10.1521"
+							stroke="#393939"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						/>
+					</svg>
+					<span class="text-sm font-bold text-text-white">Build works start date</span>
+					<span class="text-xs font-medium text-text-white"
+						>{{ project?.buildWorksStartedAt | customDate}}</span
+					>
+				</div>
+				<div class="flex flex-col items-center">
+					<svg
+						class="mb-2"
+						width="24"
+						height="24"
+						viewBox="0 0 24 24"
+						fill="none"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<rect width="24" height="24" rx="12" fill="#E4FB96" />
+						<path
+							d="M17 12C17 14.76 14.76 17 12 17C9.24 17 7 14.76 7 12C7 9.24 9.24 7 12 7C14.76 7 17 9.24 17 12Z"
+							stroke="#393939"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						/>
+						<path
+							d="M13.8564 13.5889L12.3064 12.6639C12.0364 12.5039 11.8164 12.1189 11.8164 11.8039V9.75391"
+							stroke="#393939"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						/>
+					</svg>
+
+					<span class="text-sm font-bold text-text-white">Days since project started</span>
+					<span class="text-xs font-medium text-text-white"
+						>{{ project?.startedAt | customDate}}</span
+					>
+				</div>
+				<div class="flex flex-col items-center">
+					<svg
+						class="mb-2"
+						width="24"
+						height="24"
+						viewBox="0 0 24 24"
+						fill="none"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<rect width="24" height="24" rx="12" fill="#E4FB96" />
+						<mask id="path-2-inside-1_553_35921" fill="white">
+							<path
+								fill-rule="evenodd"
+								clip-rule="evenodd"
+								d="M12 7.375C9.44568 7.375 7.375 9.44568 7.375 12C7.375 14.5543 9.44568 16.625 12 16.625C14.5543 16.625 16.625 14.5543 16.625 12C16.625 9.44568 14.5543 7.375 12 7.375ZM6.625 12C6.625 9.03147 9.03147 6.625 12 6.625C14.9685 6.625 17.375 9.03147 17.375 12C17.375 14.9685 14.9685 17.375 12 17.375C9.03147 17.375 6.625 14.9685 6.625 12Z"
+							/>
+						</mask>
+						<path
+							fill-rule="evenodd"
+							clip-rule="evenodd"
+							d="M12 7.375C9.44568 7.375 7.375 9.44568 7.375 12C7.375 14.5543 9.44568 16.625 12 16.625C14.5543 16.625 16.625 14.5543 16.625 12C16.625 9.44568 14.5543 7.375 12 7.375ZM6.625 12C6.625 9.03147 9.03147 6.625 12 6.625C14.9685 6.625 17.375 9.03147 17.375 12C17.375 14.9685 14.9685 17.375 12 17.375C9.03147 17.375 6.625 14.9685 6.625 12Z"
+							fill="#6B6B6B"
+						/>
+						<path
+							d="M12 7.375V6.375C8.8934 6.375 6.375 8.8934 6.375 12H7.375H8.375C8.375 9.99797 9.99797 8.375 12 8.375V7.375ZM7.375 12H6.375C6.375 15.1066 8.8934 17.625 12 17.625V16.625V15.625C9.99797 15.625 8.375 14.002 8.375 12H7.375ZM12 16.625V17.625C15.1066 17.625 17.625 15.1066 17.625 12H16.625H15.625C15.625 14.002 14.002 15.625 12 15.625V16.625ZM16.625 12H17.625C17.625 8.8934 15.1066 6.375 12 6.375V7.375V8.375C14.002 8.375 15.625 9.99797 15.625 12H16.625ZM6.625 12H7.625C7.625 9.58375 9.58375 7.625 12 7.625V6.625V5.625C8.47919 5.625 5.625 8.47919 5.625 12H6.625ZM12 6.625V7.625C14.4163 7.625 16.375 9.58375 16.375 12H17.375H18.375C18.375 8.47919 15.5208 5.625 12 5.625V6.625ZM17.375 12H16.375C16.375 14.4163 14.4163 16.375 12 16.375V17.375V18.375C15.5208 18.375 18.375 15.5208 18.375 12H17.375ZM12 17.375V16.375C9.58375 16.375 7.625 14.4163 7.625 12H6.625H5.625C5.625 15.5208 8.47919 18.375 12 18.375V17.375Z"
+							fill="#393939"
+							mask="url(#path-2-inside-1_553_35921)"
+						/>
+						<mask id="path-4-inside-2_553_35921" fill="white">
+							<path
+								fill-rule="evenodd"
+								clip-rule="evenodd"
+								d="M14.0151 10.4848C14.1616 10.6313 14.1616 10.8687 14.0151 11.0151L11.5151 13.5151C11.3687 13.6616 11.1313 13.6616 10.9848 13.5151L9.98483 12.5151C9.83839 12.3687 9.83839 12.1313 9.98483 11.9848C10.1313 11.8384 10.3687 11.8384 10.5152 11.9848L11.25 12.7196L13.4848 10.4848C13.6313 10.3384 13.8687 10.3384 14.0151 10.4848Z"
+							/>
+						</mask>
+						<path
+							fill-rule="evenodd"
+							clip-rule="evenodd"
+							d="M14.0151 10.4848C14.1616 10.6313 14.1616 10.8687 14.0151 11.0151L11.5151 13.5151C11.3687 13.6616 11.1313 13.6616 10.9848 13.5151L9.98483 12.5151C9.83839 12.3687 9.83839 12.1313 9.98483 11.9848C10.1313 11.8384 10.3687 11.8384 10.5152 11.9848L11.25 12.7196L13.4848 10.4848C13.6313 10.3384 13.8687 10.3384 14.0151 10.4848Z"
+							fill="#6B6B6B"
+						/>
+						<path
+							d="M14.0151 11.0151L13.3081 10.308L13.308 10.308L14.0151 11.0151ZM11.5151 13.5151L10.808 12.808H10.808L11.5151 13.5151ZM10.9848 13.5151L10.2777 14.2223L10.2778 14.2223L10.9848 13.5151ZM9.98483 12.5151L9.27771 13.2222L9.27773 13.2223L9.98483 12.5151ZM10.5152 11.9848L9.80804 12.6919L9.80807 12.692L10.5152 11.9848ZM11.25 12.7196L10.5429 13.4268L11.25 14.1338L11.9571 13.4268L11.25 12.7196ZM13.4848 10.4848L12.7778 9.77771L12.7777 9.77772L13.4848 10.4848ZM14.0151 10.4848L13.3081 11.192C13.064 10.9479 13.0639 10.5521 13.3081 10.308L14.0151 11.0151L14.7222 11.7223C15.2593 11.1853 15.2592 10.3147 14.7222 9.77771L14.0151 10.4848ZM14.0151 11.0151L13.308 10.308L10.808 12.808L11.5151 13.5151L12.2223 14.2223L14.7223 11.7223L14.0151 11.0151ZM11.5151 13.5151L10.808 12.808C11.0521 12.5639 11.4479 12.564 11.6919 12.808L10.9848 13.5151L10.2778 14.2223C10.8147 14.7592 11.6853 14.7592 12.2223 14.2223L11.5151 13.5151ZM10.9848 13.5151L11.6919 12.808L10.6919 11.808L9.98483 12.5151L9.27773 13.2223L10.2777 14.2223L10.9848 13.5151ZM9.98483 12.5151L10.692 11.8081C10.936 12.0521 10.936 12.4479 10.692 12.6919L9.98483 11.9848L9.27771 11.2778C8.74076 11.8147 8.74076 12.6853 9.27771 13.2222L9.98483 12.5151ZM9.98483 11.9848L10.692 12.6919C10.4479 12.936 10.0521 12.936 9.80804 12.6919L10.5152 11.9848L11.2223 11.2778C10.6853 10.7408 9.81469 10.7408 9.27771 11.2778L9.98483 11.9848ZM10.5152 11.9848L9.80807 12.692L10.5429 13.4268L11.25 12.7196L11.9571 12.0125L11.2223 11.2777L10.5152 11.9848ZM11.25 12.7196L11.9571 13.4268L14.1919 11.1919L13.4848 10.4848L12.7777 9.77772L10.5429 12.0125L11.25 12.7196ZM13.4848 10.4848L14.1919 11.192C13.9479 11.436 13.5521 11.436 13.3081 11.192L14.0151 10.4848L14.7222 9.77771C14.1853 9.24076 13.3147 9.24076 12.7778 9.77771L13.4848 10.4848Z"
+							fill="#393939"
+							mask="url(#path-4-inside-2_553_35921)"
+						/>
+					</svg>
+					<span class="text-sm font-bold text-text-white">Estimated completion date</span>
+					<span class="text-xs font-medium text-text-white"
+						>{{ project?.estimatedCompletionDate | customDate}}</span
+					>
+				</div>
+			</div>
+		</div>
+		<div class="custom-box-light-no-graphics p-5 mb-4">
+			<div class="flex flex-row items-center gap-2.5">
+				<svg
+					width="56"
+					height="56"
+					viewBox="0 0 56 56"
+					fill="none"
+					xmlns="http://www.w3.org/2000/svg"
+				>
+					<rect width="56" height="56" rx="28" fill="white" />
+					<path
+						d="M29.5102 27.0758H26.4914C26.3602 27.0758 26.2344 27.0703 26.1031 27.0539C24.5172 26.857 23.3305 25.5117 23.3305 23.9148V23.0289C23.3305 21.432 24.5227 20.0867 26.1086 19.8898C26.2344 19.8734 26.3656 19.868 26.4969 19.868H33.5516C34.3063 19.868 34.9187 19.2555 34.9187 18.5008C34.9187 17.7461 34.3063 17.1336 33.5516 17.1336H28.843V15.3672C28.843 14.6125 28.2305 14 27.4758 14C26.7211 14 26.1086 14.6125 26.1086 15.3672V17.1445C23.0133 17.3523 20.6016 19.9227 20.6016 23.0289V23.9148C20.607 27.0211 23.0133 29.5914 26.1141 29.7992C26.2398 29.8102 26.3711 29.8102 26.5023 29.8102H29.5211C31.2656 29.7883 32.7039 31.1828 32.7258 32.9328C32.7477 34.6828 31.3531 36.1156 29.6031 36.1375C29.5758 36.1375 29.5484 36.1375 29.5211 36.1375H22.4664C21.7117 36.1375 21.0992 36.75 21.0992 37.5047C21.0992 38.2594 21.7117 38.8719 22.4664 38.8719H26.1195V40.6328C26.1195 41.3875 26.732 42 27.4867 42C28.2414 42 28.8539 41.3875 28.8539 40.6328V38.8719H29.5211C32.775 38.9047 35.4438 36.2906 35.4766 33.0312C35.5094 29.7773 32.8953 27.1086 29.6359 27.0758C29.5867 27.0758 29.5484 27.0758 29.5102 27.0758Z"
+						fill="#34C759"
+					/>
+				</svg>
+				<div class="flex flex-col justify-center items-start">
+					<h3 class="text-sm text-text-lightest">Total Contract Value (MYR)</h3>
+					<span class="text-xl font-medium"
+						>RM {{ project?.totalContractValue?.toLocaleString() }}</span
+					>
+				</div>
+			</div>
+		</div>
+		@if (project?.isHandler) {
+		<div class="custom-box-light-no-graphics p-5 mb-4">
+			<div class="flex flex-col lg:flex-row justify-between items-stretch relative">
+				<div class="absolute right-0 top-0">
+					<app-button
+						[label]="'View All'"
+						[colorScheme]="'primary'"
+						(onClick)="redirectToPayment()"
+					></app-button>
+				</div>
+				<div class="w-full lg:w-[55%] p-2">
+					<h2 class="font-bold text-xl">Payment Summary</h2>
+					<div class="flex flex-row flex-wrap items-center">
+						<div class="aspect-square w-full lg:w-1/2 min-w-[200px]">
+							<app-doughnut-chart [data]="chartData()"></app-doughnut-chart>
+						</div>
+						<div class="w-full lg:w-1/2 grow">
+							<div class="flex flex-row justify-start items-center gap-6 mb-6 flex-wrap">
+								<div class="flex flex-row items-center gap-2">
+									<div class="h-3 w-3 aspect-square rounded-full bg-positive"></div>
+									<span class="text-xs">Payment Received</span>
+								</div>
+								<div class="flex flex-row items-center gap-2">
+									<div class="h-3 w-3 aspect-square rounded-full bg-negative"></div>
+									<span class="text-xs">Payment Due</span>
+								</div>
+								<div class="flex flex-row items-center gap-2">
+									<div class="h-3 w-3 aspect-square rounded-full bg-yellow"></div>
+									<span class="text-xs">Payment Not Due</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="h-[1px] lg:h-[unset] w-[unset] lg:w-[1px] bg-border"></div>
+				<div class="w-full lg:w-[45%] p-2 flex flex-col justify-center">
+					<div class="aspect-[2]">
+						<app-half-doughnut-chart
+							[isPercentageDisplay]="true"
+							[data]="projectMarginChartData()"
+						></app-half-doughnut-chart>
+					</div>
+				</div>
+			</div>
+		</div>
+		}
+		<div class="custom-box-light-no-graphics p-5 mb-4">
+			<h2 class="font-bold text-xl mb-5">Design Shortcuts</h2>
+			<div class="flex flex-col justify-start items-stretch gap-3">
+				@for (file of project?.designShortcuts; track $index) {
+				<button
+					class="flex flex-row justify-between items-center gap-4 px-4 py-2.5 border border-border rounded-default bg-white"
+					(click)="openProjectAttachment(file.attachmentId)"
+				>
+					<div class="flex flex-row items-center gap-2.5">
+						@if (file.type === 'Documents') {
+						<svg
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							fill="none"
+							xmlns="http://www.w3.org/2000/svg"
+						>
+							<path
+								d="M6 22H18C18.5304 22 19.0391 21.7893 19.4142 21.4142C19.7893 21.0391 20 20.5304 20 20V8.55267C19.9858 8.02498 19.7771 7.52114 19.414 7.138L14.862 2.586C14.479 2.22313 13.9754 2.01446 13.448 2H6C5.46957 2 4.96086 2.21071 4.58579 2.58579C4.21071 2.96086 4 3.46957 4 4V20C4 20.5304 4.21071 21.0391 4.58579 21.4142C4.96086 21.7893 5.46957 22 6 22ZM17.724 7.33333H15.3333C15.1565 7.33333 14.987 7.2631 14.8619 7.13807C14.7369 7.01305 14.6667 6.84348 14.6667 6.66667V4.276L17.724 7.33333ZM5.33333 4C5.33333 3.82319 5.40357 3.65362 5.5286 3.5286C5.65362 3.40357 5.82319 3.33333 6 3.33333H13.3333V6.66667C13.3333 7.1971 13.544 7.70581 13.9191 8.08088C14.2942 8.45595 14.8029 8.66667 15.3333 8.66667H18.6667V20C18.6667 20.1768 18.5964 20.3464 18.4714 20.4714C18.3464 20.5964 18.1768 20.6667 18 20.6667H6C5.82319 20.6667 5.65362 20.5964 5.5286 20.4714C5.40357 20.3464 5.33333 20.1768 5.33333 20V4Z"
+								fill="black"
+							/>
+						</svg>
+
+						} @else {
+						<svg
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							fill="none"
+							xmlns="http://www.w3.org/2000/svg"
+						>
+							<g clip-path="url(#clip0_4033_42219)">
+								<g clip-path="url(#clip1_4033_42219)">
+									<path
+										d="M19.325 22H4.67888C3.96891 22 3.28803 21.718 2.78601 21.2159C2.28399 20.7139 2.00195 20.033 2.00195 19.3231V4.67692C2.00195 3.96696 2.28399 3.28607 2.78601 2.78405C3.28803 2.28203 3.96891 2 4.67888 2H19.325C20.035 2 20.7159 2.28203 21.2179 2.78405C21.7199 3.28607 22.002 3.96696 22.002 4.67692V19.3231C22.002 20.033 21.7199 20.7139 21.2179 21.2159C20.7159 21.718 20.035 22 19.325 22ZM4.67888 3.53846C4.37694 3.53846 4.08737 3.65841 3.87386 3.87191C3.66036 4.08541 3.54041 4.37498 3.54041 4.67692V19.3231C3.54041 19.625 3.66036 19.9146 3.87386 20.1281C4.08737 20.3416 4.37694 20.4615 4.67888 20.4615H19.325C19.627 20.4615 19.9165 20.3416 20.13 20.1281C20.3435 19.9146 20.4635 19.625 20.4635 19.3231V4.67692C20.4635 4.37498 20.3435 4.08541 20.13 3.87191C19.9165 3.65841 19.627 3.53846 19.325 3.53846H4.67888Z"
+										fill="black"
+									/>
+									<path
+										d="M2.76919 18.9998C2.6584 18.9995 2.54896 18.9766 2.44816 18.9326C2.34737 18.8885 2.25753 18.8245 2.18465 18.7446C2.11904 18.6706 2.06937 18.5849 2.03849 18.4925C2.00761 18.4 1.99613 18.3026 2.00471 18.2059C2.01329 18.1092 2.04176 18.0151 2.08848 17.9289C2.1352 17.8428 2.19925 17.7663 2.27694 17.704L7.52756 13.463C7.91958 13.1462 8.42137 12.9816 8.93393 13.0016C9.4465 13.0216 9.93263 13.2248 10.2964 13.571L12.7884 15.9565C12.8813 16.0326 12.9995 16.0744 13.1217 16.0744C13.2439 16.0744 13.3621 16.0326 13.455 15.9565L15.8752 14.2778C16.2339 14.0135 16.6737 13.8702 17.1263 13.8702C17.5789 13.8702 18.0188 14.0135 18.3775 14.2778L21.7104 16.8204C21.7898 16.881 21.856 16.956 21.9052 17.0411C21.9544 17.1262 21.9856 17.2197 21.997 17.3164C22.0085 17.413 21.9999 17.5108 21.9718 17.6043C21.9438 17.6977 21.8967 17.785 21.8334 17.8611C21.7701 17.9371 21.6918 18.0005 21.6029 18.0476C21.5141 18.0947 21.4163 18.1245 21.3154 18.1355C21.2145 18.1464 21.1123 18.1382 21.0146 18.1113C20.917 18.0845 20.8259 18.0395 20.7464 17.9789L17.4237 15.4264C17.3341 15.3603 17.2241 15.3245 17.111 15.3245C16.9978 15.3245 16.8878 15.3603 16.7982 15.4264L14.378 17.2229C13.984 17.5061 13.4968 17.6441 13.0053 17.6116C12.5138 17.5792 12.051 17.3785 11.7014 17.0462L9.2094 14.6116C9.11518 14.5302 8.99277 14.4851 8.86585 14.4851C8.73893 14.4851 8.61652 14.5302 8.5223 14.6116L3.26143 18.833C3.12406 18.9441 2.94903 19.0035 2.76919 18.9998Z"
+										fill="black"
+									/>
+									<path
+										d="M15.002 12C14.4086 12 13.8286 11.8241 13.3352 11.4944C12.8419 11.1648 12.4574 10.6962 12.2303 10.1481C12.0033 9.59987 11.9438 8.99667 12.0596 8.41473C12.1754 7.83279 12.4611 7.29824 12.8806 6.87868C13.3002 6.45912 13.8347 6.1734 14.4167 6.05765C14.9986 5.94189 15.6018 6.0013 16.15 6.22836C16.6982 6.45543 17.1667 6.83994 17.4964 7.33329C17.826 7.82664 18.002 8.40666 18.002 9C18.002 9.79565 17.6859 10.5587 17.1233 11.1213C16.5607 11.6839 15.7976 12 15.002 12ZM15.002 7.63636C14.7323 7.63636 14.4686 7.71634 14.2444 7.86618C14.0201 8.01602 13.8453 8.22899 13.7421 8.47816C13.6389 8.72733 13.6119 9.00151 13.6645 9.26603C13.7171 9.53055 13.847 9.77353 14.0377 9.96424C14.2284 10.1549 14.4714 10.2848 14.7359 10.3374C15.0004 10.3901 15.2746 10.363 15.5238 10.2598C15.773 10.1566 15.9859 9.98184 16.1358 9.7576C16.2856 9.53335 16.3656 9.2697 16.3656 9C16.3656 8.63834 16.2219 8.2915 15.9662 8.03576C15.7105 7.78003 15.3636 7.63636 15.002 7.63636Z"
+										fill="black"
+									/>
+								</g>
+							</g>
+							<defs>
+								<clipPath id="clip0_4033_42219">
+									<rect width="24" height="24" fill="white" />
+								</clipPath>
+								<clipPath id="clip1_4033_42219">
+									<rect width="24" height="24" fill="white" />
+								</clipPath>
+							</defs>
+						</svg>
+
+						} {{ file.name }}
+					</div>
+					<svg
+						width="16"
+						height="16"
+						viewBox="0 0 16 16"
+						fill="none"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<path
+							d="M11.354 8.35403L6.35403 13.354C6.30757 13.4005 6.25242 13.4373 6.19173 13.4625C6.13103 13.4876 6.06598 13.5006 6.00028 13.5006C5.93458 13.5006 5.86953 13.4876 5.80883 13.4625C5.74813 13.4373 5.69298 13.4005 5.64653 13.354C5.60007 13.3076 5.56322 13.2524 5.53808 13.1917C5.51294 13.131 5.5 13.066 5.5 13.0003C5.5 12.9346 5.51294 12.8695 5.53808 12.8088C5.56322 12.7481 5.60007 12.693 5.64653 12.6465L10.2934 8.00028L5.64653 3.35403C5.55271 3.26021 5.5 3.13296 5.5 3.00028C5.5 2.8676 5.55271 2.74035 5.64653 2.64653C5.74035 2.55271 5.8676 2.5 6.00028 2.5C6.13296 2.5 6.26021 2.55271 6.35403 2.64653L11.354 7.64653C11.4005 7.69296 11.4374 7.74811 11.4626 7.80881C11.4877 7.86951 11.5007 7.93457 11.5007 8.00028C11.5007 8.06599 11.4877 8.13105 11.4626 8.19175C11.4374 8.25245 11.4005 8.30759 11.354 8.35403Z"
+							fill="#393939"
+						/>
+					</svg>
+				</button>
+				}
+			</div>
+		</div>
+	</div>
+	<div class="col-span-6 md:col-span-2">
+		<div class="custom-box-light-no-graphics p-5 mb-4 flex flex-col justify-start items-start">
+			<span class="font-medium text-text-lighter text-sm mb-1">{{ project?.projectCode }}</span>
+			<span class="font-bold text-text text-xl mb-2">{{ project?.projectName }}</span>
+			<div class="flex justify-start items-center gap-3 mb-2">
+				<svg
+					width="24"
+					height="24"
+					viewBox="0 0 24 24"
+					fill="none"
+					xmlns="http://www.w3.org/2000/svg"
+				>
+					<rect width="24" height="24" rx="12" fill="#393939" />
+					<path
+						d="M12 6.75C10.9064 6.75124 9.85787 7.18624 9.08455 7.95955C8.31124 8.73287 7.87624 9.78136 7.875 10.875C7.875 14.4047 11.625 17.0705 11.7848 17.182C11.8479 17.2262 11.923 17.2499 12 17.2499C12.077 17.2499 12.1521 17.2262 12.2152 17.182C12.375 17.0705 16.125 14.4047 16.125 10.875C16.1238 9.78136 15.6888 8.73287 14.9154 7.95955C14.1421 7.18624 13.0936 6.75124 12 6.75ZM12 9.375C12.2967 9.375 12.5867 9.46297 12.8334 9.6278C13.08 9.79262 13.2723 10.0269 13.3858 10.301C13.4994 10.5751 13.5291 10.8767 13.4712 11.1676C13.4133 11.4586 13.2704 11.7259 13.0607 11.9357C12.8509 12.1454 12.5836 12.2883 12.2926 12.3462C12.0017 12.4041 11.7001 12.3744 11.426 12.2608C11.1519 12.1473 10.9176 11.955 10.7528 11.7084C10.588 11.4617 10.5 11.1717 10.5 10.875C10.5 10.4772 10.658 10.0956 10.9393 9.81434C11.2206 9.53304 11.6022 9.375 12 9.375Z"
+						fill="#FFFFFF"
+					/>
+				</svg>
+
+				<span class="font-medium text-text-lighter text-sm">{{ project?.address }}</span>
+			</div>
+			<div class="flex justify-start items-center gap-3 mb-3.5">
+				<svg
+					width="24"
+					height="24"
+					viewBox="0 0 24 24"
+					fill="none"
+					xmlns="http://www.w3.org/2000/svg"
+				>
+					<rect width="24" height="24" rx="12" fill="#393939" />
+					<path
+						d="M15.75 7.5H14.625V7.125C14.625 7.02554 14.5855 6.93016 14.5152 6.85983C14.4448 6.78951 14.3495 6.75 14.25 6.75C14.1505 6.75 14.0552 6.78951 13.9848 6.85983C13.9145 6.93016 13.875 7.02554 13.875 7.125V7.5H10.125V7.125C10.125 7.02554 10.0855 6.93016 10.0152 6.85983C9.94484 6.78951 9.84946 6.75 9.75 6.75C9.65054 6.75 9.55516 6.78951 9.48484 6.85983C9.41451 6.93016 9.375 7.02554 9.375 7.125V7.5H8.25C8.05109 7.5 7.86032 7.57902 7.71967 7.71967C7.57902 7.86032 7.5 8.05109 7.5 8.25V15.75C7.5 15.9489 7.57902 16.1397 7.71967 16.2803C7.86032 16.421 8.05109 16.5 8.25 16.5H15.75C15.9489 16.5 16.1397 16.421 16.2803 16.2803C16.421 16.1397 16.5 15.9489 16.5 15.75V8.25C16.5 8.05109 16.421 7.86032 16.2803 7.71967C16.1397 7.57902 15.9489 7.5 15.75 7.5ZM15.75 9.75H8.25V8.25H9.375V8.625C9.375 8.72446 9.41451 8.81984 9.48484 8.89016C9.55516 8.96049 9.65054 9 9.75 9C9.84946 9 9.94484 8.96049 10.0152 8.89016C10.0855 8.81984 10.125 8.72446 10.125 8.625V8.25H13.875V8.625C13.875 8.72446 13.9145 8.81984 13.9848 8.89016C14.0552 8.96049 14.1505 9 14.25 9C14.3495 9 14.4448 8.96049 14.5152 8.89016C14.5855 8.81984 14.625 8.72446 14.625 8.625V8.25H15.75V9.75Z"
+						fill="#FFFFFF"
+					/>
+				</svg>
+				<span class="font-medium text-text-lighter text-sm"
+					>{{ project?.startedAt | customDate}}</span
+				>
+			</div>
+			<div class="flex flex-row justify-between items-stretch gap-2 w-full">
+				<app-avatar-group [avatars]="avatarGroup" [size]="'md'"></app-avatar-group>
+				@if (project?.isHandler) {
+				<button
+					(click)="openManageHandlerModal()"
+					class="cursor-pointer aspect-square rounded-full flex flex-row justify-center items-center bg-primary w-8 h-8 p-2"
+				>
+					<svg class="w-full" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path
+							d="M18 9C18 9.19891 17.921 9.38968 17.7803 9.53033C17.6397 9.67098 17.4489 9.75 17.25 9.75H9.75V17.25C9.75 17.4489 9.67098 17.6397 9.53033 17.7803C9.38968 17.921 9.19891 18 9 18C8.80109 18 8.61032 17.921 8.46967 17.7803C8.32902 17.6397 8.25 17.4489 8.25 17.25V9.75H0.75C0.551088 9.75 0.360322 9.67098 0.21967 9.53033C0.0790178 9.38968 0 9.19891 0 9C0 8.80109 0.0790178 8.61032 0.21967 8.46967C0.360322 8.32902 0.551088 8.25 0.75 8.25H8.25V0.75C8.25 0.551088 8.32902 0.360322 8.46967 0.21967C8.61032 0.0790178 8.80109 0 9 0C9.19891 0 9.38968 0.0790178 9.53033 0.21967C9.67098 0.360322 9.75 0.551088 9.75 0.75V8.25H17.25C17.4489 8.25 17.6397 8.32902 17.7803 8.46967C17.921 8.61032 18 8.80109 18 9Z"
+							fill="white"
+						/>
+					</svg>
+				</button>
+				}
+			</div>
+		</div>
+		<div class="custom-box-light-no-graphics p-5 mb-4">
+			<div class="flex flex-row justify-between items-center gap-2 mb-2">
+				<span class="font-bold text-text text-xl">Construction Progress</span>
+			</div>
+			<div class="max-h-[500px] overflow-y-auto no-scrollbar">
+				@if (project?.constructionProgress?.length) {
+				@for (item of project?.constructionProgress; track $index) {
+				<app-vertical-timeline
+					[isLast]="$index === (project?.constructionProgress?.length || 0) - 1"
+				>
+					<div #content>
+						<div class="text-sm font-bold mb-1.5">
+							{{ projectFormTypeDescription[item.type] }}
+						</div>
+						<div class="text-xs font-medium text-text-lightest mb-3">
+							{{ item.date | customDate:'d MMM y, h:mm a' }} by {{ item.createdBy }}
+						</div>
+						@if (item.documentUrl && item.documentName) {
+						<button
+							type="button"
+							class="flex flex-row items-center w-fit gap-2 rounded-3 border border-border p-1 pr-2 bg-white"
+							(click)="openConstructionProgressDocument(item.documentUrl)"
+						>
+							<img src="assets/images/files.svg" alt="Document" class="w-8 h-8" />
+							<span class="text-xs text-start">{{ item.documentName }}</span>
+						</button>
+						}
+					</div>
+				</app-vertical-timeline>
+				}
+				} @else {
+				<div class="text-sm text-text-lightest">No construction progress yet.</div>
+				}
+			</div>
+			<div>
+				<app-button
+					[label]="'View More'"
+					[colorScheme]="'primary'"
+					[type]="'button'"
+					[paddingSize]="'full'"
+					[fullWidth]="false"
+					(onClick)="redirectToConstructionProgress()"
+
+				></app-button>
+			</div>
+		</div>
+	</div>
+</div>

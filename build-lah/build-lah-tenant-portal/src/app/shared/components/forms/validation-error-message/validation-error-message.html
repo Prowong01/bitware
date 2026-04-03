@@ -1,0 +1,42 @@
+@if (showFormError) { @if (control.dirty && control.errors?.['required']) {
+<small class="form-text text-[red]">{{ 'Field is required' }}.</small>
+} @if (control.dirty && control.errors?.['minlength']) {
+<small class="form-text text-[red]">
+	{{ `Minimum ${control.errors?.['minlength'].requiredLength} digits` }}.
+</small>
+} @if (control.dirty && control.errors?.['maxlength']) {
+<small class="form-text text-[red]">
+	{{ `Maximum ${control.errors?.['maxlength'].requiredLength} digits` }}.
+</small>
+} @if (control.dirty && (control.errors?.['emailInvalidFormat'] || control.errors?.['email'])) {
+<small class="form-text text-[red]">{{ 'Please enter a valid email address' }}.</small>
+} @if (control.dirty && control.errors?.['min']) {
+<small class="form-text text-[red]"
+	>{{ `Value must be at least ${control.errors?.['min'].min}` }}.</small
+>
+} @if (control.dirty && control.errors?.['max']) {
+<small class="form-text text-[red]"
+	>{{ `Value must not exceed ${control.errors?.['max'].max}` }}.</small
+>
+} @if (control.dirty && control.errors?.['passwordInvalidFormat']) {
+<small class="form-text text-[red]"
+	>{{ 'Passwords must be at least 8 characters long, consisting 1 uppercase letter, 1 lowercase
+	letter, 1 number and 1 special character' }}.</small
+>
+} @if (control.dirty && control.errors?.['notMatching']) {
+<small class="form-text text-[red]">{{ 'Passwords must match' }}.</small>
+} @if (control.dirty && control.errors?.['requireCheckboxToBeChecked']) {
+<small class="form-text text-[red]">{{ 'Field is required' }}.</small>
+} @if (control.dirty && control.errors?.['phoneInvalidFormat']) {
+<small class="form-text text-[red]">{{ 'Phone number is invalid for that country code' }}.</small>
+} @if (control.dirty && control.errors?.['accountExists']) {
+<small class="form-text text-[red]">{{ 'Account already exists' }}.</small>
+} @if (control.dirty && control.errors?.['tenantExists']) {
+<small class="form-text text-[red]">{{ 'Tenant already exists' }}.</small>
+} @if (control.dirty && control.errors?.['icInvalidFormat']) {
+<small class="form-text text-[red]">{{ 'Identification number format is invalid' }}.</small>
+} @if (control.dirty && control.errors?.['maxFileSize']) {
+<small class="form-text text-[red]">{{ 'File size exceeds maximum limit' }}.</small>
+} @if (control.dirty && control.errors?.['maxFileCount']) {
+<small class="form-text text-[red]">{{ 'File count exceeds maximum limit' }}.</small>
+} }

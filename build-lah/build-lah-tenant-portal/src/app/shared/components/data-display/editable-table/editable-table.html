@@ -1,0 +1,390 @@
+<div class="font-default mb-4 w-full rounded-large overflow-x-auto no-scrollbar">
+	<table class="w-full">
+		<thead>
+			<tr class="rounded-t-large">
+				@if (withMultipleSelection) {
+				<th class="px-4 py-3 font-normal text-sm border-b border-text-white w-10"></th>
+				} @if (withNumbering) {
+				<th class="px-4 py-3 font-normal text-sm border-b border-text-white text-text-light w-10">
+					No
+				</th>
+				} @for (header of headers; track $index) {
+				<th class="px-4 py-3 font-normal text-sm border-b border-text-white text-text-light">
+					<div>{{header.label}}</div>
+				</th>
+				}
+			</tr>
+		</thead>
+		<tbody>
+			@if(data.length === 0) {
+			<tr>
+				<td
+					class="px-4 py-3 font-normal text-sm text-center text-text-light"
+					[attr.colspan]="(withMultipleSelection ? 1 : 0) + (withNumbering ? 1 : 0) + headers.length"
+				>
+					<div class="flex flex-col justify-center items-center gap-5 py-10">
+						<svg
+							width="128"
+							height="102"
+							viewBox="0 0 128 102"
+							fill="none"
+							xmlns="http://www.w3.org/2000/svg"
+						>
+							<path
+								fill-rule="evenodd"
+								clip-rule="evenodd"
+								d="M114.587 35.6875H13.2891V82.6325C13.2891 84.8737 14.7544 86.8481 16.8992 87.4885C27.077 90.5434 55.7054 99.148 62.4861 101.189C63.4319 101.469 64.4444 101.469 65.4036 101.189C72.1843 99.148 100.813 90.5568 110.99 87.4885C113.135 86.8481 114.601 84.8737 114.601 82.6325V35.6875H114.587Z"
+								fill="url(#paint0_linear_81_25355)"
+							/>
+							<path
+								fill-rule="evenodd"
+								clip-rule="evenodd"
+								d="M114.587 35.6875H63.9378C63.9378 35.6875 63.4449 101.403 63.9378 101.403C64.4307 101.403 64.9236 101.336 65.3899 101.189C72.1706 99.148 100.799 90.5568 110.977 87.4885C113.122 86.8481 114.587 84.8737 114.587 82.6325V35.6875Z"
+								fill="url(#paint1_linear_81_25355)"
+							/>
+							<path
+								fill-rule="evenodd"
+								clip-rule="evenodd"
+								d="M63.9383 52.1379L13.2892 35.6758C13.2892 35.6758 4.40362 48.8695 0.433749 54.7526C-0.00586736 55.4196 -0.125763 56.2468 0.140671 56.9938C0.407105 57.7409 0.99326 58.3279 1.7526 58.5813C11.3709 61.7163 39.8527 70.9746 47.3261 73.4026C48.3919 73.7494 49.5775 73.3492 50.2036 72.4154C53.6007 67.3994 63.9383 52.1246 63.9383 52.1246V52.1379Z"
+								fill="url(#paint2_linear_81_25355)"
+							/>
+							<path
+								fill-rule="evenodd"
+								clip-rule="evenodd"
+								d="M114.588 35.6875L63.9385 52.1496C63.9385 52.1496 74.2761 67.4244 77.6731 72.4404C78.3126 73.3743 79.4849 73.7745 80.5506 73.4276C88.0241 70.9997 116.506 61.7281 126.124 58.6064C126.883 58.3529 127.483 57.7659 127.736 57.0189C127.989 56.2718 127.883 55.4314 127.443 54.7777C123.473 48.8812 114.588 35.7008 114.588 35.7008V35.6875Z"
+								fill="url(#paint3_linear_81_25355)"
+							/>
+							<path
+								fill-rule="evenodd"
+								clip-rule="evenodd"
+								d="M51.6821 1.12251C51.0427 0.188674 49.8703 -0.211542 48.8046 0.13531C41.3445 2.56327 12.8493 11.8349 3.23107 14.9699C2.47173 15.21 1.87226 15.797 1.61915 16.5574C1.36603 17.3178 1.47261 18.1449 1.91222 18.7986C5.57569 24.2282 13.289 35.6876 13.289 35.6876L63.9381 19.1721C63.9381 19.1721 54.8393 5.77832 51.6821 1.10916V1.12251Z"
+								fill="url(#paint4_linear_81_25355)"
+							/>
+							<path
+								fill-rule="evenodd"
+								clip-rule="evenodd"
+								d="M125.977 18.7869C126.417 18.1332 126.537 17.2927 126.27 16.5457C126.004 15.7986 125.417 15.2116 124.658 14.9582C115.04 11.8232 86.5448 2.55155 79.0846 0.123592C78.0189 -0.22326 76.8466 0.176951 76.2071 1.11078C73.0499 5.7666 63.9512 19.1737 63.9512 19.1737L114.6 35.6892C114.6 35.6892 122.327 24.2298 125.977 18.8002V18.7869Z"
+								fill="url(#paint5_linear_81_25355)"
+							/>
+							<path
+								fill-rule="evenodd"
+								clip-rule="evenodd"
+								d="M114.587 35.6873L63.9382 19.1719L13.2891 35.6873L63.9382 52.1495L114.587 35.6873Z"
+								fill="url(#paint6_linear_81_25355)"
+							/>
+							<path
+								fill-rule="evenodd"
+								clip-rule="evenodd"
+								d="M63.9382 52.1361V19.1719L13.2891 35.6873L63.9382 52.1495V52.1361Z"
+								fill="url(#paint7_linear_81_25355)"
+							/>
+							<defs>
+								<linearGradient
+									id="paint0_linear_81_25355"
+									x1="15.0608"
+									y1="66.0664"
+									x2="113.109"
+									y2="66.0664"
+									gradientUnits="userSpaceOnUse"
+								>
+									<stop stop-color="#CADCF0" />
+									<stop offset="1" stop-color="#A4BBDB" />
+								</linearGradient>
+								<linearGradient
+									id="paint1_linear_81_25355"
+									x1="60.2497"
+									y1="66.0664"
+									x2="111.626"
+									y2="66.0664"
+									gradientUnits="userSpaceOnUse"
+								>
+									<stop stop-color="#A4BBDB" />
+									<stop offset="1" stop-color="#8DA3BE" />
+								</linearGradient>
+								<linearGradient
+									id="paint2_linear_81_25355"
+									x1="-27682.8"
+									y1="-27861.8"
+									x2="-27657.2"
+									y2="-27811.6"
+									gradientUnits="userSpaceOnUse"
+								>
+									<stop stop-color="#E9F3FC" />
+									<stop offset="1" stop-color="#CADCF0" />
+								</linearGradient>
+								<linearGradient
+									id="paint3_linear_81_25355"
+									x1="-12023.9"
+									y1="-710.105"
+									x2="-11963.8"
+									y2="-683.441"
+									gradientUnits="userSpaceOnUse"
+								>
+									<stop stop-color="#E9F3FC" />
+									<stop offset="1" stop-color="#CADCF0" />
+								</linearGradient>
+								<linearGradient
+									id="paint4_linear_81_25355"
+									x1="10661.5"
+									y1="-3438.49"
+									x2="10673.5"
+									y2="-3479.08"
+									gradientUnits="userSpaceOnUse"
+								>
+									<stop stop-color="#E9F3FC" />
+									<stop offset="1" stop-color="#CADCF0" />
+								</linearGradient>
+								<linearGradient
+									id="paint5_linear_81_25355"
+									x1="-32969.1"
+									y1="-30262.6"
+									x2="-32946.2"
+									y2="-30210.6"
+									gradientUnits="userSpaceOnUse"
+								>
+									<stop stop-color="#E9F3FC" />
+									<stop offset="1" stop-color="#CADCF0" />
+								</linearGradient>
+								<linearGradient
+									id="paint6_linear_81_25355"
+									x1="452706"
+									y1="36.221"
+									x2="453132"
+									y2="36.221"
+									gradientUnits="userSpaceOnUse"
+								>
+									<stop stop-color="#95ABC8" />
+									<stop offset="1" stop-color="#A4BBDB" />
+								</linearGradient>
+								<linearGradient
+									id="paint7_linear_81_25355"
+									x1="33.6993"
+									y1="16.9768"
+									x2="34.8059"
+									y2="58.3504"
+									gradientUnits="userSpaceOnUse"
+								>
+									<stop stop-color="#A4BBDB" />
+									<stop offset="1" stop-color="#8DA3BE" />
+								</linearGradient>
+							</defs>
+						</svg>
+						<span class="text-sm text-text-lighter">No data found</span>
+					</div>
+				</td>
+			</tr>
+			} @for (item of data; track $index) {
+			<tr>
+				@if (withMultipleSelection) {
+				<td class="px-4 py-3 font-normal text-sm">
+					<div class="checkbox-container">
+						<input type="checkbox" (change)="onCheckboxChange(item)" />
+						<span class="checkmark"></span>
+					</div>
+				</td>
+				} @if (withNumbering) {
+				<td class="px-4 py-3 font-normal text-sm text-text-light">{{ $index + 1 }}</td>
+				} @for (header of headers; track $index) { @if(header.type ==
+				EditableTableInputType.enumTag) {
+				<td class="w-24 px-4 py-3 font-normal text-sm text-text-light">
+					@if (header.isEditable) {
+					<app-tag-dropdown-menu
+						[options]="header.tagSelectOptions"
+						[patchIndex]="getTagPatchIndex(item, header)"
+						(select)="selectItem($event, item, header)"
+						[fullWidth]="true"
+						[isRoundedFull]="false"
+						[withPlaceholder]="false"
+						[withBorder]="false"
+						[paddingSize]="'small'"
+					></app-tag-dropdown-menu>
+					} @else {
+					<app-tag
+						[text]="header.enumDescription[item[header.key]]"
+						[color]="getTagColor(header, header.enumDescription[item[header.key]])"
+					></app-tag>
+					}
+				</td>
+				} @else if (header.type == EditableTableInputType.enum) {
+				<td class="w-24 px-4 py-3 text-sm text-nowrap">
+					@if (header.isEditable) {
+					<app-dropdown-menu
+						[options]="header.selectOptions"
+						[patchIndex]="getPatchIndex(item, header)"
+						(select)="selectItem($event, item, header)"
+						[fullWidth]="true"
+						[isRoundedFull]="false"
+						[withPlaceholder]="false"
+						[withBorder]="false"
+						[paddingSize]="'small'"
+					></app-dropdown-menu>
+					} @else { {{ header.enumDescription[item[header.key]] }} }
+				</td>
+				} @else if (header.type == EditableTableInputType.boolean) {
+				<td class="w-24 px-4 py-3 text-sm text-nowrap">
+					@if (header.isEditable) {
+					<div class="flex">
+						<div class="checkbox-container cursor-default">
+							<input type="checkbox" [checked]="item[header.key]" />
+							<span class="checkmark"></span>
+						</div>
+					</div>
+					} @else {
+					<div class="flex">
+						<div class="checkbox-container cursor-default">
+							<input type="checkbox" [checked]="item[header.key]" disabled />
+							<span class="checkmark"></span>
+						</div>
+					</div>
+					}
+				</td>
+				} @else if (header.type == EditableTableInputType.date) {
+				<td class="w-24 px-4 py-3 text-sm text-nowrap">
+					@if (header.isEditable) {
+					<app-datepicker
+						[label]="'Select Date'"
+						[fullWidth]="true"
+						[patchData]="getPatchDate(item, header)"
+						[isRoundedFull]="false"
+						[withBorder]="false"
+						[paddingSize]="'small'"
+						(select)="onDateSelect($event, item, header)"
+					></app-datepicker>
+					} @else {{{ formatTableData(header, item[header.key]) }}}
+				</td>
+
+				} @else if (header.type == EditableTableInputType.currency) {
+				<td class="w-24 px-4 py-3 text-sm text-nowrap">
+					@if (header.isEditable) {@if (item[header.key].isInput) {
+					<div class="rounded-default p-2 border border-border">
+						<input
+							type="number"
+							class="w-full text-sm text-text bg-[transparent]"
+							[(ngModel)]="item[header.key].value"
+							(blur)="onConfirmEdit(item, header)"
+							(keyup.enter)="onConfirmEdit(item, header)"
+						/>
+					</div>
+					} @else {<button class="w-full text-left" (click)="item[header.key].isInput = true">
+						{{ formatTableData(header, item[header.key].value) }}</button
+					>}} @else { {{ formatTableData(header, item[header.key]) }} }
+				</td>
+				} @else if (header.type == EditableTableInputType.number) {
+				<td class="w-24 px-4 py-3 text-sm text-nowrap">
+					@if (header.isEditable) {@if (item[header.key].isInput) {
+					<div class="rounded-default p-2 border border-border">
+						<input
+							type="number"
+							class="w-full text-sm text-text bg-[transparent]"
+							[(ngModel)]="item[header.key].value"
+							(blur)="onConfirmEdit(item, header)"
+							(keyup.enter)="onConfirmEdit(item, header)"
+						/>
+					</div>
+					} @else {<button class="w-full text-left" (click)="item[header.key].isInput = true">
+						{{ formatTableData(header, item[header.key].value) }}</button
+					>}} @else { {{ formatTableData(header, item[header.key]) }} }
+				</td>
+				} @else if (header.type == EditableTableInputType.long) {
+				<td class="w-52 px-4 py-3 text-sm text-nowrap">
+					@if (header.isEditable) {@if (item[header.key].isInput) {
+					<div class="rounded-default p-2 border border-border">
+						<textarea
+							class="w-full text-sm text-text bg-[transparent]"
+							[(ngModel)]="item[header.key].value"
+							(blur)="onConfirmEdit(item, header)"
+							(keyup.enter)="onConfirmEdit(item, header)"
+						></textarea>
+					</div>
+					} @else {<button class="w-full text-left" (click)="item[header.key].isInput = true">
+						{{ formatTableData(header, item[header.key].value) }}</button
+					>}} @else { {{ formatTableData(header, item[header.key]) }} }
+				</td>
+				} @else {
+				<td class="w-24 px-4 py-3 text-sm text-nowrap">
+					@if (header.isEditable) {@if (item[header.key].isInput) {
+					<div class="rounded-default p-2 border border-border">
+						<input
+							type="text"
+							class="w-full text-sm text-text bg-[transparent]"
+							[(ngModel)]="item[header.key].value"
+							(blur)="onConfirmEdit(item, header)"
+							(keyup.enter)="onConfirmEdit(item, header)"
+						/>
+					</div>
+					} @else {<button class="w-full text-left" (click)="item[header.key].isInput = true">
+						{{ formatTableData(header, item[header.key].value) }}</button
+					>}} @else { {{ formatTableData(header, item[header.key]) }} }
+				</td>
+				} }
+			</tr>
+			}
+		</tbody>
+	</table>
+</div>
+<div class="font-default flex flex-row justify-end items-center gap-4 text-sm">
+	<div class="text-text-lightest">
+		{{ totalItems > 0 ? (currentPage - 1) * pageSize + 1 : 0 }} - {{ Math.min(currentPage *
+		pageSize, totalItems) }} of {{ totalItems }} items
+	</div>
+	<div class="flex flex-row justify-center items-center gap-2">
+		@if (caretLeftMarkup()) {
+		<button
+			class="w-3 h-3 text-text"
+			[class.text-text-lightest]="currentPage === 1"
+			[innerHTML]="caretLeftMarkup()"
+			(click)="currentPage -= 1; changePage()"
+			[disabled]="currentPage === 1"
+		></button>
+		}
+		<div class="text-text-lightest flex flex-row justify-center items-center gap-2">
+			<input
+				class="text-text relative aspect-square py-2 text-center rounded-[.5rem]"
+				type="number"
+				[max]="totalPages"
+				[min]="1"
+				[(ngModel)]="currentPage"
+				(ngModelChange)="changePage()"
+			/>
+			<span>/</span>
+			<span>{{ totalPages }}</span>
+		</div>
+		@if (caretRightMarkup()) {
+		<button
+			class="w-3 h-3 text-text"
+			[class.text-text-lightest]="currentPage === totalPages"
+			[innerHTML]="caretRightMarkup()"
+			(click)="currentPage += 1; changePage()"
+			[disabled]="currentPage === totalPages"
+		></button>
+		}
+	</div>
+	@if (!isPaginationDisabled) {
+	<div>
+		<details class="relative" [id]="'pagination-' + tableTitle">
+			<summary
+				tabindex="0"
+				role="button"
+				class="flex flex-row justify-center items-center gap-2 bg-text-white border border-border rounded-[.5rem] py-2 px-3"
+			>
+				<span>{{ pageSize }} / page</span>
+				<div class="w-3 h-3 text-text-lightest" [innerHTML]="caretDownMarkup()"></div>
+			</summary>
+			<div
+				class="w-full absolute bottom-[110%] z-10 rounded-[.5rem] bg-text-white border border-border"
+			>
+				<ul>
+					@for (size of pageSizeOptions; track size) {
+					<li
+						class="cursor-pointer text-center first:rounded-t-[.5rem] last:rounded-b-[.5rem] p-2 hover:bg-secondary text-nowrap"
+						(click)="changePageSize(size)"
+					>
+						{{ size }} / page
+					</li>
+					}
+				</ul>
+			</div>
+		</details>
+	</div>
+	}
+</div>

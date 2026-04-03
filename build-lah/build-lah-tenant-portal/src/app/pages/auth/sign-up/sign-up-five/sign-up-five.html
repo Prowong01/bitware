@@ -1,0 +1,91 @@
+<form
+	class="flex flex-row justify-between items-start gap-y-8 flex-wrap"
+	action="submit"
+	[formGroup]="form"
+	(ngSubmit)="onSubmit()"
+>
+	<div class="w-1/2 grow min-w-80 px-4">
+		<h2 class="font-medium text-2xl mb-8">Enter your billing address</h2>
+		<div class="mb-6">
+			<app-form-input
+				[label]="'Address'"
+				[type]="FormInputType.Text"
+				[placeholder]="'Enter your address'"
+				[showFormError]="showFormError"
+				[customFormControl]="getFormControlFromFormGroup(form, 'address')"
+				[customFormControlName]="'address'"
+				[required]="true"
+			></app-form-input>
+		</div>
+		<div class="mb-6">
+			<app-form-input
+				[type]="FormInputType.Select"
+				[label]="'Country'"
+				[dropdownOptions]="formattedCountries"
+				[placeholder]="'Select your country'"
+				[showFormError]="showFormError"
+				[customFormControl]="getFormControlFromFormGroup(form, 'country')"
+				[customFormControlName]="'country'"
+				[required]="true"
+				(select)="selectCountry($event)"
+			></app-form-input>
+		</div>
+		<div class="mb-6">
+			<app-form-input
+				[type]="FormInputType.Select"
+				[label]="'State'"
+				[dropdownOptions]="formattedStates"
+				[placeholder]="'Select your state'"
+				[showFormError]="showFormError"
+				[customFormControl]="getFormControlFromFormGroup(form, 'state')"
+				[customFormControlName]="'state'"
+				[required]="true"
+				(select)="selectState($event)"
+			></app-form-input>
+		</div>
+		<div class="mb-6">
+			<app-form-input
+				[label]="'Postcode'"
+				[type]="FormInputType.Text"
+				[placeholder]="'Enter your postcode'"
+				[showFormError]="showFormError"
+				[customFormControl]="getFormControlFromFormGroup(form, 'postcode')"
+				[customFormControlName]="'postcode'"
+				[required]="true"
+			></app-form-input>
+		</div>
+		<div>
+			<app-form-input
+				[type]="FormInputType.Select"
+				[label]="'City'"
+				[dropdownOptions]="formattedCities"
+				[placeholder]="'Select your city'"
+				[showFormError]="showFormError"
+				[customFormControl]="getFormControlFromFormGroup(form, 'city')"
+				[customFormControlName]="'city'"
+				[required]="true"
+			></app-form-input>
+		</div>
+	</div>
+	<div class="w-1/2 grow min-w-80 px-4">
+		<h2 class="font-medium text-2xl mb-8">Review your plan</h2>
+		<h2 class="font-semibold text-2xl text-text-primary mb-2 font-title">BuildLah</h2>
+		<h3 class="font-medium text-[32px] text-[#3C3FD4] font-title mb-2">{{ stepFourData.name }}</h3>
+		<div class="mb-8"></div>
+		<div
+			class="py-8 mb-6 border-top border-border flex flex-row justify-between items-center gap-5"
+		>
+			<span>Total</span>
+			<span>MYR {{ stepFourData.adminPrice }} / month</span>
+		</div>
+		<div>
+			<app-button
+				[label]="'Pay Now'"
+				[fullWidth]="true"
+				[colorScheme]="'primary'"
+				[type]="'submit'"
+				[loading]="isLoading"
+			></app-button>
+		</div>
+	</div>
+</form>

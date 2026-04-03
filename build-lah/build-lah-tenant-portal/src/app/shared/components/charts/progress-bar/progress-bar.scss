@@ -1,0 +1,60 @@
+::ng-deep .type-one-progress-bar {
+    border-radius: 9999px;
+    background-color: var(--color-text-light);
+    padding: 2px;
+}
+
+::ng-deep .type-one-progress-bar .progress-bar {
+    border-radius: 9999px;
+    background-color: var(--color-secondary);
+}
+
+::ng-deep .type-two-progress-bar {
+    box-shadow: 0px 4px 4px 0px #00000040 inset;
+}
+
+::ng-deep .type-two-progress-bar .progress-bar {
+    border-radius: 9999px;
+    background-color: var(--color-secondary);
+    z-index: 5;
+}
+
+::ng-deep .type-three-progress-bar {
+    
+    background-color: #E3E3F1;
+}
+
+::ng-deep .type-three-progress-bar .progress-bar {
+    border-radius: 9999px;
+    background-color: #8C77E9;
+}
+
+::ng-deep .type-one-progress-bar:before,
+::ng-deep .type-two-progress-bar:before,
+::ng-deep .type-three-progress-bar:before {
+    border-radius: 9999px !important;
+}
+
+ngb-progressbar {
+    overflow: visible;
+}
+
+::ng-deep .progress-bar {
+    position: relative;
+    overflow: visible;
+}
+
+::ng-deep .progress-bar span {
+    position: absolute;
+    top: -1.5rem;
+    right: 0;
+    transform: translateX(50%);
+    color: var(--color-secondary);
+    font-family: var(--default-font-family);
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.progress-percentage-buffer {
+    margin-top: 1.5rem;
+}

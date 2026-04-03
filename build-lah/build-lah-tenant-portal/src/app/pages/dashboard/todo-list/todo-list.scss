@@ -1,0 +1,53 @@
+.todo-list-header {
+	background: var(--color-purple);
+}
+
+.action-menu-btn {
+	background: none;
+	border: none;
+	cursor: pointer;
+	padding: 2px;
+	border-radius: 4px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	&:hover {
+		background-color: var(--color-background);
+	}
+}
+
+.checkbox-container {
+	display: flex;
+	align-items: center;
+	position: relative;
+	cursor: pointer;
+
+	input[type='checkbox'] {
+		appearance: none;
+		width: 18px;
+		height: 18px;
+		border: 2px solid var(--color-border);
+		border-radius: 50%;
+		cursor: pointer;
+		position: relative;
+		transition: all 0.2s ease;
+
+		&:checked {
+			background-color: var(--color-primary);
+			border-color: var(--color-primary);
+
+			&::after {
+				content: '';
+				position: absolute;
+				left: 4px;
+				top: 1px;
+				width: 5px;
+				height: 9px;
+				border: solid white;
+				border-width: 0 2px 2px 0;
+				transform: rotate(45deg);
+			}
+		}
+	}
+}

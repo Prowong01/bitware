@@ -1,0 +1,1 @@
+ALTER TABLE `packages` ADD `is_most_popular` boolean DEFAULT false NOT NULL;

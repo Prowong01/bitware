@@ -1,0 +1,88 @@
+<app-breadcrumb [items]="breadcrumbItems"></app-breadcrumb>
+<div class="grid grid-cols md:grid-cols-2 gap-5">
+	<div class="default-container overflow-y-hidden">
+		<div class="flex flex-row justify-between items-center gap-5 mb-6">
+			<h1 class="font-medium text-xl">{{ data().contactPerson }}</h1>
+			<app-button
+				[label]="'Edit Vendor'"
+				[colorScheme]="'tertiary'"
+				[type]="'button'"
+				(onClick)="openEditPopup()"
+			></app-button>
+		</div>
+		<app-meta-data [data]="metaData"></app-meta-data>
+	</div>
+	<div class="default-container">
+		<app-comments
+			[title]="'Feedback Logs'"
+			[data]="feedbacks()"
+			[customFormControl]="newComment"
+			[customFormControlName]="'newComment'"
+			[isLoading]="isAddingCommentLoading"
+			[showFormError]=""
+			(addEmitter)="submitComment()"
+		></app-comments>
+	</div>
+	<div class="default-container md:col-span-2">
+		<div class="flex flex-row justify-between items-center gap-5 mb-6 flex-wrap">
+			<app-tab [tabNames]="tabNames" (tabSelected)="selectedTab.set($event)"></app-tab>
+			<div class="button-group">
+				@if (selectedTab() == 0) {
+				<app-form-input
+					[label]="'Search Catalogues'"
+					[placeholder]="'Search Catalogues'"
+					[type]="FormInputType.Text"
+					[withLabel]="false"
+					[isRoundedFull]="true"
+					[customFormControl]="catalogueSearchTerm"
+				></app-form-input>
+				<app-file-explorer-switch
+					[currentView]="catalogueView"
+					(switchView)="switchView($event)"
+				></app-file-explorer-switch>
+				<app-button
+					[label]="'Create Catalogue'"
+					[colorScheme]="'tertiary'"
+					[type]="'button'"
+					[usage]="'add'"
+					(onClick)="onOpenCreate()"
+				></app-button>
+				} @if (selectedTab() == 1) {
+				<app-button
+					[label]="'Filter'"
+					[usage]="'filter'"
+					[colorScheme]="'tertiary'"
+					[type]="'button'"
+					(onClick)="toggleFilter()"
+				></app-button>
+				} @if (selectedTab() == 2) {
+				<app-button
+					[label]="'Filter'"
+					[usage]="'filter'"
+					[colorScheme]="'tertiary'"
+					[type]="'button'"
+					(onClick)="toggleFilter()"
+				></app-button>
+				}
+			</div>
+		</div>
+		@if (selectedTab() == 0) {
+		<app-catalogue-explorer
+			#catalogueExplorer
+			[vendorId]="data().id"
+			[viewMode]="catalogueView"
+			[searchString]="catalogueSearchTerm"
+		></app-catalogue-explorer>
+		} @else if (selectedTab() == 1) {
+		<app-vendor-details-projects
+			[vendorId]="vendorId"
+			[showFilter]="showProjectFilters"
+		></app-vendor-details-projects>
+		} @else if (selectedTab() == 2) {
+		<app-vendor-details-invoice
+			[vendorId]="vendorId"
+			[showFilter]="showInvoiceFilters"
+		></app-vendor-details-invoice>
+		}
+	</div>
+</div>

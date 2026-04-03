@@ -1,0 +1,17 @@
+<div
+  class="rounded-default px-4 py-6 flex flex-col justify-center items-start gap-4 font-default flex-wrap h-full min-w-fit"
+  [class.custom-box-dark-no-graphics]="colorScheme === 'dark'"
+  [class.custom-box-light-no-graphics]="colorScheme === 'light'">
+    <div class="stats-title text-sm font-medium" [class.text-white]="colorScheme === 'dark'">{{ title }}</div>
+    <div class="flex flex-row justify-start items-center gap-2 flex-wrap">
+        <div class="stats-value text-xl font-bold" [class.text-green]="colorScheme === 'dark'">{{ isValuePercentage ? (value | percentage) : value.toLocaleString() }}</div>
+        @if (percentageChange !== 0) {
+            <div class="stats-percentage-change !text-primary flex flex-row justify-center items-center gap-1" [class.text-text-green]="percentageChange > 0" [class.text-text-red]="percentageChange < 0">
+                @if (svgMarkup()) {
+                    <div [innerHTML]="svgMarkup()" class="h-3.5 w-3.5"></div>
+                }
+                <span class="font-bold">{{ percentageChange | percentage }}</span>
+            </div>
+        }
+    </div>
+</div>

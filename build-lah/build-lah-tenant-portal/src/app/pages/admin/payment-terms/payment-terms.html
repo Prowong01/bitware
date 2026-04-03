@@ -1,0 +1,58 @@
+<div class="max-w-[800px] mx-auto">
+    <div class="flex flex-row justify-between items-center gap-5 mb-6">
+        <h1 class="page-title mb-0">Payment Terms</h1>
+        <app-button
+            [label]="'Add Payment Term'"
+            [usage]="'add'"
+            [colorScheme]="'primary'"
+            (onClick)="onOpenCreate()"
+        ></app-button>
+    </div>
+    <div class="flex flex-col justify-start items-stretch p-5 w-full bg-white rounded-default">
+        @for (term of paymentTerms(); let i = $index; track $index) {
+            <div class="w-full flex flex-row justify-between items-stretch gap-5 min-h-[120px] border-t border-border first:border-none p-3">
+                <div class="flex flex-col justify-between items-start gap-4">
+                    <div>
+                        <h2 class="text-text font-medium test-sm">{{ term.name }}</h2>
+                        <p class="text-text-lightest text-sm">{{ getStagePercentages(term.stages) }}</p>
+                    </div>
+                    @if (!term.isDefault) {
+                        <app-button
+                            [label]="'Mark as Default'"
+                            [colorScheme]="'tertiary'"
+                            (onClick)="onMarkAsDefault(term.id)"
+                        ></app-button>
+                    }                    
+                </div>
+                <div class="flex flex-col items-end" [class.justify-between]="term.isDefault" [class.justify-end]="!term.isDefault" >
+                    @if (term.isDefault) {
+                        <app-tag
+                            [text]="'Default'"
+                            [color]="TagColor.blue"
+                        ></app-tag>
+                    }
+                    <div class="button-group">
+                        <app-button
+                            [label]="'Edit'"
+                            [colorScheme]="'tertiary'"
+                            (onClick)="onOpenEdit(term.id)"
+                        ></app-button>
+                        <app-button
+                            [label]="'Duplicate'"
+                            [colorScheme]="'tertiary'"
+                            [loading]="isDuplicateLoading"
+                            (onClick)="onDuplicate(term.id)"
+                        ></app-button>
+                        <app-button
+                            [label]="'Delete'"
+                            [customBackground]="'transparent'"
+                            [customTextColor]="'var(--color-text-red)'"
+                            [customBorder]="'solid 1px var(--color-text-red)'"
+                            (onClick)="onOpenDelete(term.id)"
+                        ></app-button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,114 @@
+{
+  "kind": "collectionType",
+  "collectionName": "homepage_carousels",
+  "info": {
+    "singularName": "homepage-carousel",
+    "pluralName": "homepage-carousels",
+    "displayName": "Homepage Carousel",
+    "description": "Homepage carousel slides. Recommended: 2-6 slides per country. Desktop: 1440x720px, Mobile: 393x480px."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "desktopMedia": {
+      "type": "media",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images",
+        "videos"
+      ]
+    },
+    "mobileMedia": {
+      "type": "media",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images",
+        "videos"
+      ]
+    },
+    "buttonText": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "maxLength": 20,
+      "required": false
+    },
+    "buttonLink": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      },
+      "required": false
+    },
+    "sortOrder": {
+      "type": "integer",
+      "required": false,
+      "default": 0
+    },
+    "country": {
+      "type": "enumeration",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      },
+      "required": true,
+      "default": "MY",
+      "enum": [
+        "MY",
+        "SG"
+      ]
+    },
+    "buttonColor": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      },
+      "default": "#FFFFFF"
+    },
+    "isAutoColor": {
+      "type": "boolean",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      },
+      "required": true,
+      "default": true
+    },
+    "buttonTextColor": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      },
+      "default": "#000000"
+    }
+  }
+}

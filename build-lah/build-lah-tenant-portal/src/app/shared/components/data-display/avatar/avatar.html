@@ -1,0 +1,11 @@
+@if (imageUrl) {
+<div class="rounded-full overflow-hidden w-6 h-6 bg-white border border-white">
+	<img [src]="imageUrl" class="w-full h-full object-contain" alt="" />
+</div>
+} @else {
+<div class="bg-[#B3B3B3] h-6 w-6 rounded-full border border-white">
+	<span class="font-medium text-xs text-text flex justify-center items-center h-full w-full">
+		{{ userName[0] }}
+	</span>
+</div>
+}

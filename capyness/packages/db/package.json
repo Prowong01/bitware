@@ -1,0 +1,23 @@
+{
+  "name": "@capyness/db",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "types": "index.ts",
+  "exports": {
+    ".": {
+      "import": "./index.ts"
+    }
+  },
+  "scripts": {
+    "db:push": "cd /packages/db && npx drizzle-kit push"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.19",
+    "drizzle-kit": "^0.31.1",
+    "tsx": "^4.19.4"
+  },
+  "dependencies": {
+    "date-fns": "^4.1.0",
+    "date-fns-tz": "^3.2.0"
+  }
+}

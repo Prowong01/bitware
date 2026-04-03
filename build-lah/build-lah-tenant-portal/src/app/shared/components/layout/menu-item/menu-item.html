@@ -1,0 +1,25 @@
+<div class="flex flex-row justify-start items-center gap-2 menu text-sm" [class.is-menu-active]="activeMenuItem === menuItem.name" (click)="clickEmitter.emit(menuItem)">
+    @if (activeMenuItem === menuItem.name && menuItem.activeIcon) {
+        <img class="w-4 h-4" [src]="menuItem.activeIcon" alt="">
+    } @else if (menuItem.icon) {
+        <img class="w-4 h-4" [src]="menuItem.icon" alt="">
+    }
+    <span [class.font-bold]="activeMenuItem === menuItem.name">{{ menuItem.name }}</span>
+</div>
+@if (menuItem.subMenu && menuItem.subMenu.length > 0) {
+    <div class="flex flex-row items-stretch w-full">
+        <div class="px-4 py-2">
+            <div class="h-full border-text-lightest border-x"></div>
+        </div>
+        @for (subItem of menuItem.subMenu; track subItem.name) {
+            <div class="flex flex-row justify-start items-center gap-2 menu text-sm" [class.is-menu-active]="activeMenuItem === subItem.name" (click)="clickEmitter.emit(subItem)">
+                @if (activeMenuItem === subItem.name && subItem.activeIcon) {
+                    <img class="w-4 h-4" [src]="subItem.activeIcon" alt="">
+                } @else if (subItem.icon) {
+                    <img class="w-4 h-4" [src]="subItem.icon" alt="">
+                }
+                <span [class.font-bold]="activeMenuItem === subItem.name">{{ subItem.name }}</span>
+            </div>
+        }
+    </div>
+}

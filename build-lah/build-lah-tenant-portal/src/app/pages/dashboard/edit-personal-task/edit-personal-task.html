@@ -1,0 +1,15 @@
+<app-popup-header [title]="'Edit Task'"></app-popup-header>
+<div class="popup-content">
+	<app-form-input
+		[label]="'Task Name'"
+		[placeholder]="'Enter Task Name'"
+		[customFormControl]="taskNameControl"
+		[showFormError]="showFormError"
+	></app-form-input>
+</div>
+<app-popup-footer
+	[type]="'edit'"
+	[loading]="isLoading"
+	(editEmitter)="onEdit()"
+	(openDeleteEmitter)="onOpenDelete()"
+></app-popup-footer>

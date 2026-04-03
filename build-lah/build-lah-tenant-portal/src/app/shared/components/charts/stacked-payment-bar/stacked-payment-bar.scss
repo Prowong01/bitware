@@ -1,0 +1,90 @@
+::ng-deep .stacked-bar {
+    border-radius: 9999px;
+    box-shadow: 0px 4px 4px 0px #00000040 inset;
+}
+
+::ng-deep .stacked-bar .progress-bar {
+    position: relative;
+    overflow: visible;
+    border-top-right-radius: 9999px;
+    border-bottom-right-radius: 9999px;
+}
+
+::ng-deep .progress-bar {
+    background-color: white;
+}
+
+::ng-deep .positive-bar .progress-bar {
+    background-color: var(--color-positive);
+    z-index: 3;
+}
+
+::ng-deep .negative-bar .progress-bar {
+    background-color: var(--color-negative);
+    z-index: 2;
+}
+
+::ng-deep .pending-bar .progress-bar {
+    background-color: var(--color-yellow);
+    z-index: 1;
+}
+
+::ng-deep .stacked-bar .progress-bar:before {
+    content: "";
+    position: absolute;
+    left: -0.75rem;
+    height: 100%;
+    width: 0.75rem;
+}
+
+::ng-deep .positive-bar .progress-bar:before {
+    background-color: var(--color-positive);
+}
+
+::ng-deep .negative-bar .progress-bar:before {
+    background-color: var(--color-negative);
+}
+
+::ng-deep .pending-bar .progress-bar:before {
+    background-color: var(--color-yellow);
+}
+
+// ngb-progressbar {
+//     overflow: visible;
+// }
+
+// ::ng-deep .progress-bar {
+//     position: relative;
+//     overflow: visible;
+// }
+
+::ng-deep .popover {
+    font-family: var(--default-font-family);
+    border-radius: var(--border-radius-default);
+    width: fit-content;
+    padding-block: .5rem;
+    padding-inline: 1rem;
+    border: 1px solid #FFFFFF;
+    box-shadow: var(--shadow-custom);
+    background-color: var(--color-background);
+    overflow: hidden;
+}
+
+::ng-deep .popover-header {
+    // border-radius: var(--border-radius-large);
+    border: none;
+    background-color: transparent;
+    font-weight: 700;
+    font-size: 12px;
+    color: #606060;
+    text-wrap: nowrap;
+    padding: 0;
+}
+
+::ng-deep .popover-body {
+    font-weight: 700;
+    font-size: 12px;
+    color: black;
+    text-wrap: nowrap;
+    padding: 0;
+}

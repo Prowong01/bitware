@@ -1,0 +1,49 @@
+<div class="grid grid-cols-12 gap-5">
+	<div class="col-span-12 lg:col-span-8 border border-border default-container">
+		<app-comments
+			[title]="'Project Comments'"
+			[data]="comments()"
+			[isMentionEnabled]="true"
+			[customFormControl]="getFormControlFromFormGroup(commentForm, 'comment')"
+			[customFormControlName]="'comment'"
+			[customMentionFormControl]="getFormControlFromFormGroup(commentForm, 'mentionedUserIds')"
+			[customMentionFormControlName]="'mentionedUserIds'"
+			[isMentionEnabled]="true"
+			[isLoading]="isAddingCommentLoading()"
+			[isEditAllowed]="project?.isHandler"
+			[userDropdownOptions]="userDropdownOptions"
+			(addEmitter)="onAddComment()"
+		></app-comments>
+	</div>
+	<div
+		class="col-span-12 lg:col-span-4 border border-border default-container max-h-[500px] overflow-y-auto no-scrollbar"
+	>
+		@for (log of activityLogs(); track $index) {
+		<app-vertical-timeline [isLast]="$index === activityLogs().length - 1">
+			<div #content>
+				<div class="text-sm font-bold mb-1.5">{{ log.description }}</div>
+				<div class="text-xs font-medium text-text-lightest mb-3">
+					{{ log.timestamp | customDate:'d MMM y, h:mm a' }}
+				</div>
+				<div
+					class="flex flex-row items-center w-fit gap-2 rounded-full border border-border p-1 pr-2"
+				>
+					<app-avatar [imageUrl]="null" [userName]="log.userName"></app-avatar>
+					<span class="text-sm font-bold">{{ log.userName }}</span>
+				</div>
+			</div>
+		</app-vertical-timeline>
+		}
+		<div id="activity-log-sentinel" class="opacity-0 h-1"></div>
+	</div>
+
+	@for (taskBoard of taskBoards(); track $index) {
+	<div class="col-span-12 md:col-span-6 lg:col-span-4 xl:col-span-3">
+		<app-task-board
+			[data]="taskBoard"
+			[isActionsAllowed]="project?.isHandler"
+			(refreshEmitter)="fetchTaskBoards()"
+		></app-task-board>
+	</div>
+	}
+</div>

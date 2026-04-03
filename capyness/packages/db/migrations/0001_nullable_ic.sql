@@ -1,0 +1,1 @@
+ALTER TABLE `clients` MODIFY COLUMN `ic` varchar(50);

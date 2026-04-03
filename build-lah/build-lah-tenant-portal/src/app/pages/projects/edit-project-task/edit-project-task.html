@@ -1,0 +1,52 @@
+<app-popup-header [title]="'Task'"></app-popup-header>
+<div class="popup-content">
+	<form [formGroup]="form" (ngSubmit)="onSave()">
+		<app-form-input
+			[type]="FormInputType.Text"
+			[label]="'Task Name'"
+			[placeholder]="'Enter Task Name'"
+			[customFormControl]="getFormControlFromFormGroup(form, 'taskName')"
+			[customFormControlName]="'taskName'"
+			[showFormError]="showFormError"
+		></app-form-input>
+		<div class="mb-6"></div>
+		<div class="grid grid-cols-2 gap-5 mb-6">
+			<app-form-input
+				[type]="FormInputType.Date"
+				[label]="'Due Date'"
+				[customFormControl]="getFormControlFromFormGroup(form, 'dueDate')"
+				[customFormControlName]="'dueDate'"
+				[showFormError]="showFormError"
+				[placeholder]="'Select Due Date'"
+				[showFormError]="showFormError"
+				[patchDate]="patchDate()"
+			></app-form-input>
+			<app-form-input
+				[type]="FormInputType.Time"
+				[label]="'Due Time'"
+				[customFormControl]="getFormControlFromFormGroup(form, 'dueTime')"
+				[customFormControlName]="'dueTime'"
+				[showFormError]="showFormError"
+				[placeholder]="'Select Due Time'"
+				[showFormError]="showFormError"
+				[patchTime]="patchTime()"
+			></app-form-input>
+		</div>
+		<app-form-input
+			[label]="'Assignees'"
+			[placeholder]="'Please Select'"
+			[dropdownOptions]="userDropdownOptions"
+			[type]="FormInputType.MultiSelect"
+			[customFormControl]="getFormControlFromFormGroup(form, 'assigneeUserIds')"
+			[customFormControlName]="'assigneeUserIds'"
+			[showFormError]="showFormError"
+			[patchData]="assigneePatchData()"
+		></app-form-input>
+	</form>
+</div>
+<app-popup-footer
+	[type]="'edit'"
+	[loading]="isLoading"
+	(editEmitter)="onSave()"
+	(openDeleteEmitter)="onOpenDelete()"
+></app-popup-footer>

@@ -1,0 +1,10 @@
+<div id="auth-layout" class="default-background h-screen flex justify-center items-center relative">
+	<div>
+		<div
+			class="font-default auth-container bg-white shadow-custom"
+			[class.product-showcase-max-width]="isProductSignUpPage()"
+		>
+			<router-outlet></router-outlet>
+		</div>
+	</div>
+</div>

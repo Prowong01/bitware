@@ -1,0 +1,28 @@
+{
+  "kind": "collectionType",
+  "collectionName": "peri_peri_discount_views",
+  "info": {
+    "singularName": "peri-peri-discount-view",
+    "pluralName": "peri-peri-discount-views",
+    "displayName": "Peri Peri Discount View"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "isOn": {
+      "type": "boolean",
+      "required": true,
+      "default": false
+    },
+    "country": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "MY",
+        "SG"
+      ]
+    }
+  }
+}

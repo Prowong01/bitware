@@ -1,0 +1,7 @@
+.default-breadcrumb {
+    @apply text-text-lightest text-sm;
+}
+
+.active-breadcrumb {
+    @apply text-text text-sm font-medium
+}

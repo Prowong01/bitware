@@ -1,0 +1,20 @@
+<div class="text-sm">
+    <div class="text-text-lightest flex flex-row justify-start items-center gap-2.5 cursor-pointer mb-4" (click)="expandCollapse()">
+        <span class="font-medium">{{ groupName }}</span>
+        @if (isExpanded && caretUpMarkup) {
+            <div class="w-2.5 h-2.5" [innerHTML]="caretUpMarkup()"></div>
+        } @else if (!isExpanded && caretDownMarkup) {
+            <div class="w-2.5 h-2.5" [innerHTML]="caretDownMarkup()"></div>
+        }
+    </div>
+    <div [id]="'menu-' + groupName" class="overflow-hidden transition-all duration-500 ease-in-out flex flex-row items-stretch">
+        <div class="px-4 py-2">
+            <div class="h-full border-text-lightest border-x"></div>
+        </div>
+        <div>
+            @for (item of items; track item.name) {
+                <app-menu-item [menuItem]="item" [activeMenuItem]="activeMenuItem" (clickEmitter)="clickEmitter.emit($event)"></app-menu-item>
+            }
+        </div>
+    </div>
+</div>

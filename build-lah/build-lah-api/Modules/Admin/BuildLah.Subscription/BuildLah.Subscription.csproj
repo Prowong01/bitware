@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Folder Include="Dtos\Validators\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.5" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="9.0.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BaseModules\BuildLah.AzureDatabaseService\BuildLah.AzureDatabaseService.csproj" />
+    <ProjectReference Include="..\..\..\BaseModules\BuildLah.CacheServices\BuildLah.CacheServices.csproj" />
+    <ProjectReference Include="..\..\..\BaseModules\BuildLah.Jwt\BuildLah.Jwt.csproj" />
+    <ProjectReference Include="..\..\..\Commons\BuildLah.Commons\BuildLah.Commons.csproj" />
+    <ProjectReference Include="..\..\..\Databases\BuildLah.Data.Core\BuildLah.Data.Core.csproj" />
+    <ProjectReference Include="..\BuildLah.Product\BuildLah.Product.csproj" />
+  </ItemGroup>
+
+</Project>

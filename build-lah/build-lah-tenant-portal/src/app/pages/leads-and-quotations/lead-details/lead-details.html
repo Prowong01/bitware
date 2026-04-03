@@ -1,0 +1,153 @@
+<app-breadcrumb [items]="breadcrumbItems"></app-breadcrumb>
+<div class="grid lg:grid-cols-3 gap-5">
+	<div class="default-container">
+		<div class="flex justify-between items-center gap-5 mb-4 flex-wrap">
+			<div class="flex items-center gap-4 flex-wrap">
+				<h1 class="font-medium text-xl">{{ data()?.client?.name }}</h1>
+				<app-tag
+					[text]="LeadStatusDescription[data()?.status]"
+					[color]="getLeadStatusTagColor(data()?.status)"
+				></app-tag>
+			</div>
+			<div class="button-group">
+				<app-button
+					[label]="'Edit Client'"
+					[colorScheme]="'tertiary'"
+					[type]="'button'"
+					(onClick)="openEditPopup()"
+				></app-button>
+				<app-button
+					[label]="'Close Project'"
+					[colorScheme]="'tertiary'"
+					[type]="'button'"
+					(onClick)="openConfirmPopup()"
+				></app-button>
+			</div>
+		</div>
+		<app-meta-data [data]="metaData"></app-meta-data>
+	</div>
+	<div class="default-container md:col-span-2">
+		<div class="flex flex-row justify-between items-center gap-5 mb-6">
+			<h2 class="text-xl font-medium">Quotations</h2>
+			<div class="button-group">
+				<app-button
+					[label]="'Export'"
+					[usage]="'export'"
+					[colorScheme]="'tertiary'"
+					[type]="'button'"
+					(onClick)="exportQuotations()"
+				></app-button>
+				<app-button
+					[label]="'Add Quotation'"
+					[usage]="'add'"
+					[colorScheme]="'primary'"
+					[type]="'button'"
+					(onClick)="redirectToAddQuotationPage()"
+				></app-button>
+			</div>
+		</div>
+		<div class="">
+			<app-table
+				[withNumbering]="true"
+				[headers]="quotationHeaders"
+				[onRowClick]="onQuotationRowClick"
+				[isRowClickable]="true"
+				[data]="quotations"
+				[currentPage]="quotationCurrentPage()"
+				[totalItems]="quotationTotalItems()"
+				[pageSize]="quotationItemsPerPage()"
+				(pageChangeEmitter)="onQuotationPageChange($event)"
+				(pageSizeChangeEmitter)="onQuotationPageSizeChange($event)"
+				(sortChangeEmitter)="onQuotationSortChange($event)"
+			></app-table>
+		</div>
+	</div>
+	<div class="default-container md:col-span-3">
+		<div class="flex flex-row justify-between items-center gap-5 mb-6 flex-wrap">
+			<app-tab [tabNames]="tabNames" (tabSelected)="selectedTab.set($event)"></app-tab>
+			<div class="button-group">
+				@if (selectedTab() == 0) {
+				<app-button
+					[label]="'Filter'"
+					[usage]="'filter'"
+					[colorScheme]="'tertiary'"
+					[type]="'button'"
+					(onClick)="toggleFilter()"
+				></app-button>
+				} @if (selectedTab() == 1) {
+				<app-form-input
+					[label]="'Search Photos'"
+					[placeholder]="'Search Photos'"
+					[type]="FormInputType.Text"
+					[withLabel]="false"
+					[isRoundedFull]="true"
+					[customFormControl]="photoSearchTerm"
+				></app-form-input>
+				<app-file-explorer-switch
+					[currentView]="photoView"
+					(switchView)="switchView($event)"
+				></app-file-explorer-switch>
+				<app-button
+					[label]="'Create Folder'"
+					[colorScheme]="'tertiary'"
+					[type]="'button'"
+					[usage]="'add'"
+					(onClick)="openCreateFolderPopup()"
+				></app-button>
+				} @if (selectedTab() == 2) {
+				<app-form-input
+					[label]="'Search Files'"
+					[placeholder]="'Search Files'"
+					[type]="FormInputType.Text"
+					[withLabel]="false"
+					[isRoundedFull]="true"
+					[customFormControl]="fileSearchTerm"
+				></app-form-input>
+				<app-file-explorer-switch
+					[currentView]="fileView"
+					(switchView)="switchView($event)"
+				></app-file-explorer-switch>
+				<app-button
+					[label]="'Create Folder'"
+					[colorScheme]="'tertiary'"
+					[type]="'button'"
+					[usage]="'add'"
+					(onClick)="openCreateFolderPopup()"
+				></app-button>
+				}
+				<app-button
+					[label]="selectedTab() == 0 ? 'Add Activity' : selectedTab() == 1 ? 'Add Photos' : 'Add Files'"
+					[colorScheme]="'primary'"
+					[type]="'button'"
+					[usage]="'add'"
+					(onClick)="openCreatePopup()"
+				></app-button>
+			</div>
+		</div>
+		@if (selectedTab() == 0) {
+		<app-lead-activity
+			#leadActivityComponent
+			[showFilter]="showLeadActivityFilter()"
+			[leadId]="leadId"
+		></app-lead-activity>
+		} @else if (selectedTab() == 1) {
+		<app-file-explorer
+			#photoExplorer
+			[referenceId]="leadId"
+			[module]="AttachmentModule.Lead"
+			[viewMode]="photoView"
+			[contentCategory]="AttachmentContentCategory.Photos"
+			[searchString]="photoSearchTerm"
+		></app-file-explorer>
+		} @else if (selectedTab() == 2) {
+		<app-file-explorer
+			#fileExplorer
+			[referenceId]="leadId"
+			[module]="AttachmentModule.Lead"
+			[viewMode]="fileView"
+			[contentCategory]="AttachmentContentCategory.Documents"
+			[searchString]="fileSearchTerm"
+		></app-file-explorer>
+		}
+	</div>
+</div>

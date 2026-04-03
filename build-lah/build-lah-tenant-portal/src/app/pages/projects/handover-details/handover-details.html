@@ -1,0 +1,74 @@
+<app-breadcrumb [items]="breadcrumbItems()"></app-breadcrumb>
+<div class="default-container">
+	<h1 class="page-title">Handover Details</h1>
+	<div>
+		<form [formGroup]="form" class="pointer-events-none">
+			<div class="grid grid-cols-2 gap-5 mb-6">
+				<app-form-input
+					[label]="'Client Name'"
+					[placeholder]="'Enter Client Name'"
+					[type]="FormInputType.Text"
+					[showFormError]="false"
+					[customFormControl]="getFormControlFromFormGroup(form, 'clientName')"
+					[customFormControlName]="'clientName'"
+				></app-form-input>
+				<app-form-input
+					[label]="'Contact Name'"
+					[placeholder]="'Enter Contact Name'"
+					[type]="FormInputType.Text"
+					[showFormError]="false"
+					[customFormControl]="getFormControlFromFormGroup(form, 'contactName')"
+					[customFormControlName]="'contactName'"
+				></app-form-input>
+			</div>
+			<app-form-input
+				[label]="'Contact Address'"
+				[placeholder]="'Enter Contact Address'"
+				[type]="FormInputType.Long"
+				[showFormError]="false"
+				[customFormControl]="getFormControlFromFormGroup(form, 'contactAddress')"
+				[customFormControlName]="'contactAddress'"
+			></app-form-input>
+			<div class="mb-6"></div>
+			<div class="grid grid-cols-2 gap-5 mb-6">
+				<app-form-input
+					[label]="'Required Working Days'"
+					[placeholder]="'Enter Required Working Days'"
+					[type]="FormInputType.Number"
+					[showFormError]="false"
+					[customFormControl]="getFormControlFromFormGroup(form, 'requiredWorkingDays')"
+					[customFormControlName]="'requiredWorkingDays'"
+				></app-form-input>
+				<app-form-input
+					[label]="'Project Code'"
+					[placeholder]="'Enter Project Code'"
+					[type]="FormInputType.Text"
+					[showFormError]="false"
+					[customFormControl]="getFormControlFromFormGroup(form, 'projectCode')"
+					[customFormControlName]="'projectCode'"
+				></app-form-input>
+			</div>
+			<app-form-input
+				[label]="'Consultant'"
+				[placeholder]="'Select Consultant'"
+				[type]="FormInputType.Select"
+				[showFormError]="false"
+				[customFormControl]="getFormControlFromFormGroup(form, 'consultantUserId')"
+				[customFormControlName]="'consultantUserId'"
+				[dropdownOptions]="userDropdownOptions()"
+				[patchIndex]="consultantPatchIndex()"
+			></app-form-input>
+			<div class="mb-6"></div>
+		</form>
+	</div>
+</div>
+<div class="absolute w-full left-0 bottom-0 bg-white z-40 p-5">
+	<div class="flex flex-row justify-end items-center gap-5 w-full">
+		<app-button
+			[label]="'Back'"
+			[type]="'button'"
+			[colorScheme]="'tertiary'"
+			(onClick)="onBack()"
+		></app-button>
+	</div>
+</div>

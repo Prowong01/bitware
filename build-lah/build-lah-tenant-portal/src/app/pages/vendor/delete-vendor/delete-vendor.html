@@ -1,0 +1,5 @@
+<app-popup-header [title]="'Deactivate Vendor'"></app-popup-header>
+<div class="popup-content">
+    Are you sure you want to deactivate this vendor? This action can't be undone.
+</div>
+<app-popup-footer [type]="'delete'" [loading]="isLoading" [deleteLabel]="deleteLabel" [cancelLabel]="cancelLabel" (deleteEmitter)="onDelete()"></app-popup-footer>

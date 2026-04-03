@@ -1,0 +1,63 @@
+<div class="flex flex-col justify-between items-start gap-4 h-full w-full">
+	<h2 class="font-medium mb-4">{{ title }}</h2>
+	<div class="grow w-full max-h-80 overflow-y-auto">
+		@for (item of data; track $index) {
+		<div class="w-full p-4 rounded-default bg-[#EDEDED33] mb-2">
+			<div class="flex flex-row justify-between items-center gap-5">
+				<div class="mb-2 flex flex-row justify-start items-center gap-2">
+					<app-avatar
+						[imageUrl]="item.authorProfileImageUrl"
+						[userName]="item.authorName"
+					></app-avatar>
+					<span class="text-text text-xs font-bold">{{ item.authorName }}</span>
+					<span class="text-text-lighter text-xs font-medium"
+						>{{ item.createdAt | customDate:DATE_FORMATS.display.default }}</span
+					>
+				</div>
+				@if (item.mentionedUsers) {
+				<app-avatar-group
+					[avatars]="getAvatarGroup(item.mentionedUsers)"
+					[size]="'md'"
+				></app-avatar-group>
+				}
+			</div>
+
+			<span class="block text-text text-sm">{{ item.content }}</span>
+		</div>
+		}
+	</div>
+	@if (isEditAllowed) {
+	<div class="w-full">
+		<app-form-input
+			[label]="'Add Comment'"
+			[type]="FormInputType.Long"
+			[placeholder]="'Enter your comment here...'"
+			[customFormControl]="customFormControl"
+			[customFormControlName]="customFormControlName"
+			[showFormError]="showFormError"
+			[withLabel]="false"
+		></app-form-input>
+	</div>
+	@if (isMentionEnabled) {
+	<div class="w-full">
+		<app-form-input
+			[label]="'Tag User'"
+			[placeholder]="'Select users to tag'"
+			[dropdownOptions]="userDropdownOptions"
+			[type]="FormInputType.MultiSelect"
+			[customFormControl]="customMentionFormControl"
+			[customFormControlName]="customMentionFormControlName"
+			[showFormError]="showFormError"
+			[withLabel]="false"
+		></app-form-input>
+	</div>
+	}
+	<app-button
+		[label]="'Add'"
+		[colorScheme]="'primary'"
+		[type]="'button'"
+		[loading]="isLoading"
+		(onClick)="onAdd()"
+	></app-button
+	>}
+</div>

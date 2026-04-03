@@ -1,0 +1,73 @@
+<app-popup-header [title]="'Edit Item'"></app-popup-header>
+<div class="popup-content">
+	<form id="add-item-form" action="submit" [formGroup]="form">
+		<app-form-input
+			[label]="'Item Name'"
+			[placeholder]="'Enter Item Name'"
+			[type]="FormInputType.Text"
+			[customFormControl]="getFormControlFromFormGroup(form, 'itemName')"
+			[customFormControlName]="'itemName'"
+			[showFormError]="showFormError"
+		></app-form-input>
+		<div class="mb-6"></div>
+		<app-form-input
+			[label]="'Item Description'"
+			[placeholder]="'Enter Item Description'"
+			[type]="FormInputType.Text"
+			[customFormControl]="getFormControlFromFormGroup(form, 'itemDescription')"
+			[customFormControlName]="'itemDescription'"
+			[showFormError]="showFormError"
+		></app-form-input>
+		<div class="mb-6"></div>
+		<div class="grid grid-cols-2 gap-5 mb-6">
+			<app-form-input
+				[label]="'Unit'"
+				[placeholder]="'Enter Unit'"
+				[type]="FormInputType.InputSelect"
+				[customFormControl]="getFormControlFromFormGroup(form, 'unit')"
+				[customFormControlName]="'unit'"
+				[showFormError]="showFormError"
+				[dropdownOptions]="itemUnitDropdownOptions"
+				[isPassValue]="true"
+				(select)="onUnitSelect($event)"
+			></app-form-input>
+			<app-form-input
+				[label]="'Rate (MYR)'"
+				[placeholder]="'Enter Rate (MYR)'"
+				[type]="FormInputType.Number"
+				[customFormControl]="getFormControlFromFormGroup(form, 'pricePerUnit')"
+				[customFormControlName]="'pricePerUnit'"
+				[showFormError]="showFormError"
+			></app-form-input>
+		</div>
+		<app-form-input
+			[label]="'This item is editable in quote.'"
+			[type]="FormInputType.Checkbox"
+			[customFormControl]="getFormControlFromFormGroup(form, 'rateChangeable')"
+			[customFormControlName]="'rateChangeable'"
+			[showFormError]="showFormError"
+		></app-form-input>
+		<div class="mb-6"></div>
+		<app-form-input
+			[label]="'This item is allowed as a complimentary gift.'"
+			[type]="FormInputType.Checkbox"
+			[customFormControl]="getFormControlFromFormGroup(form, 'complimentaryGift')"
+			[customFormControlName]="'complimentaryGift'"
+			[showFormError]="showFormError"
+		></app-form-input>
+		<div class="mb-6"></div>
+		<app-form-input
+			[label]="'Enable tax'"
+			[type]="FormInputType.Checkbox"
+			[customFormControl]="getFormControlFromFormGroup(form, 'tax')"
+			[customFormControlName]="'tax'"
+			[showFormError]="showFormError"
+		></app-form-input>
+	</form>
+</div>
+<app-popup-footer
+	[type]="'edit'"
+	[loading]="isLoading"
+	(openDeleteEmitter)="onOpenDelete()"
+	(editEmitter)="onSubmit()"
+></app-popup-footer>

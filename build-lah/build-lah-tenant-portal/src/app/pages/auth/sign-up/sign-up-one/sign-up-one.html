@@ -1,0 +1,66 @@
+<h1 class="font-medium text-2xl mb-8">Create an account</h1>
+<form class="auth-form" action="submit" [formGroup]="form" (ngSubmit)="onSubmit()">
+	<div class="mb-6">
+		<app-form-input
+			[label]="'Tenant ID'"
+			[type]="FormInputType.Text"
+			[placeholder]="'Enter your tenant ID'"
+			[showFormError]="showFormError"
+			[required]="true"
+			[customFormControl]="getFormControlFromFormGroup(form, 'tenantId')"
+			[customFormControlName]="'tenantId'"
+		></app-form-input>
+	</div>
+	<div class="mb-6">
+		<app-form-input
+			[label]="'Email Address'"
+			[type]="FormInputType.Email"
+			[placeholder]="'example@email.com'"
+			[showFormError]="showFormError"
+			[required]="true"
+			[customFormControl]="getFormControlFromFormGroup(form, 'email')"
+			[customFormControlName]="'email'"
+		></app-form-input>
+	</div>
+	<div class="mb-6">
+		<app-form-input
+			[label]="'Password'"
+			[type]="FormInputType.Password"
+			[placeholder]="'your password'"
+			[showFormError]="showFormError"
+			[required]="true"
+			[customFormControl]="getFormControlFromFormGroup(form, 'password')"
+			[customFormControlName]="'password'"
+		></app-form-input>
+	</div>
+	<div class="mb-8">
+		<app-form-input
+			[label]="'Confirm Password'"
+			[type]="FormInputType.Password"
+			[placeholder]="'confirm your password'"
+			[showFormError]="showFormError"
+			[required]="true"
+			[customFormControl]="getFormControlFromFormGroup(form, 'confirmPassword')"
+			[customFormControlName]="'confirmPassword'"
+		></app-form-input>
+	</div>
+	<div class="mb-6">
+		<app-button
+			[label]="'Continue'"
+			[fullWidth]="true"
+			[loading]="isLoading"
+			[colorScheme]="'primary'"
+			[type]="'submit'"
+		></app-button>
+	</div>
+	<div>
+		<app-button
+			[label]="'Back to Login'"
+			[fullWidth]="true"
+			[loading]="false"
+			[colorScheme]="'tertiary'"
+			[type]="'button'"
+			(onClick)="navigateToLogin()"
+		></app-button>
+	</div>
+</form>

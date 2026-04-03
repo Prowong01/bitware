@@ -1,0 +1,19 @@
+<app-popup-header [title]="'Rename Taskboard'"></app-popup-header>
+<div class="popup-content">
+	<form [formGroup]="form" (ngSubmit)="onSave()">
+		<app-form-input
+			[type]="FormInputType.Text"
+			[label]="'Task Board Name'"
+			[placeholder]="'Enter Task Board Name'"
+			[customFormControl]="getFormControlFromFormGroup(form, 'taskBoardName')"
+			[customFormControlName]="'taskBoardName'"
+			[showFormError]="showFormError"
+		></app-form-input>
+	</form>
+</div>
+<app-popup-footer
+	[type]="'edit'"
+	[loading]="isLoading"
+	(editEmitter)="onSave()"
+	(openDeleteEmitter)="onOpenDelete()"
+></app-popup-footer>

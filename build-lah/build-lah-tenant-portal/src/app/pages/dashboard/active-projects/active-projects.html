@@ -1,0 +1,59 @@
+<div class="custom-box-light-no-graphics p-4 h-full flex flex-col">
+	<h2 class="font-bold text-lg mb-4">Active Projects</h2>
+	<div class="overflow-y-auto grow max-h-[340px] flex flex-col gap-3">
+		@for (project of projects(); track project.id) {
+		<div class="project-card border border-border rounded-default p-3 bg-white">
+			<div class="flex flex-row gap-3">
+				<div class="grow min-w-0">
+					<span class="text-xs font-medium text-text-lightest">{{
+						project.projectCode
+					}}</span>
+					<div
+						class="text-sm font-bold text-text-blue-secondary cursor-pointer hover:underline line-clamp-1"
+						(click)="navigateToProject(project.id)"
+					>
+						{{ project.projectName }}
+					</div>
+					<div class="flex flex-row items-center gap-2 mt-2">
+						<div class="grow">
+							<app-progress-bar
+								[value]="project.projectProgress"
+								[max]="100"
+								[type]="'one'"
+								[showPercentage]="false"
+								[height]="'0.5rem'"
+							></app-progress-bar>
+						</div>
+						<span class="text-xs font-medium whitespace-nowrap"
+							>{{ project.projectProgress }}%</span
+						>
+					</div>
+				</div>
+				@if (project.projectImageUrl) {
+				<div
+					class="w-16 h-16 rounded-default overflow-hidden flex-shrink-0 bg-background"
+				>
+					<img
+						[src]="project.projectImageUrl"
+						[alt]="project.projectName"
+						class="w-full h-full object-cover"
+					/>
+				</div>
+				}
+			</div>
+		</div>
+		} @empty {
+		<div class="text-sm text-text-lightest text-center py-6">No active projects.</div>
+		}
+	</div>
+	@if (projects().length > 0) {
+	<div class="mt-3 text-center">
+		<button
+			class="text-sm font-medium text-text-blue-secondary hover:underline cursor-pointer"
+			(click)="navigateToAllProjects()"
+		>
+			View More
+		</button>
+	</div>
+	}
+</div>

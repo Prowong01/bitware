@@ -1,0 +1,193 @@
+<app-breadcrumb [items]="breadcrumbItems()"></app-breadcrumb>
+<div class="default-container mb-[200px]">
+	<h1 class="page-title">Defect Checklist Details</h1>
+	<div>
+		<form [formGroup]="form" class="pointer-events-none">
+			<app-form-input
+				[label]="'Project Name'"
+				[placeholder]="'Enter Project Name'"
+				[type]="FormInputType.Text"
+				[showFormError]="false"
+				[customFormControl]="getFormControlFromFormGroup(form, 'projectName')"
+				[customFormControlName]="'projectName'"
+			></app-form-input>
+			<div class="mb-6"></div>
+
+			<h2 class="page-title">Checklist</h2>
+			@for (checklist of getChecklistsFormArray().controls; let i = $index; track $index) {
+			<div class="mb-8 p-6 border border-border rounded-default">
+				<div class="relative mb-6">
+					<app-form-input
+						[label]="'Checklist Name'"
+						[placeholder]="'Enter Checklist Name'"
+						[type]="FormInputType.Text"
+						[customFormControl]="getFormControlFromChecklist(checklist, 'name')"
+						[customFormControlName]="'name'"
+						[showFormError]="false"
+						[withLabel]="true"
+					></app-form-input>
+				</div>
+
+				<div class="grid grid-cols-2 gap-6 mb-6">
+					<div class="flex flex-col gap-4 h-full">
+						<h3 class="font-medium text-sm">Before</h3>
+
+						@if (getExistingBeforeAttachments(checklist).length > 0) {
+						<div class="mb-2">
+							<label class="text-sm text-text-lighter mb-2 block">Existing Files</label>
+							<div class="grid grid-cols-3 gap-2">
+								@for (attachment of getExistingBeforeAttachments(checklist); track attachment.attachmentId) {
+								<div class="relative aspect-square rounded-default overflow-hidden bg-text-lightest group">
+									@if (isImageFile(attachment)) {
+									<img
+										[src]="attachment.displayUrl"
+										[alt]="attachment.fileName"
+										class="w-full h-full object-cover"
+									/>
+									} @else {
+									<div class="w-full h-full flex flex-col items-center justify-center p-2">
+										<svg
+											class="w-8 h-8 text-text-lighter mb-1"
+											fill="none"
+											stroke="currentColor"
+											viewBox="0 0 24 24"
+										>
+											<path
+												stroke-linecap="round"
+												stroke-linejoin="round"
+												stroke-width="2"
+												d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+											/>
+										</svg>
+										<span class="text-xs text-text-lighter text-center line-clamp-1">
+											{{ getFileExtension(attachment.fileName) }}
+										</span>
+									</div>
+									}
+									<div class="absolute bottom-0 left-0 bg-opacity-60 px-2 py-1 rounded-tr-default z-10 max-w-[80%]">
+										<span class="text-xs text-white line-clamp-1" [title]="attachment.fileName">
+											{{ attachment.fileName }}
+										</span>
+									</div>
+								</div>
+								}
+							</div>
+						</div>
+						}
+
+						<div class="flex-1 flex flex-col gap-4 justify-between">
+							<app-form-input
+								[label]="'Upload Files'"
+								[placeholder]="'Supported file types: JPG, JPEG, PNG, PDF. Total file size not exceeding 1GB'"
+								[type]="FormInputType.Upload"
+								[customFormControl]="getFormControlFromChecklist(checklist, 'beforeFiles')"
+								[customFormControlName]="'beforeFiles'"
+								[showFormError]="false"
+								[multipleFile]="true"
+								[nonWhiteBackground]="true"
+							></app-form-input>
+							<app-form-input
+								[label]="'Remarks'"
+								[placeholder]="'Enter remarks'"
+								[type]="FormInputType.Long"
+								[customFormControl]="getFormControlFromChecklist(checklist, 'beforeRemarks')"
+								[customFormControlName]="'beforeRemarks'"
+								[showFormError]="false"
+							></app-form-input>
+						</div>
+					</div>
+
+					<div class="flex flex-col gap-4 h-full">
+						<h3 class="font-medium text-sm">After</h3>
+
+						@if (getExistingAfterAttachments(checklist).length > 0) {
+						<div class="mb-2">
+							<label class="text-sm text-text-lighter mb-2 block">Existing Files</label>
+							<div class="grid grid-cols-3 gap-2">
+								@for (attachment of getExistingAfterAttachments(checklist); track attachment.attachmentId) {
+								<div class="relative aspect-square rounded-default overflow-hidden bg-text-lightest group">
+									@if (isImageFile(attachment)) {
+									<img
+										[src]="attachment.displayUrl"
+										[alt]="attachment.fileName"
+										class="w-full h-full object-cover"
+									/>
+									} @else {
+									<div class="w-full h-full flex flex-col items-center justify-center p-2">
+										<svg
+											class="w-8 h-8 text-text-lighter mb-1"
+											fill="none"
+											stroke="currentColor"
+											viewBox="0 0 24 24"
+										>
+											<path
+												stroke-linecap="round"
+												stroke-linejoin="round"
+												stroke-width="2"
+												d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+											/>
+										</svg>
+										<span class="text-xs text-text-lighter text-center line-clamp-1">
+											{{ getFileExtension(attachment.fileName) }}
+										</span>
+									</div>
+									}
+									<div class="absolute bottom-0 left-0 bg-opacity-60 px-2 py-1 rounded-tr-default z-10 max-w-[80%]">
+										<span class="text-xs text-white line-clamp-1" [title]="attachment.fileName">
+											{{ attachment.fileName }}
+										</span>
+									</div>
+								</div>
+								}
+							</div>
+						</div>
+						}
+
+						<div class="flex-1 flex flex-col gap-4 justify-between">
+							<app-form-input
+								[label]="'Upload Files'"
+								[placeholder]="'Supported file types: JPG, JPEG, PNG, PDF. Total file size not exceeding 1GB'"
+								[type]="FormInputType.Upload"
+								[customFormControl]="getFormControlFromChecklist(checklist, 'afterFiles')"
+								[customFormControlName]="'afterFiles'"
+								[showFormError]="false"
+								[multipleFile]="true"
+								[nonWhiteBackground]="true"
+							></app-form-input>
+							<app-form-input
+								[label]="'Remarks'"
+								[placeholder]="'Enter remarks'"
+								[type]="FormInputType.Long"
+								[customFormControl]="getFormControlFromChecklist(checklist, 'afterRemarks')"
+								[customFormControlName]="'afterRemarks'"
+								[showFormError]="false"
+							></app-form-input>
+						</div>
+					</div>
+				</div>
+
+				<app-form-input
+					[label]="'Status'"
+					[placeholder]="'Select Status'"
+					[type]="FormInputType.Select"
+					[customFormControl]="getFormControlFromChecklist(checklist, 'status')"
+					[customFormControlName]="'status'"
+					[showFormError]="false"
+					[dropdownOptions]="statusDropdownOptions"
+					[patchIndex]="getFormControlFromChecklist(checklist, 'statusPatchIndex')?.value"
+				></app-form-input>
+			</div>
+			}
+		</form>
+	</div>
+</div>
+<div class="absolute w-full left-0 bottom-0 bg-white z-40 p-5">
+	<div class="flex flex-row justify-end items-center gap-5 w-full">
+		<app-button
+			[label]="'Back'"
+			[type]="'button'"
+			[colorScheme]="'tertiary'"
+			(onClick)="onBack()"
+		></app-button>
+	</div>
+</div>

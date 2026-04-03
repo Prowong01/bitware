@@ -1,0 +1,54 @@
+<div ngbDropdown [class.h-full]="paddingSize === 'full'" container="body">
+	<button
+		class="text-left text-sm flex justify-between items-center gap-2 min-w-fit"
+		type="button"
+		ngbDropdownToggle
+		[ngClass]="{
+      'datepicker-padding-small': paddingSize === 'small',
+      'datepicker-padding-medium': paddingSize === 'medium',
+      'datepicker-padding-large': paddingSize === 'large',
+      'datepicker-padding-full': paddingSize === 'full',
+      'w-full': fullWidth,
+      'rounded-full': isRoundedFull,
+      'rounded-default': !isRoundedFull,
+			'border border-border': withBorder,
+  }"
+	>
+		@if (date()) {
+		<span>{{ convertToDate(date()) | customDate }}</span>
+		} @else {
+		<span class="text-text-lightest">{{ label }}</span>
+		}
+		<img class="w-4" src="assets/images/calendar.svg" alt="" />
+	</button>
+	<div
+		class="max-h-80 min-w-fit overflow-y-auto no-scrollbar border-border rounded-default text-sm"
+		ngbDropdownMenu
+		[attr.aria-labelledby]="label"
+		[ngClass]="{
+    'w-full': fullWidth,
+  }"
+	>
+		<ngb-datepicker
+			#dp
+			(dateSelect)="onDateSelection($event)"
+			[dayTemplate]="customDay"
+			[firstDayOfWeek]="7"
+			outsideDays="visible"
+		>
+		</ngb-datepicker>
+
+		<ng-template #customDay let-date let-focused="focused" let-currentMonth="currentMonth">
+			<span
+				class="custom-day"
+				[class.focused]="focused"
+				[class.outside]="date.month !== currentMonth"
+				[class.selected]="date.equals(this.date)"
+				(mouseenter)="hoveredDate = date"
+				(mouseleave)="hoveredDate = null"
+			>
+				{{ date.day }}
+			</span>
+		</ng-template>
+	</div>
+</div>

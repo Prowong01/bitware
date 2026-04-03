@@ -1,0 +1,125 @@
+<div class="max-w-[800px] mx-auto">
+	<h1 class="page-title">Company Profile</h1>
+	<div class="default-container rounded-default">
+		<form [formGroup]="form" (ngSubmit)="onSave()">
+			<table class="w-full mb-6">
+				<tbody>
+					<tr>
+						<td class="py-2">Company Logo</td>
+						<td class="py-2 float-end">
+							@if (logoPreviewUrl()) {
+							<div
+								class="cursor-pointer aspect-square rounded-[.5rem] overflow-hidden w-20 h-20 relative"
+								(click)="onOpenAddPhoto()"
+							>
+								<img [src]="logoPreviewUrl()" alt="Company Logo" class="w-full h-full absolute" />
+							</div>
+							} @else {
+							<div
+								class="cursor-pointer aspect-square rounded-[.5rem] bg-[#B3B3B366] w-20 h-20 font-medium text-text flex justify-center items-center"
+								(click)="onOpenAddPhoto()"
+							>
+								{{ data()?.companyName[0] }}
+							</div>
+							}
+						</td>
+					</tr>
+					<tr>
+						<td class="py-2">Company Name</td>
+						<td class="py-2">
+							<app-form-input
+								[label]="'Company Name'"
+								[placeholder]="'Enter Company Name'"
+								[type]="FormInputType.Text"
+								[customFormControl]="getFormControlFromFormGroup(form, 'companyName')"
+								[customFormControlName]="'companyName'"
+								[showFormError]="showFormError"
+								[withLabel]="false"
+							></app-form-input>
+						</td>
+					</tr>
+					<tr>
+						<td class="py-2">Company Registration Number</td>
+						<td class="py-2">
+							<app-form-input
+								[label]="'Company Registration Number'"
+								[placeholder]="'Enter Company Registration Number'"
+								[type]="FormInputType.Text"
+								[customFormControl]="getFormControlFromFormGroup(form, 'companyRegistrationNumber')"
+								[customFormControlName]="'companyRegistrationNumber'"
+								[showFormError]="showFormError"
+								[withLabel]="false"
+							></app-form-input>
+						</td>
+					</tr>
+					<tr>
+						<td class="py-2">Email Address</td>
+						<td class="py-2">
+							<app-form-input
+								[label]="'Email Address'"
+								[placeholder]="'Enter Email Address'"
+								[type]="FormInputType.Text"
+								[customFormControl]="getFormControlFromFormGroup(form, 'emailAddress')"
+								[customFormControlName]="'emailAddress'"
+								[showFormError]="showFormError"
+								[withLabel]="false"
+							></app-form-input>
+						</td>
+					</tr>
+					<tr>
+						<td class="py-2">Contact Number</td>
+						<td class="py-2">
+							<app-form-input
+								[label]="'Contact Number'"
+								[placeholder]="'Enter Contact Number'"
+								[type]="FormInputType.Text"
+								[customFormControl]="getFormControlFromFormGroup(form, 'contactNumber')"
+								[customFormControlName]="'contactNumber'"
+								[showFormError]="showFormError"
+								[withLabel]="false"
+							></app-form-input>
+						</td>
+					</tr>
+					<tr>
+						<td class="py-2">Company Address</td>
+						<td class="py-2">
+							<app-form-input
+								[label]="'Company Address'"
+								[placeholder]="'Enter Company Address'"
+								[type]="FormInputType.Long"
+								[customFormControl]="getFormControlFromFormGroup(form, 'companyAddress')"
+								[customFormControlName]="'companyAddress'"
+								[showFormError]="showFormError"
+								[withLabel]="false"
+							></app-form-input>
+						</td>
+					</tr>
+					<tr>
+						<td class="py-2">Currency</td>
+						<td class="py-2">
+							<app-form-input
+								[label]="'Currency'"
+								[placeholder]="'Select Currency'"
+								[type]="FormInputType.Select"
+								[customFormControl]="getFormControlFromFormGroup(form, 'currency')"
+								[customFormControlName]="'currency'"
+								[showFormError]="showFormError"
+								[withLabel]="false"
+								[dropdownOptions]="currencyDropdownOptions"
+								[patchIndex]="currencyPatchIndex"
+							></app-form-input>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<div class="flex flex-row justify-end items-center">
+				<app-button
+					[label]="'Save Changes'"
+					[colorScheme]="'primary'"
+					[type]="'submit'"
+					[loading]="isLoading"
+				></app-button>
+			</div>
+		</form>
+	</div>
+</div>

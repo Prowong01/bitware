@@ -1,0 +1,58 @@
+<div class="custom-box-dark p-6 text-text-white mb-4">
+    <div class="flex flex-row justify-start items-stretch gap-32 rounded-default p-4 bg-[#404040] w-fit mb-4">
+        <div class="flex flex-col justify-end items-start">
+            <span class="text-xl font-medium">RM {{ totalContractValue().toLocaleString() }}</span>
+            <span class="text-text-lightest text-sm">Total Contract Value (MYR)</span>
+        </div>
+        <div class="flex flex-col justify-end items-start">
+            <span class="text-xl font-medium">{{ data()?.projects?.length || 0 }}</span>
+            <span class="text-text-lightest text-sm">Active Projects</span>
+        </div>
+    </div>
+    <div class="flex flex-row justify-start items-center gap-6 mb-6">
+        <div class="flex flex-row items-center gap-2">
+            <div class="h-3 w-3 aspect-square rounded-full bg-positive"></div>
+            <span class="text-xs">Payment Received</span>
+        </div>
+        <div class="flex flex-row items-center gap-2">
+            <div class="h-3 w-3 aspect-square rounded-full bg-negative"></div>
+            <span class="text-xs">Payment Due</span>
+        </div>
+        <div class="flex flex-row items-center gap-2">
+            <div class="h-3 w-3 aspect-square rounded-full bg-yellow"></div>
+            <span class="text-xs">Payment Not Due</span>
+        </div>
+    </div>
+    <div>
+        <app-stacked-payment-bar [data]="stackedBarData"></app-stacked-payment-bar>
+    </div>
+</div>
+<div class="grid md:grid-cols-3 lg:grid-cols-34 xl:grid-cols-5 gap-4">
+    @for (project of data().projects; let i = $index; track $index) {
+        <a [routerLink]="'/payments/' + project.projectId">
+            <div class="custom-box-light-no-graphics p-5 flex flex-col gap-2">
+                <app-tag [color]="TagColor.blue" [text]="project.projectCode"></app-tag>
+                <div class="font-medium">{{ project.projectName }}</div>
+                <div class="aspect-square">
+                    <app-doughnut-chart
+                        [data]="charts[i]"
+                    ></app-doughnut-chart>
+                </div>
+                <div class="grid grid-cols-[repeat(auto-fit,minmax(80px,1fr))]">
+                    <div class="flex flex-row items-center gap-2 w-fit">
+                        <div class="h-3 w-3 aspect-square rounded-full bg-positive"></div>
+                        <span class="text-text-lightest text-xs text-nowrap">RM {{ project.paymentReceived.toLocaleString('en-US', { maximumFractionDigits: 0 }) }}</span>
+                    </div>
+                    <div class="flex flex-row items-center gap-2 w-fit">
+                        <div class="h-3 w-3 aspect-square rounded-full bg-negative"></div>
+                        <span class="text-text-lightest text-xs text-nowrap">RM {{ project.nextPayment.toLocaleString('en-US', { maximumFractionDigits: 0 }) }}</span>
+                    </div>
+                    <div class="flex flex-row items-center gap-2 w-fit">
+                        <div class="h-3 w-3 aspect-square rounded-full bg-yellow"></div>
+                        <span class="text-text-lightest text-xs text-nowrap">RM {{ project.paymentNotDue.toLocaleString('en-US', { maximumFractionDigits: 0 }) }}</span>
+                    </div>
+                </div>
+            </div>
+        </a>
+    }
+</div>

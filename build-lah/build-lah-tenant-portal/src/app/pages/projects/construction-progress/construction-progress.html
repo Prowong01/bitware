@@ -1,0 +1,130 @@
+<app-breadcrumb [items]="breadcrumbItems()"></app-breadcrumb>
+<div class="default-container">
+	<div class="flex flex-col justify-between gap-2 mb-6">
+		<div class="flex flex-row justify-between items-center gap-2 w-full">
+			<h1 class="page-title">Construction Progress</h1>
+			<div class="flex flex-row justify-end items-center gap-2">
+				<app-button
+					[label]="'Filter'"
+					[colorScheme]="'tertiary'"
+					[usage]="'filter'"
+					[paddingSize]="'full'"
+					(onClick)="toggleFilter()"
+				></app-button>
+				<div ngbDropdown #createDrop="ngbDropdown">
+				<button
+					type="button"
+					id="createMenu"
+					ngbDropdownToggle
+					class="bg-primary text-white rounded-large px-3 py-2 flex flex-row justify-center items-center gap-2"
+				>
+					<svg
+						viewBox="0 0 16 16"
+						fill="none"
+						xmlns="http://www.w3.org/2000/svg"
+						class="w-4 h-4"
+					>
+						<path
+							d="M7.99968 1.33203C6.68113 1.33203 5.3922 1.72302 4.29588 2.45557C3.19955 3.18811 2.34506 4.2293 1.84048 5.44747C1.3359 6.66565 1.20387 8.00609 1.46111 9.2993C1.71834 10.5925 2.35328 11.7804 3.28563 12.7127C4.21798 13.6451 5.40587 14.28 6.69907 14.5373C7.99228 14.7945 9.33272 14.6625 10.5509 14.1579C11.7691 13.6533 12.8103 12.7988 13.5428 11.7025C14.2753 10.6062 14.6663 9.31724 14.6663 7.9987C14.6641 6.23126 13.9611 4.53685 12.7113 3.28709C11.4615 2.03732 9.76711 1.33424 7.99968 1.33203ZM10.5638 8.51152H8.5125V10.5628C8.5125 10.6988 8.45847 10.8292 8.3623 10.9254C8.26612 11.0216 8.13568 11.0756 7.99968 11.0756C7.86367 11.0756 7.73323 11.0216 7.63706 10.9254C7.54088 10.8292 7.48686 10.6988 7.48686 10.5628V8.51152H5.43557C5.29957 8.51152 5.16913 8.45749 5.07296 8.36132C4.97678 8.26514 4.92275 8.13471 4.92275 7.9987C4.92275 7.86269 4.97678 7.73225 5.07296 7.63608C5.16913 7.53991 5.29957 7.48588 5.43557 7.48588H7.48686V5.43459C7.48686 5.29859 7.54088 5.16815 7.63706 5.07198C7.73323 4.9758 7.86367 4.92177 7.99968 4.92177C8.13568 4.92177 8.26612 4.9758 8.3623 5.07198C8.45847 5.16815 8.5125 5.29859 8.5125 5.43459V7.48588H10.5638C10.6998 7.48588 10.8302 7.53991 10.9264 7.63608C11.0226 7.73225 11.0766 7.86269 11.0766 7.9987C11.0766 8.13471 11.0226 8.26514 10.9264 8.36132C10.8302 8.45749 10.6998 8.51152 10.5638 8.51152Z"
+							fill="currentcolor"
+						/>
+					</svg>
+					<div class="text-white text-sm font-medium">Create</div>
+					<svg
+						width="16"
+						height="16"
+						viewBox="0 0 16 16"
+						fill="none"
+						xmlns="http://www.w3.org/2000/svg"
+					>
+						<path
+							d="M13.354 6.35403L8.35403 11.354C8.30759 11.4005 8.25245 11.4374 8.19175 11.4626C8.13105 11.4877 8.06599 11.5007 8.00028 11.5007C7.93457 11.5007 7.86951 11.4877 7.80881 11.4626C7.74811 11.4374 7.69296 11.4005 7.64653 11.354L2.64653 6.35403C2.55271 6.26021 2.5 6.13296 2.5 6.00028C2.5 5.8676 2.55271 5.74035 2.64653 5.64653C2.74035 5.55271 2.8676 5.5 3.00028 5.5C3.13296 5.5 3.26021 5.55271 3.35403 5.64653L8.00028 10.2934L12.6465 5.64653C12.693 5.60007 12.7481 5.56322 12.8088 5.53808C12.8695 5.51294 12.9346 5.5 13.0003 5.5C13.066 5.5 13.131 5.51294 13.1917 5.53808C13.2524 5.56322 13.3076 5.60007 13.354 5.64653C13.4005 5.69298 13.4373 5.74813 13.4625 5.80883C13.4876 5.86953 13.5006 5.93458 13.5006 6.00028C13.5006 6.06598 13.4876 6.13103 13.4625 6.19173C13.4373 6.25242 13.4005 6.30757 13.354 6.35403Z"
+							fill="white"
+						/>
+					</svg>
+				</button>
+				<div
+					ngbDropdownMenu
+					[attr.aria-labelledby]="'createMenu'"
+					class="option-dropdown rounded-default w-max"
+				>
+					@for (option of createFormOptions; track option.type) {
+				<button
+						class="px-4 py-1 text-sm flex flex-row justify-start items-center text-left gap-2 cursor-pointer"
+						ngbDropdownItem
+						(click)="onCreateForm(option.type)"
+					[disabled]="isCreateFormDisabled(option.type)"
+					[class.opacity-50]="isCreateFormDisabled(option.type)"
+					>
+						<img src="assets/images/files.svg" alt="Document" class="w-4 h-4" />
+						{{ option.label }}
+					</button>
+					}
+				</div>
+			</div>
+		</div>
+	</div>
+	@if (showFilter()) {
+	<div
+		class="w-full grid grid-cols-4 gap-2 mb-6"
+		animate.enter="expand-animation"
+		animate.leave="collapse-animation"
+	>
+		<div>
+			<app-date-range-picker
+				#rangePicker
+				[isRoundedFull]="true"
+				(select)="onSelectDate($event)"
+			></app-date-range-picker>
+		</div>
+		<div>
+			<app-dropdown-menu
+				#typeDropdown
+				[label]="'Select Form Type'"
+				[options]="typeDropdownOptions"
+				[paddingSize]="'small'"
+				[fullWidth]="true"
+				[isRoundedFull]="true"
+				[paddingSize]="'full'"
+				(select)="onTypeSelected($event)"
+			></app-dropdown-menu>
+		</div>
+		<div>
+			<app-dropdown-menu
+				#statusDropdown
+				[label]="'Select Form Status'"
+				[options]="statusDropdownOptions"
+				[paddingSize]="'small'"
+				[fullWidth]="true"
+				[isRoundedFull]="true"
+				[paddingSize]="'full'"
+				(select)="onStatusSelected($event)"
+			></app-dropdown-menu>
+		</div>
+		<div>
+			<app-button
+				[label]="'Clear Filter'"
+				[colorScheme]="'tertiary'"
+				[type]="'button'"
+				[paddingSize]="'full'"
+				[fullWidth]="true"
+				(onClick)="clearFilters()"
+			></app-button>
+		</div>
+	</div>
+	}
+	<app-table
+		[withNumbering]="true"
+		[headers]="headers"
+		[data]="data()"
+		[actions]="actions"
+		[isRowClickable]="true"
+		[onRowClick]="onRowClick.bind(this)"
+		[currentPage]="currentPage()"
+		[totalItems]="totalItems()"
+		[pageSize]="itemsPerPage()"
+		(pageChangeEmitter)="onPageChange($event)"
+		(pageSizeChangeEmitter)="onPageSizeChange($event)"
+		(sortChangeEmitter)="onSortChange($event)"
+	></app-table>
+</div>

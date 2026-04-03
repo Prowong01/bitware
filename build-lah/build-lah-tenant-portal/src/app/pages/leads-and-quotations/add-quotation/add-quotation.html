@@ -1,0 +1,162 @@
+<div class="pb-[250px]">
+	<app-breadcrumb [items]="breadcrumbItems()"></app-breadcrumb>
+	<div class="default-container">
+		<form #quotationForm action="submit" [formGroup]="form()">
+			<h1 class="text-xl font-semibold mb-6">Quotation Details</h1>
+			@if (!leadId()) {
+			<app-form-input
+				[label]="'Select Client'"
+				[type]="FormInputType.Select"
+				[customFormControlName]="'leadId'"
+				[customFormControl]="getFormControlFromFormGroup(form(), 'leadId')"
+				[showFormError]="showFormError"
+				[placeholder]="'Select Client'"
+				[dropdownOptions]="userDropdownOptions()"
+			></app-form-input>
+			<div class="mb-6"></div>
+			} @else {
+			<app-form-input
+				[label]="'Client'"
+				[type]="FormInputType.Display"
+				[displayValue]="this.data()?.client?.name"
+			></app-form-input>
+			<div class="mb-6"></div>
+
+			} @if(getPropertyName()) {
+			<app-form-input
+				[label]="'Property'"
+				[type]="FormInputType.Display"
+				[displayValue]="getPropertyName()"
+			></app-form-input>
+			<div class="mb-6"></div>
+			}
+			<div class="grid grid-cols-1 gap-5 mb-6">
+				<app-form-input
+					[label]="'Select Payment Terms'"
+					[type]="FormInputType.Select"
+					[customFormControl]="getFormControlFromFormGroup(form(), 'paymentTermId')"
+					[customFormControlName]="'paymentTermId'"
+					[showFormError]="showFormError"
+					[placeholder]="'Select Payment Terms'"
+					[dropdownOptions]="paymentTermDropdownOptions()"
+					[patchIndex]="paymentTermPatchIndex"
+				></app-form-input>
+				<!-- <app-form-input
+                    [label]="'Select Bank'"
+                    [type]="FormInputType.Select" 
+                    [customFormControl]="getFormControlFromFormGroup(form(), 'backDetailsId')"
+                    [customFormControlName]="'backDetailsId'"
+                    [showFormError]="showFormError"
+                    [placeholder]="'Select Bank'"
+                ></app-form-input> -->
+			</div>
+			<app-quotation-form
+				[title]="'Add Quotation'"
+				[form]="form()"
+				[showFormError]="showFormError"
+				#quotationFormComponent
+			></app-quotation-form>
+			<div class="mb-6"></div>
+			@if (form().get('paymentTermId').value !== '' && form().get('paymentTermId').value !== null) {
+			<div>
+				<label class="text-xs text-text mb-2">Payment Terms</label>
+			</div>
+			<div class="flex flex-col justify-start items-stretch gap-4">
+				@for (term of getPaymentTerms(); track $index) {
+				<div class="grid grid-cols-8 gap-2">
+					<div class="col-span-1 rounded-default bg-border px-4 py-3">
+						{{ (term.percentage / 100) | percentage }}
+					</div>
+					<div class="col-span-5 rounded-default bg-border px-4 py-3">{{ term.milestone }}</div>
+					<div class="col-span-2 rounded-default bg-border px-4 py-3">
+						RM {{ (getFinalAmount() * (term.percentage / 100)).toLocaleString() }}
+					</div>
+				</div>
+				}
+			</div>
+
+			}
+		</form>
+	</div>
+</div>
+<div class="absolute w-full left-0 bottom-0 bg-white z-40">
+	<div class="grid md:grid-cols-2 gap-x-5 gap-y-8 p-5 bg-white border border-border">
+		<div class="flex flex-col items-start">
+			<table>
+				<tbody>
+					<tr>
+						<td class="text-xs text-text pr-1">Total Amount</td>
+						<td class="text-xs text-text font-medium text-right pl-1">
+							MYR {{ getTotalAmount()?.toLocaleString() }}
+						</td>
+					</tr>
+					@if (form().get('showDiscount').value) {
+					<tr>
+						<td class="text-xs text-text pr-1">Total Discount</td>
+						<td class="text-xs text-text font-medium text-right pl-1">
+							MYR {{ getSummaryTotalDiscount()?.toLocaleString() }}
+						</td>
+					</tr>
+					<tr>
+						<td class="text-xs text-text pr-1">Total Amount After Discount</td>
+						<td class="text-xs text-text font-medium text-right pl-1">
+							MYR {{ (getTotalAmount() - getSummaryTotalDiscount())?.toLocaleString() }}
+						</td>
+					</tr>
+					} @if (form().get('showTax').value) {
+					<tr>
+						<td class="text-xs text-text pr-1">Tax</td>
+						<td class="text-xs text-text font-medium text-right pl-1">
+							MYR {{ getTotalTaxAmount()?.toLocaleString() }}
+						</td>
+					</tr>
+					}
+					<tr>
+						<td class="text-xs text-text pr-1">Total Complimentary Amount</td>
+						<td class="text-xs text-text font-medium text-right pl-1">
+							MYR {{ getTotalComplimentaryAmount()?.toLocaleString() }}
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<div class="my-4 w-full border-t border-border"></div>
+			<div class="flex flex-row justify-between items-center gap-5">
+				<span class="font-medium text-text">Final Amount</span>
+				<div class="flex gap-2 items-center">
+					<span class="text-xl text-text font-medium text-right"
+						>MYR {{ getFinalAmount()?.toLocaleString() }}</span
+					>
+					@if (getBudget()) {
+					<div class="px-2 py-1 rounded-default bg-background">
+						<span class="text-sm text-text">Client Budget </span>
+						<span class="text-sm text-text font-medium"
+							>MYR {{ getBudget()?.toLocaleString() }}</span
+						>
+					</div>
+					}
+				</div>
+			</div>
+		</div>
+		<div class="flex flex-row md:justify-end items-end gap-3 flex-wrap">
+			@if(isNewRevisionAllowed()) {
+			<app-button
+				[label]="'Save as New Revisions'"
+				[colorScheme]="'tertiary'"
+				(onClick)="saveAsNewRevision()"
+			></app-button>
+			} @if(isSaveAllowed()) {
+			<app-button
+				[label]="'Save'"
+				[colorScheme]="'tertiary'"
+				(onClick)="saveAsDraft()"
+			></app-button>
+			} @if(isSubmitAllowed()) {
+			<app-button
+				[label]="'Submit for Approval'"
+				[colorScheme]="'primary'"
+				(onClick)="onSubmit()"
+			></app-button>
+			}
+		</div>
+	</div>
+</div>

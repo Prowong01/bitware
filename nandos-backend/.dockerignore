@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+
+# Build files
+dist/
+build/
+.cache/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Testing
+coverage/
+.nyc_output/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Documentation
+README.md
+*.md
+
+# Database
+*.sqlite
+*.db
+.tmp/
+
+# Strapi
+.strapi-updater.json
+.strapi/
+
+# Misc
+.editorconfig
+.eslintrc
+.prettierrc

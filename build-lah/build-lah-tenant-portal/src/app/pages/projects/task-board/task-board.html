@@ -1,0 +1,120 @@
+<div class="rounded-default w-full overflow-hidden flex flex-col min-h-[300px] h-full">
+	<div
+		class="task-board-header px-3 py-3 bg-background border border-b-4 border-border border-b-border rounded-t-default flex flex-row justify-between items-center"
+	>
+		<div>{{ data.taskBoardName }}</div>
+		@if (isActionsAllowed) {
+		<div ngbDropdown #actionDrop="ngbDropdown" class="flex justify-end" container="body">
+			<button type="button" id="actionMenu" ngbDropdownToggle class="flex justify-end items-center">
+				<svg
+					width="16"
+					height="16"
+					viewBox="0 0 16 16"
+					fill="none"
+					xmlns="http://www.w3.org/2000/svg"
+				>
+					<path
+						d="M9 8C9 8.19778 8.94135 8.39112 8.83147 8.55557C8.72159 8.72002 8.56541 8.84819 8.38268 8.92388C8.19996 8.99957 7.99889 9.01937 7.80491 8.98078C7.61093 8.9422 7.43275 8.84696 7.29289 8.70711C7.15304 8.56725 7.0578 8.38907 7.01921 8.19509C6.98063 8.00111 7.00043 7.80004 7.07612 7.61732C7.15181 7.43459 7.27998 7.27841 7.44443 7.16853C7.60888 7.05865 7.80222 7 8 7C8.26522 7 8.51957 7.10536 8.70711 7.29289C8.89464 7.48043 9 7.73478 9 8ZM3.75 7C3.55222 7 3.35888 7.05865 3.19443 7.16853C3.02998 7.27841 2.90181 7.43459 2.82612 7.61732C2.75043 7.80004 2.73063 8.00111 2.76922 8.19509C2.8078 8.38907 2.90304 8.56725 3.04289 8.70711C3.18275 8.84696 3.36093 8.9422 3.55491 8.98078C3.74889 9.01937 3.94996 8.99957 4.13268 8.92388C4.31541 8.84819 4.47159 8.72002 4.58147 8.55557C4.69135 8.39112 4.75 8.19778 4.75 8C4.75 7.73478 4.64464 7.48043 4.45711 7.29289C4.26957 7.10536 4.01522 7 3.75 7ZM12.25 7C12.0522 7 11.8589 7.05865 11.6944 7.16853C11.53 7.27841 11.4018 7.43459 11.3261 7.61732C11.2504 7.80004 11.2306 8.00111 11.2692 8.19509C11.3078 8.38907 11.403 8.56725 11.5429 8.70711C11.6827 8.84696 11.8609 8.9422 12.0549 8.98078C12.2489 9.01937 12.45 8.99957 12.6327 8.92388C12.8154 8.84819 12.9716 8.72002 13.0815 8.55557C13.1914 8.39112 13.25 8.19778 13.25 8C13.25 7.73478 13.1446 7.48043 12.9571 7.29289C12.7696 7.10536 12.5152 7 12.25 7Z"
+						fill="#9C9C9C"
+					/>
+				</svg>
+			</button>
+			<div ngbDropdownMenu [attr.aria-labelledby]="'actionMenu'" class="option-dropdown">
+				<button class="text-sm text-center" ngbDropdownItem (click)="onEditTaskBoard()">
+					Rename
+				</button>
+				<button
+					class="text-sm text-center text-text-red"
+					ngbDropdownItem
+					(click)="onDeleteTaskBoard(data.id)"
+				>
+					Delete
+				</button>
+			</div>
+		</div>
+		}
+	</div>
+	<div
+		class="task-board-content border border-border rounded-b-default grow flex flex-col justify-between"
+	>
+		<div>
+			@if (isActionsAllowed) {
+			<div class="px-4 py-2.5" (keydown.enter)="onAddHeader(data.id)">
+				<app-form-input
+					[label]="'+ Add Header'"
+					[placeholder]="'+ Add Header'"
+					[withLabel]="false"
+					[customFormControl]="addHeaderLabel"
+				></app-form-input>
+			</div>
+			}
+			<div
+				class="mb-6"
+				cdkDropList
+				#subRowList="cdkDropList"
+				[cdkDropListData]="data.taskBoardItems"
+				(cdkDropListDropped)="drop($event)"
+			>
+				@for (item of data.taskBoardItems; let i = $index; track $index) {
+				<div cdkDragLockAxis="y" cdkDrag>
+					@if (!item.isHeader) {
+					<div class="flex flex-row justify-start items-center gap-2 px-4 pt-2 pb-1">
+						<div class="checkbox-container">
+							<input
+								type="checkbox"
+								name="checkbox{{ i }}"
+								id="checkbox{{ i }}"
+								[ngModel]="item.isDone"
+								(change)="toggleTaskItemDone(item)"
+								[disabled]="!isActionsAllowed"
+							/>
+							<span class="checkmark"></span>
+						</div>
+						<span class="line-clamp-1 max-w-[80%] cursor-pointer" (click)="onEditTaskItem(item)"
+							>{{ item.taskName }}</span
+						>
+					</div>
+					<div class="px-4 pt-1 pb-2 flex flex-row justify-between items-center gap-2">
+						@if (item.dueDateTime) {
+						<app-tag [text]="formatDueDate(item.dueDateTime)" [color]="TagColor.orange"></app-tag>
+						} @if (item.assignees && item.assignees.length > 0) {
+						<app-avatar-group [avatars]="getAssigneeAvatars(item.assignees)"></app-avatar-group>
+						}
+					</div>
+					} @else {
+					<div class="flex flex-row justify-between items-center gap-2 bg-border px-4 py-2">
+						<span class="cursor-pointer" (click)="onEditTaskHeader(item)"
+							>{{ item.headerText }}</span
+						>
+						<svg
+							class="cursor-pointer"
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							fill="none"
+							xmlns="http://www.w3.org/2000/svg"
+							cdkDragHandle
+						>
+							<path
+								d="M9.75 5.625C9.75 5.8475 9.68402 6.06501 9.5604 6.25002C9.43679 6.43502 9.26109 6.57922 9.05552 6.66437C8.84995 6.74951 8.62375 6.77179 8.40552 6.72838C8.1873 6.68498 7.98684 6.57783 7.82951 6.4205C7.67217 6.26316 7.56503 6.06271 7.52162 5.84448C7.47821 5.62625 7.50049 5.40005 7.58564 5.19448C7.67078 4.98891 7.81498 4.81321 7.99998 4.6896C8.18499 4.56598 8.4025 4.5 8.625 4.5C8.92337 4.5 9.20952 4.61853 9.4205 4.82951C9.63147 5.04048 9.75 5.32663 9.75 5.625ZM15.375 6.75C15.5975 6.75 15.815 6.68402 16 6.5604C16.185 6.43679 16.3292 6.26109 16.4144 6.05552C16.4995 5.84995 16.5218 5.62375 16.4784 5.40552C16.435 5.1873 16.3278 4.98684 16.1705 4.82951C16.0132 4.67217 15.8127 4.56503 15.5945 4.52162C15.3762 4.47821 15.15 4.50049 14.9445 4.58564C14.7389 4.67078 14.5632 4.81498 14.4396 4.99998C14.316 5.18499 14.25 5.4025 14.25 5.625C14.25 5.92337 14.3685 6.20952 14.5795 6.4205C14.7905 6.63147 15.0766 6.75 15.375 6.75ZM8.625 10.875C8.4025 10.875 8.18499 10.941 7.99998 11.0646C7.81498 11.1882 7.67078 11.3639 7.58564 11.5695C7.50049 11.775 7.47821 12.0012 7.52162 12.2195C7.56503 12.4377 7.67217 12.6382 7.82951 12.7955C7.98684 12.9528 8.1873 13.06 8.40552 13.1034C8.62375 13.1468 8.84995 13.1245 9.05552 13.0394C9.26109 12.9542 9.43679 12.81 9.5604 12.625C9.68402 12.44 9.75 12.2225 9.75 12C9.75 11.7016 9.63147 11.4155 9.4205 11.2045C9.20952 10.9935 8.92337 10.875 8.625 10.875ZM15.375 10.875C15.1525 10.875 14.935 10.941 14.75 11.0646C14.565 11.1882 14.4208 11.3639 14.3356 11.5695C14.2505 11.775 14.2282 12.0012 14.2716 12.2195C14.315 12.4377 14.4222 12.6382 14.5795 12.7955C14.7368 12.9528 14.9373 13.06 15.1555 13.1034C15.3738 13.1468 15.6 13.1245 15.8055 13.0394C16.0111 12.9542 16.1868 12.81 16.3104 12.625C16.434 12.44 16.5 12.2225 16.5 12C16.5 11.7016 16.3815 11.4155 16.1705 11.2045C15.9595 10.9935 15.6734 10.875 15.375 10.875ZM8.625 17.25C8.4025 17.25 8.18499 17.316 7.99998 17.4396C7.81498 17.5632 7.67078 17.7389 7.58564 17.9445C7.50049 18.15 7.47821 18.3762 7.52162 18.5945C7.56503 18.8127 7.67217 19.0132 7.82951 19.1705C7.98684 19.3278 8.1873 19.435 8.40552 19.4784C8.62375 19.5218 8.84995 19.4995 9.05552 19.4144C9.26109 19.3292 9.43679 19.185 9.5604 19C9.68402 18.815 9.75 18.5975 9.75 18.375C9.75 18.0766 9.63147 17.7905 9.4205 17.5795C9.20952 17.3685 8.92337 17.25 8.625 17.25ZM15.375 17.25C15.1525 17.25 14.935 17.316 14.75 17.4396C14.565 17.5632 14.4208 17.7389 14.3356 17.9445C14.2505 18.15 14.2282 18.3762 14.2716 18.5945C14.315 18.8127 14.4222 19.0132 14.5795 19.1705C14.7368 19.3278 14.9373 19.435 15.1555 19.4784C15.3738 19.5218 15.6 19.4995 15.8055 19.4144C16.0111 19.3292 16.1868 19.185 16.3104 19C16.434 18.815 16.5 18.5975 16.5 18.375C16.5 18.0766 16.3815 17.7905 16.1705 17.5795C15.9595 17.3685 15.6734 17.25 15.375 17.25Z"
+								fill="#9C9C9C"
+							/>
+						</svg>
+					</div>
+					}
+				</div>
+				}
+			</div>
+		</div>
+		@if (isActionsAllowed) {
+		<div class="flex flex-row justify-end px-4 py-2.5">
+			<app-button
+				[fullWidth]="false"
+				[colorScheme]="'primary'"
+				[label]="'Add'"
+				(click)="onAddTaskItem(data.id)"
+			></app-button>
+		</div>
+		}
+	</div>
+</div>
